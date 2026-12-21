@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聯發科產品線與標準必要專利 (SEP) 互動對照圖</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #ea580c;      /* MediaTek 橘 */
+      --primary-soft: #fff7ed;
+      --primary-border: #fdba74;
+      --sep: #0284c7;          /* SEP 藍 */
+      --sep-soft: #f0f9ff;
+      --sep-border: #7dd3fc;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 16px 60px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    header .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Controls Bar */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .control-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 100px;
+    }
+
+    /* View Toggle */
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .view-btn.active.hw {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.28);
+    }
+    .view-btn.active.sep {
+      background: var(--sep);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+    }
+
+    /* Competitor Filter Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip:hover { border-color: #94a3b8; background: var(--surface-alt); }
+    .chip.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .card.dimmed { opacity: 0.28; filter: grayscale(0.4); transform: none; }
+    .card.selected.hw-mode {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.14);
+    }
+    .card.selected.sep-mode {
+      border-color: var(--sep);
+      background: var(--sep-soft);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-title { font-size: 17px; font-weight: 800; }
+    .card-sub {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .hw-mode .card-sub { background: #ffedd5; color: #c2410c; }
+    .sep-mode .card-sub { background: #e0f2fe; color: #0369a1; }
+
+    .card-body { font-size: 13.5px; color: var(--text-muted); }
+    .card-meta {
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.03);
+      border: 1px dashed var(--border);
+    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .tag {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .tag.highlight { background: #0f172a; color: #fff; }
+
+    /* Detail Panel */
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .detail-header h2 { font-size: 20px; font-weight: 800; }
+    .mode-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .mode-pill.hw { background: #ffedd5; color: #c2410c; }
+    .mode-pill.sep { background: #e0f2fe; color: #0369a1; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .detail-box h3 {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .detail-box p, .detail-box ul { font-size: 14px; color: var(--text); }
+    .detail-box ul { padding-left: 18px; }
+    .detail-box li { margin-bottom: 4px; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">非官方個人技術整理筆記 · 2026 更新版</div>
+      <h1>聯發科產品線 × 標準必要專利 (SEP) 互動對照圖</h1>
+      <p>切換「硬體產品視角」與「標準必要專利 (SEP) 視角」，並點擊上方競爭對手或下方卡片，檢視雙方重疊戰場、授權池與 2025–2026 關鍵動態。</p>
+    </header>
+
+    <section class="controls">
+      <div class="control-row">
+        <span class="control-label">分析視角切換</span>
+        <div class="view-toggle">
+          <button class="view-btn active hw" data-mode="hw">硬體產品視角</button>
+          <button class="view-btn sep" data-mode="sep">標準必要專利 (SEP) 視角</button>
+        </div>
+      </div>
+      <div class="control-row">
+        <span class="control-label">篩選競爭對手</span>
+        <div class="chips" id="competitor-chips"></div>
+      </div>
+    </section>
+
+    <section class="grid" id="cards-grid"></section>
+
+    <section class="detail-panel" id="detail-panel"></section>
+
+    <footer>
+      本頁為公開資訊整理，非聯發科官方網站；SEP 聲明族數與市場動態僅供技術與產業學習參考。
+    </footer>
+  </div>
+
+  <script>
+    const competitors = [
+      "全部顯示",
+      "高通 Qualcomm",
+      "華為 Huawei",
+      "博通 Broadcom",
+      "AMD",
+      "英特爾 Intel",
+      "蘋果 Apple",
+      "世芯-KY"
+    ];
+
+    const data = [
+      {
+        id: "filogic",
+        title: "Filogic 系列",
+        hwTag: "Wi-Fi 6/7/8 + 藍牙",
+        sepTag: "IEEE 802.11",
+        products: "Filogic 880 / 8800、Filogic 130",
+        competitors: ["博通 Broadcom", "高通 Qualcomm", "華為 Huawei"],
+        hwSummary: "將同為 2.4GHz / 5GHz / 6GHz 頻段的 Wi-Fi 與藍牙整合於單晶片，涵蓋智慧家電到高速路由器網關。",
+        hwDetail: [
+          "博通（Broadcom）：企業級與電信端閘道器龍頭，Wi-Fi 專利庫深厚。",
+          "高通（Qualcomm）：FastConnect 系列主導旗艦手機與 XR 穿戴裝置。",
+          "聯發科：鎖定 Android 裝置與消費級路由器，積極搶進 Wi-Fi 7 / 8 早期生態。"
+        ],
+        sepSummary: "Wi-Fi 7 專利申請由華為領跑，博通與高通在企業級與手機端強勢，聯發科同步卡位 Wi-Fi 8。",
+        sepPools: "Sisvel Wi-Fi Multimode 授權池",
+        sepDetail: [
+          "華為（Huawei）：Wi-Fi 7 專利申請量全球居首，是重要授權談判對手。",
+          "標準演進：Wi-Fi 8（IEEE 802.11bn）朝超高可靠度演進，預計 2028 年前後進入認證高峰。",
+          "授權策略：終端裝置與網通設備需評估雙邊交叉授權或加入 Sisvel 等專利池。"
+        ],
+        dynamics: "2025–2026 年三大廠（博通、高通、聯發科）正同步投入 Wi-Fi 8 晶片與標準制定，爭奪下一波路由器與 AI PC 連網標準話語權。"
+      },
+      {
+        id: "t-series",
+        title: "T 系列 / NB-IoT",
+        hwTag: "5G / 4G / 廣域低功耗",
+        sepTag: "3GPP / ETSI",
+        products: "T750 / T830、MT2625 (NB-IoT)",
+        competitors: ["高通 Qualcomm", "華為 Huawei"],
+        hwSummary: "獨立數據機晶片（Modem），專攻 5G 行動路由器（CPE）、工廠搬運車與需撐好幾年的智慧水電表。",
+        hwDetail: [
+          "高通（Qualcomm）：長期為全球 5G 基頻數據機（Modem）營收龍頭。",
+          "華為（Huawei）：在電信基礎設施與基地台端具深厚垂直整合實力。",
+          "聯發科：與愛立信等大廠合作推進 Pre-6G 與非地面網路（NTN）衛星通訊。"
+        ],
+        sepSummary: "全球 SEP 最激烈的戰場：華為聲明族數第一，高通組合品質領先，聯發科積極捍衛晶片層級授權。",
+        sepPools: "Avanci 5G（車聯網） / 雙邊交叉授權",
+        sepDetail: [
+          "華為（Huawei）：5G 專利聲明族數全球第一，為全球主要專利權人之一。",
+          "高通（Qualcomm）：以 QTL 授權部門收取終端百分比權利金，組合品質全球領先。",
+          "授權層級攻防：晶片廠與終端廠（OEM）在「誰該付費、費率基準為何」持續交鋒。"
+        ],
+        dynamics: "MediaTek v. Huawei 全球專利戰：2025 年 3 月聯發科於英國法院取得管轄權相關進展，歷經巴西海關扣押晶片爭議後，雙方於 2025 年 10 月達成全球和解。"
+      },
+      {
+        id: "genio",
+        title: "Genio 系列",
+        hwTag: "邊緣 AI / AIoT SoC",
+        sepTag: "ITU-T / ISO/IEC",
+        products: "Genio 360 / 510 / 720 / 1200",
+        competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm"],
+        hwSummary: "物聯網主處理器（SoC），負責跑 Linux/Android 系統、執行 MQTT/HTTP 協定並處理影像與邊緣 AI 運算。",
+        hwDetail: [
+          "AMD 與英特爾（Intel）：在工業機器人、商用無人機與智慧醫療等嵌入式市場正面交鋒。",
+          "高通（Qualcomm）：以強大邊緣 AI 與無線整合能力切入工業與零售終端。"
+        ],
+        sepSummary: "邊緣影像與智慧顯示高度依賴視訊編解碼標準（H.265/HEVC、VVC、AV1），涉及多元專利池。",
+        sepPools: "Access Advance (HEVC / VVC)、Via LA、Sisvel",
+        sepDetail: [
+          "視訊編解碼（H.265/HEVC、H.266/VVC）：多數廠商透過加入 Access Advance 取得一站式授權。",
+          "開源陣營（AV1）：強調免權利金理念，但仍須留意外部專利權人與專利池的風險評估。"
+        ],
+        dynamics: "Access Advance 持續推動 2025–2030 年費率鎖定與激勵方案，使視訊編解碼授權成本在 AIoT 影音設備中的可預測性提高。"
+      },
+      {
+        id: "dimensity",
+        title: "智慧型手機 SoC",
+        hwTag: "天璣 Dimensity",
+        sepTag: "3GPP / ITU-T / IEEE",
+        products: "天璣 9000 / 8000 / 7000 系列",
+        competitors: ["高通 Qualcomm", "蘋果 Apple", "華為 Huawei"],
+        hwSummary: "聯發科核心現金牛業務，高度整合 CPU、GPU、NPU、5G 數據機與 Wi-Fi/藍牙連線。",
+        hwDetail: [
+          "高通（Qualcomm）：主攻 Android 旗艦與高階市場，並積極跨足 AI PC 與車用。",
+          "蘋果（Apple）：A 系列晶片僅供自家 iPhone 垂直整合。",
+          "華為（Huawei）：以自家旗艦晶片回防中國高階市場。"
+        ],
+        sepSummary: "集合 5G、Wi-Fi 與視訊編解碼於一體，是全球 SEP 授權費率談判與跨國訴訟最密集的終端產品。",
+        sepPools: "雙邊交叉授權為主 + 視訊專利池",
+        sepDetail: [
+          "核心爭點：涉及 FRAND 原則下的全球費率計算，以及英國／歐洲／中國法院之間的管轄權競逐。",
+          "代表性基準：歐盟法院 *Huawei v. ZTE* 判例仍為 FRAND 談判義務的基礎參考框架。"
+        ],
+        dynamics: "2026 Q2 全球智慧手機 SoC 市場聯發科維持出貨市占第一（31%），高通（23%）居次主攻高階，蘋果（19%）第三。"
+      },
+      {
+        id: "asic",
+        title: "雲端 AI ASIC",
+        hwTag: "資料中心加速器",
+        sepTag: "高速介面 / 專有矽智財",
+        products: "客製化雲端 AI 晶片專案",
+        competitors: ["博通 Broadcom", "世芯-KY"],
+        hwSummary: "切入雲端巨頭（如 Google TPU 等專案）的第二供應鏈，提供高階製程整合與 SerDes 技術。",
+        hwDetail: [
+          "博通（Broadcom）：雲端 XPU 與 AI 網通晶片現任霸主。",
+          "世芯-KY：專注高階 3nm / 2nm 與 CoWoS 客製化 AI 晶片設計服務。"
+        ],
+        sepSummary: "此領域以「客製化矽智財（IP）與高速傳輸介面（SerDes / UCIe）」為核心，較少涉及傳統電信 SEP 專利池。",
+        sepPools: "不適用電信專利池（以雙邊 IP 授權與保密設計合約為主）",
+        sepDetail: [
+          "保護重心在於先進封裝良率、高速 SerDes 實作專利與晶片互連架構（Die-to-Die）。",
+          "商業模式為 NRE（委託設計費）加量產權利金，與手機/物聯網的 FRAND 授權模式截然不同。"
+        ],
+        dynamics: "隨著雲端業者積極分散「非輝達陣營」供應鏈，聯發科正藉由此業務拓展資料中心新成長動能。"
+      }
+    ];
+
+    let currentMode = "hw";
+    let activeCompetitor = "全部顯示";
+    let selectedId = data[0].id;
+
+    const chipsEl = document.getElementById("competitor-chips");
+    const gridEl = document.getElementById("cards-grid");
+    const detailEl = document.getElementById("detail-panel");
+
+    function renderChips() {
+      chipsEl.innerHTML = competitors.map(comp => `
+        <button class="chip ${comp === activeCompetitor ? "active" : ""}" data-comp="${comp}">
+          ${comp}
+        </button>
+      `).join("");
+
+      chipsEl.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCompetitor = btn.dataset.comp;
+          renderAll();
+        });
+      });
+    }
+
+    function renderCards() {
+      gridEl.innerHTML = data.map(item => {
+        const isMatch = activeCompetitor === "全部顯示" || item.competitors.includes(activeCompetitor);
+        const isSelected = item.id === selectedId;
+        const modeClass = currentMode === "hw" ? "hw-mode" : "sep-mode";
+
+        return `
+          <article class="card ${modeClass} ${isSelected ? "selected" : ""} ${!isMatch ? "dimmed" : ""}" data-id="${item.id}">
+            <div class="card-header">
+              <div class="card-title">${item.title}</div>
+              <div class="card-sub">${currentMode === "hw" ? item.hwTag : item.sepTag}</div>
+            </div>
+            <div class="card-body">
+              ${currentMode === "hw" ? item.hwSummary : item.sepSummary}
+            </div>
+            <div class="card-meta">
+              <strong>${currentMode === "hw" ? "代表產品：" : "授權池 / 模式："}</strong>
+              ${currentMode === "hw" ? item.products : item.sepPools}
+            </div>
+            <div class="card-tags">
+              ${item.competitors.map(c => `
+                <span class="tag ${c === activeCompetitor ? "highlight" : ""}">${c}</span>
+              `).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => {
+          selectedId = card.dataset.id;
+          renderCards();
+          renderDetail();
+        });
+      });
+    }
+
+    function renderDetail() {
+      const item = data.find(d => d.id === selectedId) || data[0];
+      const isHw = currentMode === "hw";
+
+      detailEl.innerHTML = `
+        <div class="detail-header">
+          <h2>${item.title} — ${isHw ? "硬體與市場競爭態勢" : "SEP 專利與授權動態"}</h2>
+          <span class="mode-pill ${isHw ? "hw" : "sep"}">
+            ${isHw ? "硬體產品視角" : "標準必要專利 (SEP) 視角"}
+          </span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h3>${isHw ? "主要對手與定位" : "專利領頭羊與授權焦點"}</h3>
+            <ul>
+              ${(isHw ? item.hwDetail : item.sepDetail).map(line => `<li>${line}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="detail-box">
+            <h3>${isHw ? "代表產品 / 型號" : "標準組織與授權池"}</h3>
+            <p>${isHw ? item.products : `<strong>${item.sepTag}</strong><br/>${item.sepPools}`}</p>
+            <h3 style="margin-top:14px;">2025–2026 關鍵動態</h3>
+            <p>${item.dynamics}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderChips();
+      renderCards();
+      renderDetail();
+    }
+
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        renderAll();
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
