@@ -14,10 +14,8 @@
       --border: #e2e8f0;
       --primary: #ea580c;      /* MediaTek 橘 */
       --primary-soft: #fff7ed;
-      --primary-border: #fdba74;
       --sep: #0284c7;          /* SEP 藍 */
       --sep-soft: #f0f9ff;
-      --sep-border: #7dd3fc;
       --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
       --radius: 12px;
     }
@@ -32,11 +30,7 @@
     }
     .container { max-width: 1120px; margin: 0 auto; }
 
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    header { text-align: center; margin-bottom: 24px; }
     header .badge {
       display: inline-block;
       font-size: 12px;
@@ -47,20 +41,9 @@
       color: var(--text-muted);
       margin-bottom: 10px;
     }
-    header h1 {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    header p {
-      color: var(--text-muted);
-      font-size: 14px;
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    header h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    header p { color: var(--text-muted); font-size: 14px; max-width: 680px; margin: 0 auto; }
 
-    /* Controls Bar */
     .controls {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -72,27 +55,10 @@
       flex-direction: column;
       gap: 14px;
     }
-    .control-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .control-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      min-width: 100px;
-    }
+    .control-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .control-label { font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 100px; }
 
-    /* View Toggle */
-    .view-toggle {
-      display: inline-flex;
-      background: var(--surface-alt);
-      padding: 4px;
-      border-radius: 10px;
-      gap: 4px;
-    }
+    .view-toggle { display: inline-flex; background: var(--surface-alt); padding: 4px; border-radius: 10px; gap: 4px; }
     .view-btn {
       border: none;
       background: transparent;
@@ -104,18 +70,9 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .view-btn.active.hw {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.28);
-    }
-    .view-btn.active.sep {
-      background: var(--sep);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
-    }
+    .view-btn.active.hw { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(234, 88, 12, 0.28); }
+    .view-btn.active.sep { background: var(--sep); color: #fff; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28); }
 
-    /* Competitor Filter Chips */
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       border: 1px solid var(--border);
@@ -129,13 +86,8 @@
       transition: all 0.18s ease;
     }
     .chip:hover { border-color: #94a3b8; background: var(--surface-alt); }
-    .chip.active {
-      background: #0f172a;
-      color: #fff;
-      border-color: #0f172a;
-    }
+    .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    /* Cards Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -149,38 +101,18 @@
       padding: 18px;
       cursor: pointer;
       transition: all 0.22s ease;
-      position: relative;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
     .card.dimmed { opacity: 0.28; filter: grayscale(0.4); transform: none; }
-    .card.selected.hw-mode {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.14);
-    }
-    .card.selected.sep-mode {
-      border-color: var(--sep);
-      background: var(--sep-soft);
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14);
-    }
+    .card.selected.hw-mode { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 6px 18px rgba(234, 88, 12, 0.14); }
+    .card.selected.sep-mode { border-color: var(--sep); background: var(--sep-soft); box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14); }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-title { font-size: 17px; font-weight: 800; }
-    .card-sub {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
+    .card-sub { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
     .hw-mode .card-sub { background: #ffedd5; color: #c2410c; }
     .sep-mode .card-sub { background: #e0f2fe; color: #0369a1; }
 
@@ -193,17 +125,9 @@
       border: 1px dashed var(--border);
     }
     .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-    .tag {
-      font-size: 11.5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-weight: 600;
-    }
+    .tag { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: var(--surface-alt); color: var(--text); font-weight: 600; }
     .tag.highlight { background: #0f172a; color: #fff; }
 
-    /* Detail Panel */
     .detail-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -222,37 +146,17 @@
       margin-bottom: 16px;
     }
     .detail-header h2 { font-size: 20px; font-weight: 800; }
-    .mode-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
+    .mode-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
     .mode-pill.hw { background: #ffedd5; color: #c2410c; }
     .mode-pill.sep { background: #e0f2fe; color: #0369a1; }
 
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .detail-box h3 {
-      font-size: 13px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .detail-box h3 { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
     .detail-box p, .detail-box ul { font-size: 14px; color: var(--text); }
     .detail-box ul { padding-left: 18px; }
     .detail-box li { margin-bottom: 4px; }
 
-    footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    footer { margin-top: 28px; text-align: center; font-size: 12px; color: var(--text-muted); }
   </style>
 </head>
 <body>
@@ -292,6 +196,7 @@
       "高通 Qualcomm",
       "華為 Huawei",
       "博通 Broadcom",
+      "瑞昱 Realtek",
       "AMD",
       "英特爾 Intel",
       "蘋果 Apple",
@@ -305,21 +210,22 @@
         hwTag: "Wi-Fi 6/7/8 + 藍牙",
         sepTag: "IEEE 802.11",
         products: "Filogic 880 / 8800、Filogic 130",
-        competitors: ["博通 Broadcom", "高通 Qualcomm", "華為 Huawei"],
+        competitors: ["博通 Broadcom", "高通 Qualcomm", "華為 Huawei", "瑞昱 Realtek"],
         hwSummary: "將同為 2.4GHz / 5GHz / 6GHz 頻段的 Wi-Fi 與藍牙整合於單晶片，涵蓋智慧家電到高速路由器網關。",
         hwDetail: [
           "博通（Broadcom）：企業級與電信端閘道器龍頭，Wi-Fi 專利庫深厚。",
           "高通（Qualcomm）：FastConnect 系列主導旗艦手機與 XR 穿戴裝置。",
-          "聯發科：鎖定 Android 裝置與消費級路由器，積極搶進 Wi-Fi 7 / 8 早期生態。"
+          "瑞昱（Realtek）：以 BE7200 / BE6400 / BE3600 切入消費與中小企業 Wi-Fi 7 路由器，主打高性價比並預留 Wi-Fi 8 相容能力。",
+          "聯發科：鎖定 Android 裝置、電信寬頻與高階路由器（Filogic 8800），積極搶進 Wi-Fi 7 / 8 早期生態。"
         ],
-        sepSummary: "Wi-Fi 7 專利申請由華為領跑，博通與高通在企業級與手機端強勢，聯發科同步卡位 Wi-Fi 8。",
+        sepSummary: "Wi-Fi 7 專利申請由華為領跑，博通與高通在企業級與手機端強勢；聯發科與瑞昱同步布局 Wi-Fi 8。",
         sepPools: "Sisvel Wi-Fi Multimode 授權池",
         sepDetail: [
           "華為（Huawei）：Wi-Fi 7 專利申請量全球居首，是重要授權談判對手。",
           "標準演進：Wi-Fi 8（IEEE 802.11bn）朝超高可靠度演進，預計 2028 年前後進入認證高峰。",
-          "授權策略：終端裝置與網通設備需評估雙邊交叉授權或加入 Sisvel 等專利池。"
+          "聯發科 vs. 瑞昱：兩家在消費網通與家電 Wi-Fi 晶片高度競爭，皆需將多模 SEP 授權條款納入 BOM 成本控管。"
         ],
-        dynamics: "2025–2026 年三大廠（博通、高通、聯發科）正同步投入 Wi-Fi 8 晶片與標準制定，爭奪下一波路由器與 AI PC 連網標準話語權。"
+        dynamics: "2025–2026 年三大廠（博通、高通、聯發科）與瑞昱皆已推出 Wi-Fi 7 並預留 Wi-Fi 8 升級能力；聯發科亦於 Network X 2026 發表 Filogic 8800 旗艦 Wi-Fi 8 平台。"
       },
       {
         id: "t-series",
@@ -332,7 +238,7 @@
         hwDetail: [
           "高通（Qualcomm）：長期為全球 5G 基頻數據機（Modem）營收龍頭。",
           "華為（Huawei）：在電信基礎設施與基地台端具深厚垂直整合實力。",
-          "聯發科：與愛立信等大廠合作推進 Pre-6G 與非地面網路（NTN）衛星通訊。"
+          "聯發科：與愛立信等大廠合作推進 Pre-6G 與非地面網路（NTN）衛星通訊（瑞昱未涉足此領域）。"
         ],
         sepSummary: "全球 SEP 最激烈的戰場：華為聲明族數第一，高通組合品質領先，聯發科積極捍衛晶片層級授權。",
         sepPools: "Avanci 5G（車聯網） / 雙邊交叉授權",
@@ -349,11 +255,12 @@
         hwTag: "邊緣 AI / AIoT SoC",
         sepTag: "ITU-T / ISO/IEC",
         products: "Genio 360 / 510 / 720 / 1200",
-        competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm"],
+        competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm", "瑞昱 Realtek"],
         hwSummary: "物聯網主處理器（SoC），負責跑 Linux/Android 系統、執行 MQTT/HTTP 協定並處理影像與邊緣 AI 運算。",
         hwDetail: [
           "AMD 與英特爾（Intel）：在工業機器人、商用無人機與智慧醫療等嵌入式市場正面交鋒。",
-          "高通（Qualcomm）：以強大邊緣 AI 與無線整合能力切入工業與零售終端。"
+          "高通（Qualcomm）：以強大邊緣 AI 與無線整合能力切入工業與零售終端。",
+          "瑞昱（Realtek）：以 Ameba Pro 2 / Pro 3（整合多核 CPU、AI NPU 與 Wi-Fi 6/BLE 5.3）強攻超低功耗 AI 攝影機、智慧門鈴與家電，與 Genio 中階/消費端形成直接對比。"
         ],
         sepSummary: "邊緣影像與智慧顯示高度依賴視訊編解碼標準（H.265/HEVC、VVC、AV1），涉及多元專利池。",
         sepPools: "Access Advance (HEVC / VVC)、Via LA、Sisvel",
@@ -361,7 +268,7 @@
           "視訊編解碼（H.265/HEVC、H.266/VVC）：多數廠商透過加入 Access Advance 取得一站式授權。",
           "開源陣營（AV1）：強調免權利金理念，但仍須留意外部專利權人與專利池的風險評估。"
         ],
-        dynamics: "Access Advance 持續推動 2025–2030 年費率鎖定與激勵方案，使視訊編解碼授權成本在 AIoT 影音設備中的可預測性提高。"
+        dynamics: "2026 年瑞昱於 AWE 展重點展示 Ameba Pro 3 AI ISP 低照度全彩與 R-Mesh 生態，強化智慧家庭低功耗邊緣 AI；聯發科 Genio 則持續鎖定更高算力的工業、零售與機器人平台。"
       },
       {
         id: "dimensity",
@@ -380,7 +287,7 @@
         sepPools: "雙邊交叉授權為主 + 視訊專利池",
         sepDetail: [
           "核心爭點：涉及 FRAND 原則下的全球費率計算，以及英國／歐洲／中國法院之間的管轄權競逐。",
-          "代表性基準：歐盟法院 *Huawei v. ZTE* 判例仍為 FRAND 談判義務的基礎參考框架。"
+          "代表性基準：歐盟法院 Huawei v. ZTE 判例仍為 FRAND 談判義務的基礎參考框架。"
         ],
         dynamics: "2026 Q2 全球智慧手機 SoC 市場聯發科維持出貨市占第一（31%），高通（23%）居次主攻高階，蘋果（19%）第三。"
       },
