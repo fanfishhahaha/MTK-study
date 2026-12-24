@@ -194,7 +194,7 @@
     <header>
       <div class="badge">非官方個人技術整理筆記 · 2026 年 12 月更新</div>
       <h1>聯發科產品線 × 標準必要專利 (SEP) 互動對照圖</h1>
-      <p>點擊任一產品卡片後，可在下方切換「總覽／動態」、「原理與架構」及「應用產品」，並追蹤聯發科在 Patent Pool 與雙邊授權的動態。</p>
+      <p>涵蓋六大核心產品線（含 Pentonic 智慧電視晶片），點擊任一卡片即可切換「總覽／動態」、「原理／架構」與「應用產品」。</p>
     </header>
 
     <section class="controls">
@@ -216,7 +216,7 @@
     <section class="detail-panel" id="detail-panel"></section>
 
     <footer>
-      本頁為公開資訊整理，非聯發科官方網站；Sisvel Multimode 首波名單與退出說法以官方公告與法院文件為準。
+      本頁為公開資訊整理，非聯發科官方網站；產品規格、專利池名單與授權費率請以各官方公告與法院文件為準。
     </footer>
   </div>
 
@@ -227,6 +227,8 @@
       "華為 Huawei",
       "博通 Broadcom",
       "瑞昱 Realtek",
+      "聯詠 Novatek",
+      "晶晨 Amlogic",
       "AMD",
       "英特爾 Intel",
       "蘋果 Apple",
@@ -248,10 +250,10 @@
           "瑞昱（Realtek）：以 BE7200/BE6400/BE3600 搶攻消費與中小企業網通。",
           "聯發科：鎖定 Android 裝置、電信寬頻與高階路由器（Filogic 8800）。"
         ],
-        sepSummary: "聯發科未列於 2026 年 1 月 Sisvel Wi-Fi Multimode 首波名單（視角偏獨立雙邊授權）；池外另見 Avanci Wi-Fi 車用切入。",
-        sepPools: "聯發科：獨立雙邊授權為主（Sisvel Multimode 未列首波，舊 Wi-Fi 6 池待核實）；市場主要專利池（對照組）：Sisvel Wi-Fi Multimode、Avanci Wi-Fi",
+        sepSummary: "聯發科未列於 2026 年 1 月 Sisvel Wi-Fi Multimode 首波名單（偏獨立雙邊授權）；外部市場另見 Avanci Wi-Fi 車用切入。",
+        sepPools: "聯發科：獨立雙邊授權為主；外部參考池：Sisvel Wi-Fi Multimode、Avanci Wi-Fi",
         sepDetail: [
-          "Sisvel Wi-Fi Multimode（2026/1 啟動）：含華為、中興、飛利浦、松下等授權方；Wi-Fi 7 參考費率為每台 $0.60 美元（Wi-Fi 6 為 $0.50），聯發科未見於首波創始名單（正式退出說法仍待官方確認）。",
+          "Sisvel Wi-Fi Multimode（2026/1 啟動）：含華為、中興、飛利浦、松下等授權方；Wi-Fi 7 參考費率為每台 $0.60 美元（Wi-Fi 6 為 $0.50），聯發科未見於首波創始名單。",
           "Avanci Wi-Fi（2026/3 推出）：鎖定車聯網與特定 IoT，先從 Wi-Fi 6 車載切入並向 Wi-Fi 7 延伸。",
           "獨立雙邊陣營：高通、博通、英特爾、LG 與聯發科多採一對一授權或交叉授權，NPE/UPC 訴訟亦為隱性成本。"
         ],
@@ -281,7 +283,7 @@
           "聯發科：推進 5G RedCap、Pre-6G 與 NTN 衛星通訊。"
         ],
         sepSummary: "蜂巢 SEP 核心戰場：華為聲明規模大、高通授權體系成熟；車用蜂巢與多模池由 Avanci 延伸。",
-        sepPools: "聯發科：雙邊交叉授權為主（車用/多模生態對照 Avanci 5G & Avanci Wi-Fi）",
+        sepPools: "聯發科：雙邊交叉授權為主（外部參考池：Avanci 5G / Avanci Wi-Fi）",
         sepDetail: [
           "3GPP 標準涵蓋核心網、RAN 與低功耗廣域協定。",
           "車聯網與工業模組常牽涉多方專利池、OEM 層級授權與雙邊談判。"
@@ -289,272 +291,3 @@
         dynamics: "跨國 FRAND 管轄權與晶片／終端授權層級仍是觀察重點。",
         archFlow: ["PA / 濾波器模組", "5G/NB-IoT 基頻 Modem", "協定堆疊與安全引擎", "PCIe / UART 外掛介面"],
         archNotes: [
-          "電信頻段功率放大與射頻前端複雜，通常獨立為 Modem 晶片或模組。",
-          "NB-IoT 著重 PSM / eDRX 休眠排程，讓電池供電終端可運作數年。"
-        ],
-        applications: [
-          { name: "5G 行動路由器（CPE）", desc: "將 5G 訊號轉為室內高速 Wi-Fi 或有線網路。", combo: "T750 / T830 + Filogic" },
-          { name: "智慧水電表與環境感測", desc: "地下室或偏遠地區低頻率回傳數值。", combo: "MT2625 (NB-IoT)" },
-          { name: "工業 AGV / 車載連網", desc: "需要廣域覆蓋、定位與遠端維運通道。", combo: "5G Modem + 主控 SoC" }
-        ]
-      },
-      {
-        id: "genio",
-        title: "Genio 系列",
-        hwTag: "邊緣 AI / AIoT SoC",
-        sepTag: "ITU-T / ISO/IEC",
-        products: "Genio 360 / 510 / 720 / 1200",
-        competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm", "瑞昱 Realtek"],
-        hwSummary: "物聯網主處理器（SoC），負責跑 Linux/Android、MQTT/HTTP 協定與影像／邊緣 AI 運算。",
-        hwDetail: [
-          "AMD / 英特爾：在工業與嵌入式平台正面交鋒。",
-          "高通：以邊緣 AI 與無線整合切入工業、零售。",
-          "瑞昱：以 Ameba Pro 系列切入低功耗視覺與家電；聯發科 Genio 偏向更高算力多模態。"
-        ],
-        sepSummary: "邊緣影像與顯示高度依賴視訊編解碼（HEVC / VVC / AV1）與多元專利池。",
-        sepPools: "Access Advance (HEVC / VVC)、Via LA、Sisvel",
-        sepDetail: [
-          "視訊編解碼授權影響攝影機、機上盒與智慧看板 BOM。",
-          "開源編解碼需同步評估實作與外部權利人風險。"
-        ],
-        dynamics: "邊緣視覺從單純偵測走向多模態 VLM 與本地推論。",
-        archFlow: ["MIPI 鏡頭 / 感測器", "ISP + NPU 邊緣推論", "CPU (Linux/Android)", "MQTT/HTTP 與外掛連線"],
-        archNotes: [
-          "作為系統『大腦』，內部常含基礎連線，高階需求可外掛 Filogic 或 5G Modem。",
-          "透過硬體編解碼器與 NPU 分工，降低長時間推論功耗。"
-        ],
-        applications: [
-          { name: "智慧零售與自助終端", desc: "本地辨識、互動螢幕與雲端同步。", combo: "Genio 510 / 720" },
-          { name: "工業機器人與視覺檢測", desc: "多路相機輸入與即時瑕疵判斷。", combo: "Genio 1200 + 外掛網卡" },
-          { name: "商用顯示與智慧醫療", desc: "穩定 OS 支援與多媒體輸出。", combo: "Genio 系列 SoC" }
-        ]
-      },
-      {
-        id: "dimensity",
-        title: "智慧型手機 SoC",
-        hwTag: "天璣 Dimensity",
-        sepTag: "3GPP / ITU-T / IEEE",
-        products: "天璣 9000 / 8000 / 7000 系列",
-        competitors: ["高通 Qualcomm", "蘋果 Apple", "華為 Huawei"],
-        hwSummary: "整合 CPU、GPU、NPU、5G 數據機與連網的核心平台，為營收與規模基本盤之一。",
-        hwDetail: [
-          "高通：主攻旗艦與高階市場，並向 PC/車用延伸。",
-          "蘋果：A 系列採垂直整合封閉生態。",
-          "華為：以自研晶片鞏固特定市場。"
-        ],
-        sepSummary: "同時疊加 5G、Wi-Fi 與視訊編解碼 SEP，以雙邊交叉授權為主，非依賴單一消費池。",
-        sepPools: "聯發科：雙邊交叉授權為主（搭配視訊專利池）",
-        sepDetail: [
-          "FRAND 談判常圍繞全球費率與多法域程序。",
-          "Huawei v. ZTE 架構仍為善意談判重要參考。"
-        ],
-        dynamics: "旗艦 NPU 算力與能效比決定品牌採用與定價權。",
-        archFlow: ["應用處理器 CPU/GPU", "生成式 AI NPU", "整合式 5G Modem", "Wi-Fi / BT / 影像 ISP"],
-        archNotes: [
-          "極致面積與功耗預算下，採高度整合 SoC 架構。",
-          "支援裝置端大型模型推論，減少雲端延遲。"
-        ],
-        applications: [
-          { name: "旗艦與中高階智慧手機", desc: "遊戲、拍照、AI 助理與 5G 雙卡連網。", combo: "天璣 9000 / 8000 系列" },
-          { name: "主流 5G 機型", desc: "講求能效、成本與全球頻段相容。", combo: "天璣 7000 / 6000 系列" }
-        ]
-      },
-      {
-        id: "asic",
-        title: "雲端 AI ASIC",
-        hwTag: "資料中心加速器",
-        sepTag: "高速介面 / 專有 IP",
-        products: "客製化雲端 AI 晶片專案",
-        competitors: ["博通 Broadcom", "世芯-KY"],
-        hwSummary: "切入雲端巨頭第二供應鏈，聚焦先進製程整合、封裝與高速 SerDes 互連。",
-        hwDetail: [
-          "博通：雲端 XPU 與 AI 網通晶片現任霸主。",
-          "世芯-KY：專注高階製程與先進封裝客製設計。"
-        ],
-        sepSummary: "以專有 IP、SerDes 與封裝架構保護為主，較少走傳統電信 SEP 專利池。",
-        sepPools: "不適用電信專利池（雙邊 IP 授權與保密合約）",
-        sepDetail: [
-          "重點在晶片間互連頻寬、功耗牆與良率控制。",
-          "商業模式偏 NRE 與量產分潤。"
-        ],
-        dynamics: "雲端客戶分散供應鏈，帶動客製化加速器能見度。",
-        archFlow: ["HBM / 記憶體介面", "矩陣運算核心", "Die-to-Die 互連", "高速 SerDes 網路"],
-        archNotes: [
-          "依客戶模型拓撲客製化算力與記憶體比例。",
-          "先進封裝與訊號完整性是成敗關鍵。"
-        ],
-        applications: [
-          { name: "雲端訓練／推論叢集", desc: "針對特定工作負載最佳化每瓦算力。", combo: "客製 XPU + 高速交換" },
-          { name: "資料中心網路卸載", desc: "降低東西向流量延遲與 CPU 負擔。", combo: "高速 SerDes IP" }
-        ]
-      }
-    ];
-
-    let currentMode = "hw";
-    let activeCompetitor = "全部顯示";
-    let selectedId = data[0].id;
-    let activeTab = "overview";
-
-    const chipsEl = document.getElementById("competitor-chips");
-    const gridEl = document.getElementById("cards-grid");
-    const detailEl = document.getElementById("detail-panel");
-
-    function renderChips() {
-      chipsEl.innerHTML = competitors.map(comp => `
-        <button class="chip ${comp === activeCompetitor ? "active" : ""}" data-comp="${comp}">${comp}</button>
-      `).join("");
-
-      chipsEl.querySelectorAll(".chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCompetitor = btn.dataset.comp;
-          renderAll();
-        });
-      });
-    }
-
-    function renderCards() {
-      const modeClass = currentMode === "hw" ? "hw-mode" : "sep-mode";
-      gridEl.innerHTML = data.map(item => {
-        const isMatch = activeCompetitor === "全部顯示" || item.competitors.includes(activeCompetitor);
-        const isSelected = item.id === selectedId;
-        return `
-          <article class="card ${modeClass} ${isSelected ? "selected" : ""} ${!isMatch ? "dimmed" : ""}" data-id="${item.id}">
-            <div class="card-header">
-              <div class="card-title">${item.title}</div>
-              <div class="card-sub">${currentMode === "hw" ? item.hwTag : item.sepTag}</div>
-            </div>
-            <div class="card-body">${currentMode === "hw" ? item.hwSummary : item.sepSummary}</div>
-            <div class="card-meta">
-              <strong>${currentMode === "hw" ? "代表產品：" : "Patent Pool / 模式："}</strong>
-              ${currentMode === "hw" ? item.products : item.sepPools}
-            </div>
-            <div class="card-tags">
-              ${item.competitors.map(c => `<span class="tag ${c === activeCompetitor ? "highlight" : ""}">${c}</span>`).join("")}
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      gridEl.querySelectorAll(".card").forEach(card => {
-        card.addEventListener("click", () => {
-          selectedId = card.dataset.id;
-          renderCards();
-          renderDetail();
-          detailEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-      });
-    }
-
-    function renderArchSvg(flow) {
-      const boxes = flow.map((label, idx) => {
-        const x = 16 + idx * 215;
-        const arrow = idx < flow.length - 1
-          ? `<path d="M ${x + 172} 42 L ${x + 205} 42" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>`
-          : "";
-        return `
-          <rect x="${x}" y="18" width="170" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="${x + 85}" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">${label}</text>
-          ${arrow}
-        `;
-      }).join("");
-
-      return `
-        <div class="diagram-wrap">
-          <svg width="880" height="84" viewBox="0 0 880 84" role="img" aria-label="架構示意圖">
-            <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
-              </marker>
-            </defs>
-            ${boxes}
-          </svg>
-        </div>
-      `;
-    }
-
-    function renderDetail() {
-      const item = data.find(d => d.id === selectedId) || data[0];
-      const isHw = currentMode === "hw";
-
-      let bodyHtml = "";
-      if (activeTab === "overview") {
-        bodyHtml = `
-          <div class="detail-grid">
-            <div class="detail-box">
-              <h3>${isHw ? "主要對手與定位" : "專利池、雙邊陣營與授權焦點"}</h3>
-              <ul>${(isHw ? item.hwDetail : item.sepDetail).map(line => `<li>${line}</li>`).join("")}</ul>
-            </div>
-            <div class="detail-box">
-              <h3>${isHw ? "代表產品 / 型號" : "標準組織與聯發科 Pool 定位"}</h3>
-              <p>${isHw ? item.products : `<strong>${item.sepTag}</strong><br/>${item.sepPools}`}</p>
-              <h3 style="margin-top:14px;">近期觀察動態</h3>
-              <p>${item.dynamics}</p>
-            </div>
-          </div>
-        `;
-      } else if (activeTab === "arch") {
-        bodyHtml = `
-          <div class="detail-box">
-            <h3>訊號與資料流架構示意</h3>
-            ${renderArchSvg(item.archFlow)}
-            <h3>核心設計原理</h3>
-            <ul>${item.archNotes.map(n => `<li>${n}</li>`).join("")}</ul>
-          </div>
-        `;
-      } else {
-        bodyHtml = `
-          <div class="detail-box">
-            <h3>典型應用產品與搭配方式</h3>
-            <div class="app-list">
-              ${item.applications.map(app => `
-                <div class="app-item">
-                  <strong>${app.name}</strong>
-                  <span>${app.desc}</span>
-                  <em>參考搭配：${app.combo}</em>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `;
-      }
-
-      detailEl.innerHTML = `
-        <div class="detail-header">
-          <h2>${item.title}</h2>
-          <span class="mode-pill ${isHw ? "hw" : "sep"}">${isHw ? "硬體產品視角" : "SEP 視角"}</span>
-        </div>
-        <div class="sub-tabs">
-          <button class="sub-tab ${activeTab === "overview" ? "active" : ""}" data-tab="overview">總覽／動態</button>
-          <button class="sub-tab ${activeTab === "arch" ? "active" : ""}" data-tab="arch">原理／架構</button>
-          <button class="sub-tab ${activeTab === "apps" ? "active" : ""}" data-tab="apps">應用產品</button>
-        </div>
-        ${bodyHtml}
-      `;
-
-      detailEl.querySelectorAll(".sub-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeTab = btn.dataset.tab;
-          renderDetail();
-        });
-      });
-    }
-
-    function renderAll() {
-      renderChips();
-      renderCards();
-      renderDetail();
-    }
-
-    document.querySelectorAll(".view-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentMode = btn.dataset.mode;
-        renderAll();
-      });
-    });
-
-    renderAll();
-  </script>
-</body>
-</html>
