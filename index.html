@@ -163,11 +163,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .sub-tab.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
+    .sub-tab.active { background: var(--text); color: #fff; border-color: var(--text); }
 
     .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .detail-box h3 { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
@@ -184,17 +180,8 @@
       overflow-x: auto;
     }
 
-    .app-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .app-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: var(--bg);
-    }
+    .app-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .app-item { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--bg); }
     .app-item strong { display: block; font-size: 14.5px; margin-bottom: 4px; }
     .app-item span { font-size: 13px; color: var(--text-muted); display: block; }
     .app-item em { font-style: normal; font-size: 12px; color: var(--primary); font-weight: 600; display: block; margin-top: 6px; }
@@ -205,9 +192,9 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">非官方個人技術整理筆記 · 2026 更新版</div>
+      <div class="badge">非官方個人技術整理筆記 · 2026 年 12 月更新</div>
       <h1>聯發科產品線 × 標準必要專利 (SEP) 互動對照圖</h1>
-      <p>點擊任一產品卡片後，可在下方切換「總覽／動態」、「原理與架構」及「應用產品」，深入檢視硬體分工與落地場景。</p>
+      <p>點擊任一產品卡片後，可在下方切換「總覽／動態」、「原理與架構」及「應用產品」，並追蹤聯發科在 Patent Pool 與雙邊授權的動態。</p>
     </header>
 
     <section class="controls">
@@ -229,7 +216,7 @@
     <section class="detail-panel" id="detail-panel"></section>
 
     <footer>
-      本頁為公開資訊整理，非聯發科官方網站；架構圖為概念示意，產品與專利動態僅供技術學習參考。
+      本頁為公開資訊整理，非聯發科官方網站；Sisvel Multimode 首波名單與退出說法以官方公告與法院文件為準。
     </footer>
   </div>
 
@@ -251,7 +238,7 @@
         id: "filogic",
         title: "Filogic 系列",
         hwTag: "Wi-Fi 6/7/8 + 藍牙",
-        sepTag: "IEEE 802.11",
+        sepTag: "IEEE 802.11 · 偏雙邊授權",
         products: "Filogic 880 / 8800、Filogic 130",
         competitors: ["博通 Broadcom", "高通 Qualcomm", "華為 Huawei", "瑞昱 Realtek"],
         hwSummary: "將 2.4GHz / 5GHz / 6GHz 頻段的 Wi-Fi 與藍牙整合於單晶片，涵蓋智慧家電到高速路由器網關。",
@@ -261,14 +248,14 @@
           "瑞昱（Realtek）：以 BE7200/BE6400/BE3600 搶攻消費與中小企業網通。",
           "聯發科：鎖定 Android 裝置、電信寬頻與高階路由器（Filogic 8800）。"
         ],
-        sepSummary: "Wi-Fi 7 專利申請由華為領跑，博通與高通在企業與手機端強勢；聯發科與瑞昱同步布局 Wi-Fi 8。",
-        sepPools: "Sisvel Wi-Fi Multimode 授權池",
+        sepSummary: "聯發科未列於 2026 年 1 月 Sisvel Wi-Fi Multimode 首波名單（視角偏獨立雙邊授權）；池外另見 Avanci Wi-Fi 車用切入。",
+        sepPools: "聯發科：獨立雙邊授權為主（Sisvel Multimode 未列首波，舊 Wi-Fi 6 池待核實）；對照池：Sisvel Wi-Fi Multimode、Avanci Wi-Fi",
         sepDetail: [
-          "華為：Wi-Fi 7 專利申請量居前段班。",
-          "Wi-Fi 8（IEEE 802.11bn）聚焦超高可靠度與低延遲。",
-          "多模整合需同時評估雙邊授權與專利池成本。"
+          "Sisvel Wi-Fi Multimode（2026/1 啟動）：含華為、中興、飛利浦、松下等授權方；Wi-Fi 7 參考費率為每台 $0.60 美元（Wi-Fi 6 為 $0.50），聯發科未見於首波創始名單（正式退出說法仍待官方確認）。",
+          "Avanci Wi-Fi（2026/3 推出）：鎖定車聯網與特定 IoT，先從 Wi-Fi 6 車載切入並向 Wi-Fi 7 延伸。",
+          "獨立雙邊陣營：高通、博通、英特爾、LG 與聯發科多採一對一授權或交叉授權，NPE/UPC 訴訟亦為隱性成本。"
         ],
-        dynamics: "2025–2026 年網通廠加速推進 Wi-Fi 7 普及與 Wi-Fi 8 早期平台驗證。",
+        dynamics: "2026 年 Wi-Fi 7 授權呈現「Sisvel 消費池 + Avanci 車用池 + 晶片廠雙邊授權」並行；聯發科與華為在多法域 SEP 攻防下，池外談判籌碼更受關注。",
         archFlow: ["RF / 天線前端", "Combo 射頻與基頻", "MCU / 封包排程", "Wi-Fi 6/7/8 + BLE"],
         archNotes: [
           "同頻段（2.4/5/6GHz）射頻與數位邏輯整合，減少 PCB 面積與配對延遲。",
@@ -293,11 +280,11 @@
           "華為：電信基礎設施與基地台垂直整合深厚。",
           "聯發科：推進 5G RedCap、Pre-6G 與 NTN 衛星通訊。"
         ],
-        sepSummary: "蜂巢 SEP 核心戰場：華為聲明規模大、高通授權體系成熟，晶片與終端層級攻防持續。",
-        sepPools: "Avanci 5G（車聯網） / 雙邊交叉授權",
+        sepSummary: "蜂巢 SEP 核心戰場：華為聲明規模大、高通授權體系成熟；車用蜂巢與多模池由 Avanci 延伸。",
+        sepPools: "聯發科：雙邊交叉授權為主（車用/多模生態對照 Avanci 5G & Avanci Wi-Fi）",
         sepDetail: [
           "3GPP 標準涵蓋核心網、RAN 與低功耗廣域協定。",
-          "車聯網與工業模組常牽涉多方專利池與雙邊談判。"
+          "車聯網與工業模組常牽涉多方專利池、OEM 層級授權與雙邊談判。"
         ],
         dynamics: "跨國 FRAND 管轄權與晶片／終端授權層級仍是觀察重點。",
         archFlow: ["PA / 濾波器模組", "5G/NB-IoT 基頻 Modem", "協定堆疊與安全引擎", "PCIe / UART 外掛介面"],
@@ -355,8 +342,8 @@
           "蘋果：A 系列採垂直整合封閉生態。",
           "華為：以自研晶片鞏固特定市場。"
         ],
-        sepSummary: "同時疊加 5G、Wi-Fi 與視訊編解碼 SEP，是授權費率與跨國訴訟最密集的終端。",
-        sepPools: "雙邊交叉授權為主 + 視訊專利池",
+        sepSummary: "同時疊加 5G、Wi-Fi 與視訊編解碼 SEP，以雙邊交叉授權為主，非依賴單一消費池。",
+        sepPools: "聯發科：雙邊交叉授權為主（搭配視訊專利池）",
         sepDetail: [
           "FRAND 談判常圍繞全球費率與多法域程序。",
           "Huawei v. ZTE 架構仍為善意談判重要參考。"
@@ -385,7 +372,7 @@
           "世芯-KY：專注高階製程與先進封裝客製設計。"
         ],
         sepSummary: "以專有 IP、SerDes 與封裝架構保護為主，較少走傳統電信 SEP 專利池。",
-        sepPools: "雙邊 IP 授權與保密合約（非電信池）",
+        sepPools: "不適用電信專利池（雙邊 IP 授權與保密合約）",
         sepDetail: [
           "重點在晶片間互連頻寬、功耗牆與良率控制。",
           "商業模式偏 NRE 與量產分潤。"
@@ -406,7 +393,7 @@
     let currentMode = "hw";
     let activeCompetitor = "全部顯示";
     let selectedId = data[0].id;
-    let activeTab = "overview"; // overview | arch | apps
+    let activeTab = "overview";
 
     const chipsEl = document.getElementById("competitor-chips");
     const gridEl = document.getElementById("cards-grid");
@@ -438,7 +425,7 @@
             </div>
             <div class="card-body">${currentMode === "hw" ? item.hwSummary : item.sepSummary}</div>
             <div class="card-meta">
-              <strong>${currentMode === "hw" ? "代表產品：" : "授權池 / 模式："}</strong>
+              <strong>${currentMode === "hw" ? "代表產品：" : "Patent Pool / 模式："}</strong>
               ${currentMode === "hw" ? item.products : item.sepPools}
             </div>
             <div class="card-tags">
@@ -494,11 +481,11 @@
         bodyHtml = `
           <div class="detail-grid">
             <div class="detail-box">
-              <h3>${isHw ? "主要對手與定位" : "專利領頭羊與授權焦點"}</h3>
+              <h3>${isHw ? "主要對手與定位" : "專利池、雙邊陣營與授權焦點"}</h3>
               <ul>${(isHw ? item.hwDetail : item.sepDetail).map(line => `<li>${line}</li>`).join("")}</ul>
             </div>
             <div class="detail-box">
-              <h3>${isHw ? "代表產品 / 型號" : "標準組織與授權池"}</h3>
+              <h3>${isHw ? "代表產品 / 型號" : "標準組織與聯發科 Pool 定位"}</h3>
               <p>${isHw ? item.products : `<strong>${item.sepTag}</strong><br/>${item.sepPools}`}</p>
               <h3 style="margin-top:14px;">近期觀察動態</h3>
               <p>${item.dynamics}</p>
