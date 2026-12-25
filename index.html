@@ -185,6 +185,13 @@
     .arch-disclaimer{font-size:10.5px;color:var(--text-muted);margin-top:9px}
     @media(max-width:620px){.arch-lane{grid-template-columns:1fr;gap:5px}.arch-node{flex:1 1 42%;max-width:none}.arch-join{display:none}.arch-visual{margin:10px 8px 14px;padding:10px}}
 
+    .rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 14px}
+    .rel-mod{text-align:left;font:inherit;font-size:13px;font-weight:700;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);cursor:pointer}
+    .rel-mod small{display:block;font-weight:500;color:var(--text-muted);font-size:11px}
+    .rel-mod[aria-pressed="true"]{border:2px solid var(--primary);background:var(--primary-soft);padding:7px 9px}
+    .rel-chip{font:inherit;font-size:12px;margin:2px 4px 2px 0;padding:3px 8px;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--sep);cursor:pointer;text-align:left}
+    .arch-rel{margin-top:8px}
+    .rel-flash{outline:3px solid var(--primary);outline-offset:-2px}
   </style>
 </head>
 <body>
@@ -193,6 +200,7 @@
       <div class="badge">非官方個人技術整理筆記 · 2026 年 12 月更新</div>
       <h1>聯發科研究</h1>
     </header>
+<nav class="pi-nav" aria-label="研究平台功能導覽"><a href="#orgs-title">集團公司</a><a href="#cards-grid">產品總覽</a><a href="#pi-products">技術解析</a><a href="#pi-map">模組關聯</a><a href="#pi-standards">標準組織</a><a href="#pi-pools">專利池</a><a href="#pi-sep">SEP 證據</a></nav>
 
     <section class="orgs" aria-labelledby="orgs-title">
       <h2 id="orgs-title">聯發科集團主要公司與專利角色</h2>
@@ -434,34 +442,22 @@
       </section>
 
 
-    <nav class="pi-nav" aria-label="研究平台功能導覽">
-      <a href="#pi-dashboard">研究總覽</a><a href="#pi-products">產品技術</a><a href="#pi-standards">標準組織</a>
-      <a href="#pi-pools">專利池</a><a href="#pi-map">關聯地圖</a><a href="#pi-sep">SEP 證據資料</a>
-    </nav>
+    
 
     <section class="pi-section" id="pi-dashboard">
       <h2>Patent Intelligence｜研究總覽</h2>
       <p class="pi-intro">將產品、技術、標準、專利聲明與專利池分層管理。下列是研究入口與分類，不代表已完成逐件 SEP 必要性驗證。</p>
       <div class="pi-kpis">
-        <div class="pi-kpi"><span>產品研究線</span><strong>6</strong><span>Filogic、T 系列、Genio、Pentonic、Dimensity、AI ASIC</span></div>
-        <div class="pi-kpi"><span>標準／產業組織</span><strong>8</strong><span>依技術領域整理，非全部皆為標準制定組織</span></div>
-        <div class="pi-kpi"><span>專利池／授權計畫</span><strong>5+</strong><span>依公開計畫建立研究索引</span></div>
-        <div class="pi-kpi"><span>逐件 SEP 必要性驗證</span><strong>待建立</strong><span>目前上傳資料未提供可供驗證的完整專利清單</span></div>
-      </div>
-      <div class="pi-callout"><strong>資料判讀原則：</strong>標準相關專利 ≠ 已聲明 SEP；已聲明 SEP ≠ 已確認必要；專利池 Licensor 名單 ≠ 該公司所有相關產品均已取得授權。研究時應保留這三個層次。</div>
+<div class="pi-kpi"><span>技術模組</span><strong id="kpi-mod"></strong><span>六大產品線</span></div>
+<div class="pi-kpi"><span>標準／產業組織</span><strong id="kpi-org"></strong><span>含認證與產業協會</span></div>
+<div class="pi-kpi"><span>專利池／授權計畫</span><strong id="kpi-pool"></strong><span>研究索引，非完整清單</span></div>
+<div class="pi-kpi"><span>已完成逐項對照的 SEP</span><strong id="kpi-sep"></strong><span>尚無專利清單可供驗證</span></div></div>
+<div class="pi-callout"><strong>資料判讀原則：</strong>標準相關專利 ≠ 已聲明 SEP；已聲明 SEP ≠ 已確認必要；專利池 Licensor 名單 ≠ 該公司所有相關產品均已取得授權。研究時應保留這三個層次。</div>
     </section>
 
     <section class="pi-section" id="pi-products">
       <h2>產品 × 技術解析資料庫</h2>
       <p class="pi-intro">先以六大產品線建立技術索引，再以統一九面向模板深入分析。產品與標準的對應屬研究關聯；實際支援規格仍須以各晶片型號的官方 Datasheet、產品頁及認證資料確認。</p>
-      <div class="pi-grid">
-        <article class="pi-card"><h3>Filogic｜Wi-Fi / Bluetooth</h3><p><b>技術模組：</b>RF 前端、PHY、MAC、MLO、OFDMA、MU-MIMO、頻譜管理、Bluetooth LE。</p><p><b>標準方向：</b>IEEE 802.11 系列；Bluetooth Core Specification。</p><p><b>解析重點：</b>PHY 調變與編碼、MAC 排程、通道接取、多鏈路操作及共存干擾管理。</p><span class="pi-tag">WLAN</span><span class="pi-tag">WPAN</span></article>
-        <article class="pi-card"><h3>T 系列 / Cellular IoT</h3><p><b>技術模組：</b>5G NR、LTE、NB-IoT、LTE-M、RedCap、RF、基頻與協定堆疊。</p><p><b>標準方向：</b>3GPP；ETSI 為區域標準化與聲明資料的重要入口。</p><p><b>解析重點：</b>OFDM、MIMO、HARQ、PSM、eDRX、功率控制與移動性管理。</p><span class="pi-tag">Cellular</span><span class="pi-tag">LPWA</span></article>
-        <article class="pi-card"><h3>Genio｜Edge AI / AIoT</h3><p><b>技術模組：</b>CPU、GPU、NPU、ISP、影像編解碼、記憶體與 I/O。</p><p><b>標準方向：</b>依實際搭載連線、影音及介面模組，分別對應 IEEE、3GPP、USB-IF、HDMI 等規格。</p><p><b>解析重點：</b>異質運算、模型量化、記憶體頻寬、影像管線及功耗管理。</p><span class="pi-tag">Edge AI</span><span class="pi-tag">Multimedia</span></article>
-        <article class="pi-card"><h3>Pentonic｜Smart TV SoC</h3><p><b>技術模組：</b>HEVC、VVC、AV1 解碼、HDR、MEMC、顯示輸出與音訊。</p><p><b>標準方向：</b>ITU-T / ISO/IEC JCT 1/SC 29；AOMedia（AV1 規格生態）。</p><p><b>解析重點：</b>區塊式混合視訊編碼、預測、轉換、量化、熵編碼及硬體解碼管線。</p><span class="pi-tag">Video Codec</span><span class="pi-tag">Display</span></article>
-        <article class="pi-card"><h3>Dimensity｜Mobile SoC</h3><p><b>技術模組：</b>CPU、GPU、NPU、5G Modem、Wi-Fi、Bluetooth、ISP。</p><p><b>標準方向：</b>3GPP、IEEE 802.11、Bluetooth SIG；視產品支援而定。</p><p><b>解析重點：</b>SoC 整合、蜂巢協定堆疊、射頻共存、電源管理與裝置端 AI。</p><span class="pi-tag">Mobile</span><span class="pi-tag">5G</span></article>
-        <article class="pi-card"><h3>Cloud AI ASIC｜客製化晶片</h3><p><b>技術模組：</b>HBM、Chiplet、Die-to-Die、SerDes、PCIe、CXL、先進封裝。</p><p><b>標準方向：</b>PCI-SIG、CXL Consortium、JEDEC、OIF 等（依專案介面選用）。</p><p><b>解析重點：</b>訊號完整性、互連頻寬、封裝熱設計、記憶體一致性與系統效能。</p><span class="pi-tag">AI Accelerator</span><span class="pi-tag">High-speed I/O</span></article>
-      </div>
       <div class="tech-library-head">
         <h3>六大產品線｜統一技術解析模板</h3>
         <p>每個產品線均依相同九個面向整理。點開產品線可閱讀完整分析；涉及型號規格、標準版本與專利必要性的內容，仍須回到官方資料及專利文件逐項核實。</p>
@@ -469,7 +465,7 @@
       <div class="tech-library">
         <details class="tech-profile" open>
           <summary><span>01｜Filogic</span><small>Wi-Fi、Bluetooth、無線連線晶片</small></summary>
-<div class="arch-visual" data-arch="Filogic"><div class="arch-head"><strong>互動式技術架構｜Filogic</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="天線／RF 前端" data-detail="天線、濾波器、功率放大器與低雜訊放大器構成射頻前端；實際整合方式依晶片與模組設計而異。"><b>天線／RF 前端</b><small>無線收發層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="RF Transceiver" data-detail="完成射頻訊號的上／下變頻、增益控制與類比／數位轉換，連接 RF 前端與數位基頻。"><b>RF Transceiver</b><small>無線收發層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Wi-Fi PHY" data-detail="負責 OFDM/OFDMA、調變編碼、通道估測、MIMO 空間處理及封包收發；功能依 Wi-Fi 世代而定。"><b>Wi-Fi PHY</b><small>基頻處理層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="Wi-Fi MAC" data-detail="處理媒介存取、排程、重傳、封包聚合與 QoS；多使用者排程功能依標準版本及型號確認。"><b>Wi-Fi MAC</b><small>媒介控制層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="MLO／OFDMA／MU-MIMO" data-detail="MLO 可在支援的 Wi-Fi 7 設備間管理多條鏈路；OFDMA 與 MU-MIMO 用於資源分配及多使用者傳輸。"><b>MLO／OFDMA／MU-MIMO</b><small>多鏈路／共存</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="Bluetooth LE／Coexistence" data-detail="Bluetooth LE 與 Wi-Fi 可能共享天線或鄰近頻譜，需透過排程、濾波與共存機制降低互相干擾。"><b>Bluetooth LE／Coexistence</b><small>連線共存</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Host／Ethernet／PCIe" data-detail="將資料連接至主處理器、交換器或乙太網路介面；具體介面取決於產品型號。"><b>Host／Ethernet／PCIe</b><small>主機介面</small></button></div></div><div class="arch-detail" aria-live="polite"><b>天線／RF 前端</b><p>天線、濾波器、功率放大器與低雜訊放大器構成射頻前端；實際整合方式依晶片與模組設計而異。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
+<div class="arch-visual" data-arch="Filogic"><div class="arch-head"><strong>互動式技術架構｜Filogic</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="filogic:0" aria-pressed="false" data-title="天線／RF 前端" data-detail="天線、濾波器、功率放大器與低雜訊放大器構成射頻前端；實際整合方式依晶片與模組設計而異。"><b>天線／RF 前端</b><small>無線收發層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="filogic:1" aria-pressed="false" data-title="RF Transceiver" data-detail="完成射頻訊號的上／下變頻、增益控制與類比／數位轉換，連接 RF 前端與數位基頻。"><b>RF Transceiver</b><small>無線收發層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="filogic:2" aria-pressed="false" data-title="Wi-Fi PHY" data-detail="負責 OFDM/OFDMA、調變編碼、通道估測、MIMO 空間處理及封包收發；功能依 Wi-Fi 世代而定。"><b>Wi-Fi PHY</b><small>基頻處理層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="filogic:3" aria-pressed="false" data-title="Wi-Fi MAC" data-detail="處理媒介存取、排程、重傳、封包聚合與 QoS；多使用者排程功能依標準版本及型號確認。"><b>Wi-Fi MAC</b><small>媒介控制層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="filogic:4" aria-pressed="false" data-title="MLO／OFDMA／MU-MIMO" data-detail="MLO 可在支援的 Wi-Fi 7 設備間管理多條鏈路；OFDMA 與 MU-MIMO 用於資源分配及多使用者傳輸。"><b>MLO／OFDMA／MU-MIMO</b><small>多鏈路／共存</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="filogic:5" aria-pressed="false" data-title="Bluetooth LE／Coexistence" data-detail="Bluetooth LE 與 Wi-Fi 可能共享天線或鄰近頻譜，需透過排程、濾波與共存機制降低互相干擾。"><b>Bluetooth LE／Coexistence</b><small>連線共存</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="filogic:6" aria-pressed="false" data-title="Host／Ethernet／PCIe" data-detail="將資料連接至主處理器、交換器或乙太網路介面；具體介面取決於產品型號。"><b>Host／Ethernet／PCIe</b><small>主機介面</small></button></div></div><div class="arch-detail" aria-live="polite"><b>天線／RF 前端</b><p>天線、濾波器、功率放大器與低雜訊放大器構成射頻前端；實際整合方式依晶片與模組設計而異。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
 
           <div class="tech-profile-body">
             <div class="tech-field"><b>1. 技術定義</b><p>Filogic 是聯發科無線連線產品系列，涵蓋 WLAN 與部分 Bluetooth 連線方案，應用於路由器、寬頻閘道器、智慧家庭及終端裝置。不同型號的連線世代與功能組合並不相同。</p></div>
@@ -478,7 +474,7 @@
             <div class="tech-field"><b>4. 技術演進</b><p>Wi-Fi 世代由 Wi-Fi 5（802.11ac）演進至 Wi-Fi 6／6E（802.11ax）、Wi-Fi 7（802.11be），並持續朝更高效率、低延遲與多鏈路協同發展。Wi-Fi 8／802.11bn 的功能與產品支援情況須按標準進度及正式產品資料更新，不可由系列名稱直接推定。</p></div>
             <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號記錄：支援 IEEE 802.11 修訂版、2.4／5／6 GHz 頻段、最大通道頻寬、調變階數、空間串流數、MLO／OFDMA／MU-MIMO 能力、介面、Bluetooth 版本及功耗。未取得 datasheet 的欄位標記「待查」，不以系列最高規格代填。</p></div>
             <div class="tech-field"><b>6. 應用場景</b><p>家用與企業路由器、電信寬頻閘道器、Mesh 節點、智慧電視、串流裝置、智慧家電及具備無線連線的手機／平板等。</p></div>
-            <div class="tech-field"><b>7. 標準組織</b><p>IEEE 802.11 工作組制定 WLAN 標準；Wi-Fi Alliance 推動互通性認證與品牌計畫；Bluetooth SIG 維護 Bluetooth 規格及認證制度。三者角色不同，不應互相替代。</p></div>
+            <div class="tech-field"><b>7. 標準與組織</b><p data-rel-product="filogic"></p></div>
             <div class="tech-field"><b>8. SEP 與專利布局</b><p>研究範圍包括 802.11 標準相關專利聲明、專利家族、權利人及 claim-to-standard mapping。可追蹤 Sisvel Wi-Fi Multimode 等授權計畫，但專利池列名、產品採用 Wi-Fi 技術與個別晶片取得授權是不同事實；目前不將任何未完成 claim chart 的專利標為已確認 SEP。</p></div>
             <div class="tech-field"><b>9. 競爭態勢</b><p>主要比較對象包括 Qualcomm、Broadcom、Realtek 等。比較時應統一晶片定位與世代，評估吞吐量、延遲、RF 效能、功耗、軟體成熟度、認證進度、客戶導入及成本，而非只比較標示的 Wi-Fi 世代。</p></div>
           </div>
@@ -486,7 +482,7 @@
         </details>
         <details class="tech-profile">
           <summary><span>02｜T 系列／Cellular IoT</span><small>蜂巢式數據機、LTE、NB-IoT、LTE-M</small></summary>
-<div class="arch-visual" data-arch="T 系列"><div class="arch-head"><strong>互動式技術架構｜T 系列</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="天線／RF Front-end" data-detail="天線、濾波、功率放大與低雜訊放大鏈路；頻段與 RF 配置需依模組及認證資料確認。"><b>天線／RF Front-end</b><small>無線收發層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="RF Transceiver" data-detail="完成蜂巢式無線訊號收發、頻率轉換與增益控制，連接 RF 與基頻。"><b>RF Transceiver</b><small>無線收發層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Baseband PHY" data-detail="處理 OFDM、通道編碼、調變、HARQ、MIMO 等實體層程序；依 LTE、NB-IoT、LTE-M 或 NR profile 而異。"><b>Baseband PHY</b><small>基頻處理層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="MAC／RLC／PDCP" data-detail="負責無線資源存取、分段重組、重傳、排序與資料加密等協定功能。"><b>MAC／RLC／PDCP</b><small>協定堆疊層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="RRC／NAS" data-detail="處理連線建立、移動性、閒置／連線狀態管理及核心網路信令。"><b>RRC／NAS</b><small>控制與網路層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="PSM／eDRX／省電控制" data-detail="NB-IoT／LTE-M 裝置可依網路與產品支援使用 PSM、eDRX 等機制降低待機功耗。"><b>PSM／eDRX／省電控制</b><small>低功耗功能</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="基地台／核心網路" data-detail="裝置透過基地台連接營運商核心網路；實際支援頻段、Release 與功能須逐型號核對。"><b>基地台／核心網路</b><small>網路端</small></button></div></div><div class="arch-detail" aria-live="polite"><b>天線／RF Front-end</b><p>天線、濾波、功率放大與低雜訊放大鏈路；頻段與 RF 配置需依模組及認證資料確認。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
+<div class="arch-visual" data-arch="T 系列"><div class="arch-head"><strong>互動式技術架構｜T 系列</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="t-series:0" aria-pressed="false" data-title="天線／RF Front-end" data-detail="天線、濾波、功率放大與低雜訊放大鏈路；頻段與 RF 配置需依模組及認證資料確認。"><b>天線／RF Front-end</b><small>無線收發層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="t-series:1" aria-pressed="false" data-title="RF Transceiver" data-detail="完成蜂巢式無線訊號收發、頻率轉換與增益控制，連接 RF 與基頻。"><b>RF Transceiver</b><small>無線收發層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="t-series:2" aria-pressed="false" data-title="Baseband PHY" data-detail="處理 OFDM、通道編碼、調變、HARQ、MIMO 等實體層程序；依 LTE、NB-IoT、LTE-M 或 NR profile 而異。"><b>Baseband PHY</b><small>基頻處理層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="t-series:3" aria-pressed="false" data-title="MAC／RLC／PDCP" data-detail="負責無線資源存取、分段重組、重傳、排序與資料加密等協定功能。"><b>MAC／RLC／PDCP</b><small>協定堆疊層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="t-series:4" aria-pressed="false" data-title="RRC／NAS" data-detail="處理連線建立、移動性、閒置／連線狀態管理及核心網路信令。"><b>RRC／NAS</b><small>控制與網路層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="t-series:5" aria-pressed="false" data-title="PSM／eDRX／省電控制" data-detail="NB-IoT／LTE-M 裝置可依網路與產品支援使用 PSM、eDRX 等機制降低待機功耗。"><b>PSM／eDRX／省電控制</b><small>低功耗功能</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="t-series:6" aria-pressed="false" data-title="基地台／核心網路" data-detail="裝置透過基地台連接營運商核心網路；實際支援頻段、Release 與功能須逐型號核對。"><b>基地台／核心網路</b><small>網路端</small></button></div></div><div class="arch-detail" aria-live="polite"><b>天線／RF Front-end</b><p>天線、濾波、功率放大與低雜訊放大鏈路；頻段與 RF 配置需依模組及認證資料確認。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
 
           <div class="tech-profile-body">
             <div class="tech-field"><b>1. 技術定義</b><p>本研究將 T 系列及相關 Cellular IoT 晶片作為蜂巢式連線產品線觀察，涵蓋特定 4G／5G CPE、LTE-M、NB-IoT 等應用。各產品支援的 RAT、頻段與功能需依確切型號確認，不將不同世代晶片視為同一規格。</p></div>
@@ -495,7 +491,7 @@
             <div class="tech-field"><b>4. 技術演進</b><p>蜂巢式技術由 GSM／UMTS、LTE 演進至 5G NR；IoT 分支包括 LTE-M（eMTC）與 NB-IoT，並延伸至 5G RedCap 等低複雜度裝置方向。應按 3GPP Release 記錄功能導入時間，不把路線圖等同已量產支援。</p></div>
             <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號核對 RAT、3GPP Release、頻段組合、頻寬、Cat／UE 類別、上下載速率、功率等級、MIMO、VoLTE／語音能力、PSM／eDRX、定位、SIM 形式、主機介面及區域認證。</p></div>
             <div class="tech-field"><b>6. 應用場景</b><p>固定無線接取（FWA／CPE）、工業閘道器、智慧電表、追蹤器、物流設備、智慧城市感測器、警報器及長期部署的低功耗 IoT 終端。</p></div>
-            <div class="tech-field"><b>7. 標準組織</b><p>3GPP 制定 GSM／LTE／5G NR 等蜂巢式技術規格；ETSI 是 3GPP 組織夥伴之一，並提供 IPR 聲明資料入口。專利聲明資料庫與標準制定組織的角色須分開描述。</p></div>
+            <div class="tech-field"><b>7. 標準與組織</b><p data-rel-product="t-series"></p></div>
             <div class="tech-field"><b>8. SEP 與專利布局</b><p>以 3GPP Release、規格編號與版本為索引，蒐集 SEP 聲明、專利家族、權利人及必要性分析。Sisvel Cellular IoT 等計畫可作為 LTE-M／NB-IoT 授權研究入口；需逐一核對計畫涵蓋技術、專利清單、授權對象與產品範圍。</p></div>
             <div class="tech-field"><b>9. 競爭態勢</b><p>比較 Qualcomm、Huawei 等蜂巢式晶片／模組供應商，以及專注 IoT 的模組與晶片廠。核心指標為網路相容性、頻段覆蓋、功耗、連線穩定度、模組生態系、認證成本、長期供貨與總體 BOM。</p></div>
           </div>
@@ -503,7 +499,7 @@
         </details>
         <details class="tech-profile">
           <summary><span>03｜Genio</span><small>Edge AI、AIoT、嵌入式運算 SoC</small></summary>
-<div class="arch-visual" data-arch="Genio"><div class="arch-head"><strong>互動式技術架構｜Genio</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="Camera／Sensors" data-detail="相機、麥克風、感測器與外部資料介面提供原始資料；輸入組合依平台型號而異。"><b>Camera／Sensors</b><small>感測／輸入層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="ISP／Video Codec" data-detail="ISP 執行影像前處理與畫質處理；硬體編解碼器處理支援格式的影音串流。"><b>ISP／Video Codec</b><small>影像處理層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="CPU／GPU" data-detail="CPU 執行系統與通用工作負載；GPU 負責圖形、平行運算及部分 AI 工作。"><b>CPU／GPU</b><small>異質運算層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="NPU／Edge AI" data-detail="NPU 加速神經網路推論；模型格式、算力、精度及軟體工具鏈需依 Genio 型號確認。"><b>NPU／Edge AI</b><small>異質運算層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Memory／Interconnect" data-detail="記憶體控制器與片上互連連接運算引擎、影像及 I/O 模組，影響頻寬、延遲與功耗。"><b>Memory／Interconnect</b><small>資料交換層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="Wi-Fi／BT／USB／PCIe" data-detail="連接網路、周邊與擴充裝置；不是每個 Genio 型號都具備相同介面或無線功能。"><b>Wi-Fi／BT／USB／PCIe</b><small>連線／I/O 層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="OS／SDK／AI Runtime" data-detail="作業系統、驅動程式、媒體框架與 AI runtime 將硬體能力提供給終端應用。"><b>OS／SDK／AI Runtime</b><small>軟體／應用層</small></button></div></div><div class="arch-detail" aria-live="polite"><b>Camera／Sensors</b><p>相機、麥克風、感測器與外部資料介面提供原始資料；輸入組合依平台型號而異。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
+<div class="arch-visual" data-arch="Genio"><div class="arch-head"><strong>互動式技術架構｜Genio</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="genio:0" aria-pressed="false" data-title="Camera／Sensors" data-detail="相機、麥克風、感測器與外部資料介面提供原始資料；輸入組合依平台型號而異。"><b>Camera／Sensors</b><small>感測／輸入層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="genio:1" aria-pressed="false" data-title="ISP／Video Codec" data-detail="ISP 執行影像前處理與畫質處理；硬體編解碼器處理支援格式的影音串流。"><b>ISP／Video Codec</b><small>影像處理層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="genio:2" aria-pressed="false" data-title="CPU／GPU" data-detail="CPU 執行系統與通用工作負載；GPU 負責圖形、平行運算及部分 AI 工作。"><b>CPU／GPU</b><small>異質運算層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="genio:3" aria-pressed="false" data-title="NPU／Edge AI" data-detail="NPU 加速神經網路推論；模型格式、算力、精度及軟體工具鏈需依 Genio 型號確認。"><b>NPU／Edge AI</b><small>異質運算層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="genio:4" aria-pressed="false" data-title="Memory／Interconnect" data-detail="記憶體控制器與片上互連連接運算引擎、影像及 I/O 模組，影響頻寬、延遲與功耗。"><b>Memory／Interconnect</b><small>資料交換層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="genio:5" aria-pressed="false" data-title="Wi-Fi／BT／USB／PCIe" data-detail="連接網路、周邊與擴充裝置；不是每個 Genio 型號都具備相同介面或無線功能。"><b>Wi-Fi／BT／USB／PCIe</b><small>連線／I/O 層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="genio:6" aria-pressed="false" data-title="OS／SDK／AI Runtime" data-detail="作業系統、驅動程式、媒體框架與 AI runtime 將硬體能力提供給終端應用。"><b>OS／SDK／AI Runtime</b><small>軟體／應用層</small></button></div></div><div class="arch-detail" aria-live="polite"><b>Camera／Sensors</b><p>相機、麥克風、感測器與外部資料介面提供原始資料；輸入組合依平台型號而異。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
 
           <div class="tech-profile-body">
             <div class="tech-field"><b>1. 技術定義</b><p>Genio 是面向智慧家庭、商用與工業物聯網的嵌入式 SoC 平台，整合通用運算、多媒體、影像處理及邊緣 AI 能力。不同型號在 CPU、GPU、NPU、影像輸入、顯示輸出與連線功能上有差異。</p></div>
@@ -512,7 +508,7 @@
             <div class="tech-field"><b>4. 技術演進</b><p>平台演進方向包括 CPU／GPU 效能提升、NPU 算力與能效增加、多相機與多顯示支援、較高記憶體頻寬，以及從傳統視覺模型擴展至裝置端生成式 AI。需以各代產品正式發布資料確認型號與功能。</p></div>
             <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號記錄製程、CPU 核心組合與頻率、GPU 型號、NPU TOPS（需標註精度與測試條件）、DRAM 類型／頻寬／容量、ISP 相機數與解析度、編解碼格式、顯示輸出、I/O、作業系統支援及工作溫度。</p></div>
             <div class="tech-field"><b>6. 應用場景</b><p>智慧零售 POS／看板、自助服務終端、工業 HMI、機器視覺、智慧攝影機、視訊會議、智慧家電、醫療設備及需要本地低延遲推論的 IoT 裝置。</p></div>
-            <div class="tech-field"><b>7. 標準組織</b><p>標準組織依功能模組分開記錄：IEEE 802.11（WLAN）、Bluetooth SIG（Bluetooth）、3GPP（蜂巢連線）、USB-IF（USB）、PCI-SIG（PCIe）；影音 codec 則依實際支援格式對應 ITU-T／ISO/IEC 或 AOMedia。並非每顆 Genio 都支援全部介面或 codec。</p></div>
+            <div class="tech-field"><b>7. 標準與組織</b><p data-rel-product="genio"></p></div>
             <div class="tech-field"><b>8. SEP 與專利布局</b><p>Genio 的 SEP 風險通常不是「AI SoC」本身，而是實際實作的連線、影音 codec 或介面標準功能。應先確認產品是否實作標準必要功能，再針對 HEVC／VVC／AV1、Wi-Fi、Bluetooth 等分支蒐集專利聲明與授權資料；不得因平台具備影音能力就直接推定涉入特定專利池。</p></div>
             <div class="tech-field"><b>9. 競爭態勢</b><p>比較對象可包括 Qualcomm、NXP、Renesas、Rockchip、Amlogic 及 Intel／AMD 的部分嵌入式平台。評估重點為每瓦效能、AI 推論實測、影像管線、OS／BSP 維護年限、開發工具、工業溫度與供貨週期。</p></div>
           </div>
@@ -520,7 +516,7 @@
         </details>
         <details class="tech-profile">
           <summary><span>04｜Pentonic</span><small>Smart TV SoC、影音與顯示處理</small></summary>
-<div class="arch-visual" data-arch="Pentonic"><div class="arch-head"><strong>互動式技術架構｜Pentonic</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="HDMI／Tuner／Network" data-detail="來自 HDMI、數位電視調諧器或網路串流的影音訊號；介面支援依型號與電視設計而異。"><b>HDMI／Tuner／Network</b><small>訊號輸入層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Demux／Video Decoder" data-detail="解封裝影音串流並進行 HEVC、AV1 或其他型號支援格式的硬體解碼。"><b>Demux／Video Decoder</b><small>影音前端</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="HDR／MEMC／Noise Reduction" data-detail="執行高動態範圍映射、動態補償與降噪等畫質處理；各功能支援範圍須按型號核實。"><b>HDR／MEMC／Noise Reduction</b><small>畫質處理層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="Display Engine／Scaler" data-detail="完成縮放、色彩處理、畫面合成與更新時序管理，輸出至面板。"><b>Display Engine／Scaler</b><small>顯示處理層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Audio Decoder／DSP" data-detail="處理音訊解碼、混音、音效與輸出；格式與認證依產品配置而定。"><b>Audio Decoder／DSP</b><small>音訊處理層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="CPU／Memory／I/O" data-detail="管理智慧電視作業系統、應用程式、記憶體與周邊連接。"><b>CPU／Memory／I/O</b><small>系統控制層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Panel／Audio Output" data-detail="將處理後的影像送至顯示面板，音訊送往喇叭或外接音響。"><b>Panel／Audio Output</b><small>輸出端</small></button></div></div><div class="arch-detail" aria-live="polite"><b>HDMI／Tuner／Network</b><p>來自 HDMI、數位電視調諧器或網路串流的影音訊號；介面支援依型號與電視設計而異。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
+<div class="arch-visual" data-arch="Pentonic"><div class="arch-head"><strong>互動式技術架構｜Pentonic</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="pentonic:0" aria-pressed="false" data-title="HDMI／Tuner／Network" data-detail="來自 HDMI、數位電視調諧器或網路串流的影音訊號；介面支援依型號與電視設計而異。"><b>HDMI／Tuner／Network</b><small>訊號輸入層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="pentonic:1" aria-pressed="false" data-title="Demux／Video Decoder" data-detail="解封裝影音串流並進行 HEVC、AV1 或其他型號支援格式的硬體解碼。"><b>Demux／Video Decoder</b><small>影音前端</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="pentonic:2" aria-pressed="false" data-title="HDR／MEMC／Noise Reduction" data-detail="執行高動態範圍映射、動態補償與降噪等畫質處理；各功能支援範圍須按型號核實。"><b>HDR／MEMC／Noise Reduction</b><small>畫質處理層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="pentonic:3" aria-pressed="false" data-title="Display Engine／Scaler" data-detail="完成縮放、色彩處理、畫面合成與更新時序管理，輸出至面板。"><b>Display Engine／Scaler</b><small>顯示處理層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="pentonic:4" aria-pressed="false" data-title="Audio Decoder／DSP" data-detail="處理音訊解碼、混音、音效與輸出；格式與認證依產品配置而定。"><b>Audio Decoder／DSP</b><small>音訊處理層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="pentonic:5" aria-pressed="false" data-title="CPU／Memory／I/O" data-detail="管理智慧電視作業系統、應用程式、記憶體與周邊連接。"><b>CPU／Memory／I/O</b><small>系統控制層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="pentonic:6" aria-pressed="false" data-title="Panel／Audio Output" data-detail="將處理後的影像送至顯示面板，音訊送往喇叭或外接音響。"><b>Panel／Audio Output</b><small>輸出端</small></button></div></div><div class="arch-detail" aria-live="polite"><b>HDMI／Tuner／Network</b><p>來自 HDMI、數位電視調諧器或網路串流的影音訊號；介面支援依型號與電視設計而異。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
 
           <div class="tech-profile-body">
             <div class="tech-field"><b>1. 技術定義</b><p>Pentonic 是智慧電視系統單晶片平台，整合電視主控、影音解碼、顯示處理、AI 畫質增強、音訊及部分連線／廣播功能，協助電視品牌打造不同解析度與更新率的產品。</p></div>
@@ -529,7 +525,7 @@
             <div class="tech-field"><b>4. 技術演進</b><p>電視 SoC 從 HD／FHD 進入 4K，再向 8K、高更新率、VRR、HDR、多畫面與 AI 畫質處理發展；影音編碼生態由 AVC／HEVC 延伸至 VVC，並有 AV1 等網路影音格式。規格世代與產品上市時間不可混為一談。</p></div>
             <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號核對最大解析度與更新率、解碼 codec／profile／level、HDR 格式、MEMC、VRR、HDMI 版本與頻寬、TCON、色深、音訊格式、廣播制式、DRAM 與 AI 引擎規格。</p></div>
             <div class="tech-field"><b>6. 應用場景</b><p>4K／8K 智慧電視、遊戲電視、串流播放裝置、機上盒、商用顯示器與數位看板。終端功能仍取決於電視品牌的面板、韌體、認證及周邊配置。</p></div>
-            <div class="tech-field"><b>7. 標準組織</b><p>ITU-T 與 ISO/IEC JTC 1／SC 29 共同制定多項視訊編碼標準（如 HEVC、VVC）；AOMedia 維護 AV1 規格；HDMI Forum 管理 HDMI 規格。Dolby 等格式／技術另有各自授權與認證體系。</p></div>
+            <div class="tech-field"><b>7. 標準與組織</b><p data-rel-product="pentonic"></p></div>
             <div class="tech-field"><b>8. SEP 與專利布局</b><p>優先追蹤 HEVC（H.265／ISO/IEC 23008-2）、VVC（H.266／ISO/IEC 23090-3）等標準專利池及專利聲明；AV1 應獨立分析 AOMedia 規格與相關授權計畫。必須按 codec profile、level、工具集及晶片實際解碼能力核對，不以支援某格式直接認定侵權或必要性。</p></div>
             <div class="tech-field"><b>9. 競爭態勢</b><p>可比較 Realtek、Amlogic、Novatek 等電視／顯示晶片供應商。比較面向包括影像畫質、解碼格式覆蓋、更新率、AI 畫質、遊戲延遲、廣播支援、客戶設計導入及整體 BOM 成本。</p></div>
           </div>
@@ -537,7 +533,7 @@
         </details>
         <details class="tech-profile">
           <summary><span>05｜Dimensity</span><small>智慧型手機與行動運算 SoC</small></summary>
-<div class="arch-visual" data-arch="Dimensity"><div class="arch-head"><strong>互動式技術架構｜Dimensity</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="Antenna／RF Front-end" data-detail="天線、濾波器、PA、LNA 與 RF 路徑支援行動網路；頻段與天線配置由終端設計決定。"><b>Antenna／RF Front-end</b><small>無線通訊層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="5G Modem／Baseband" data-detail="執行 5G NR／LTE 協定與基頻處理，包括 PHY、MAC 及更高層協定功能。"><b>5G Modem／Baseband</b><small>數據機層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="CPU" data-detail="執行作業系統、應用程式與一般運算工作；核心數量及架構依 SoC 型號而異。"><b>CPU</b><small>應用運算層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="GPU" data-detail="處理 3D 圖形、顯示及平行運算工作負載。"><b>GPU</b><small>圖形運算層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="NPU／APU" data-detail="加速裝置端 AI 工作，例如影像、語音及生成式 AI 推論；能力需按型號確認。"><b>NPU／APU</b><small>AI 運算層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="ISP／Camera Pipeline" data-detail="接收相機感測器資料，進行降噪、HDR、色彩與影像訊號處理。"><b>ISP／Camera Pipeline</b><small>影像處理層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Memory／Interconnect" data-detail="連接 CPU、GPU、NPU、ISP、顯示及多媒體模組，提供共享記憶體與資料流通路。"><b>Memory／Interconnect</b><small>資料交換層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Display／Wi-Fi／BT／Audio" data-detail="連接顯示器、無線網路、Bluetooth、音訊與周邊；實際整合與版本依產品型號。"><b>Display／Wi-Fi／BT／Audio</b><small>周邊／輸出層</small></button></div></div><div class="arch-detail" aria-live="polite"><b>Antenna／RF Front-end</b><p>天線、濾波器、PA、LNA 與 RF 路徑支援行動網路；頻段與天線配置由終端設計決定。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
+<div class="arch-visual" data-arch="Dimensity"><div class="arch-head"><strong>互動式技術架構｜Dimensity</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="dimensity:0" aria-pressed="false" data-title="Antenna／RF Front-end" data-detail="天線、濾波器、PA、LNA 與 RF 路徑支援行動網路；頻段與天線配置由終端設計決定。"><b>Antenna／RF Front-end</b><small>無線通訊層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="dimensity:1" aria-pressed="false" data-title="5G Modem／Baseband" data-detail="執行 5G NR／LTE 協定與基頻處理，包括 PHY、MAC 及更高層協定功能。"><b>5G Modem／Baseband</b><small>數據機層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="dimensity:2" aria-pressed="false" data-title="CPU" data-detail="執行作業系統、應用程式與一般運算工作；核心數量及架構依 SoC 型號而異。"><b>CPU</b><small>應用運算層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="dimensity:3" aria-pressed="false" data-title="GPU" data-detail="處理 3D 圖形、顯示及平行運算工作負載。"><b>GPU</b><small>圖形運算層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="dimensity:4" aria-pressed="false" data-title="NPU／APU" data-detail="加速裝置端 AI 工作，例如影像、語音及生成式 AI 推論；能力需按型號確認。"><b>NPU／APU</b><small>AI 運算層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="dimensity:5" aria-pressed="false" data-title="ISP／Camera Pipeline" data-detail="接收相機感測器資料，進行降噪、HDR、色彩與影像訊號處理。"><b>ISP／Camera Pipeline</b><small>影像處理層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="dimensity:6" aria-pressed="false" data-title="Video Codec／硬體編解碼" data-detail="天璣 9500 官方規格：解碼支援 HEVC、AVC、VP9、AV1；編碼支援 HEVC、AVC；未列 VVC。其他天璣型號須逐一核對。"><b>Video Codec／硬體編解碼</b><small>影音編解碼層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="dimensity:7" aria-pressed="false" data-title="Memory／Interconnect" data-detail="連接 CPU、GPU、NPU、ISP、顯示及多媒體模組，提供共享記憶體與資料流通路。"><b>Memory／Interconnect</b><small>資料交換層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="dimensity:8" aria-pressed="false" data-title="Display／Wi-Fi／BT／Audio" data-detail="連接顯示器、無線網路、Bluetooth、音訊與周邊；實際整合與版本依產品型號。"><b>Display／Wi-Fi／BT／Audio</b><small>周邊／輸出層</small></button></div></div><div class="arch-detail" aria-live="polite"><b>Antenna／RF Front-end</b><p>天線、濾波器、PA、LNA 與 RF 路徑支援行動網路；頻段與天線配置由終端設計決定。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
 
           <div class="tech-profile-body">
             <div class="tech-field"><b>1. 技術定義</b><p>Dimensity（天璣）是面向智慧型手機及部分行動裝置的 SoC 品牌，整合應用處理器、圖形、AI、影像、蜂巢式數據機及依型號配置的無線連線功能。</p></div>
@@ -546,15 +542,15 @@
             <div class="tech-field"><b>4. 技術演進</b><p>行動平台持續從 4G 走向 5G，並提升 CPU／GPU 效能、AI 運算、相機影像處理、能效、衛星／非地面網路等能力。不同 Dimensity 系列與代際的定位不同，避免用單一旗艦型號規格代表整個品牌。</p></div>
             <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號記錄製程、CPU 架構／頻率、GPU、NPU 算力與精度、記憶體類型／頻寬、ISP 能力、顯示支援、5G NR 頻段與 CA、Wi-Fi／Bluetooth 版本、影像編解碼、封裝與功耗測試條件。</p></div>
             <div class="tech-field"><b>6. 應用場景</b><p>旗艦、中高階與主流智慧手機，以及依平台規格延伸的平板、可攜式裝置或其他行動終端。最終功能會受到手機品牌的射頻設計、散熱、相機模組及軟體調校影響。</p></div>
-            <div class="tech-field"><b>7. 標準組織</b><p>3GPP 制定 LTE／5G NR；IEEE 802.11 制定 WLAN；Bluetooth SIG 維護 Bluetooth 規格；影音編碼則依實際支援格式對應 ITU-T／ISO/IEC 或 AOMedia。Wi-Fi Alliance 的認證角色與 IEEE 標準制定角色應區分。</p></div>
+            <div class="tech-field"><b>7. 標準與組織</b><p data-rel-product="dimensity"></p></div>
             <div class="tech-field"><b>8. SEP 與專利布局</b><p>需按技術模組分開處理：蜂巢式通訊（3GPP／ETSI IPR）、Wi-Fi（IEEE 802.11）、影音 codec（HEVC／VVC 等）及 Bluetooth。蒐集聲明專利、家族、標準版本、權利人與授權範圍，再進行 claim mapping；不能把整顆 SoC 一概標記為 SEP。</p></div>
             <div class="tech-field"><b>9. 競爭態勢</b><p>主要比較對象為 Qualcomm Snapdragon、Apple A 系列及其他區域性手機 SoC。應在相近價位與產品世代比較 CPU／GPU 持續效能、遊戲功耗、AI 實測、影像品質、數據機連線、熱設計、客戶採用與供應鏈成本。</p></div>
           </div>
-        <div class="tech-sources"><b>官方參考：</b><a href="https://www.mediatek.com/products/smartphones/dimensity-5g" target="_blank" rel="noopener">Dimensity 5G 產品總覽</a></div>
+        <div class="tech-sources"><b>官方參考：</b><a href="https://www.mediatek.com/products/smartphones/dimensity-5g" target="_blank" rel="noopener">Dimensity 5G 產品總覽</a><a href="https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500" target="_blank" rel="noopener">Dimensity 9500 規格</a></div>
         </details>
         <details class="tech-profile">
           <summary><span>06｜Cloud AI ASIC</span><small>客製化 AI 加速器與資料中心晶片</small></summary>
-<div class="arch-visual" data-arch="Cloud AI ASIC"><div class="arch-head"><strong>互動式技術架構｜Cloud AI ASIC</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="Host CPU／Network" data-detail="主機 CPU 與網路介面負責工作提交、資料供應、管理及節點間通訊。"><b>Host CPU／Network</b><small>主機／網路層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="PCIe／CXL／SerDes" data-detail="提供主機連接、裝置互連或記憶體語意通訊；採用規格與版本依客戶專案決定。"><b>PCIe／CXL／SerDes</b><small>高速 I/O 層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="Die-to-Die／NoC" data-detail="Chiplet 內部或晶粒間互連負責封包路由、流量控制、同步與資料搬移；可能採標準或專有方案。"><b>Die-to-Die／NoC</b><small>晶片互連層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="Tensor／Matrix Engines" data-detail="矩陣與向量運算單元執行 AI 訓練或推論工作；支援精度、稀疏性與資料流依架構而異。"><b>Tensor／Matrix Engines</b><small>運算層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="SRAM／Cache" data-detail="提供低延遲暫存與資料重用，減少外部記憶體存取及資料搬移能耗。"><b>SRAM／Cache</b><small>片上記憶體層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" aria-pressed="false" data-title="HBM／Memory Controller" data-detail="記憶體控制器連接 HBM 堆疊，提供高頻寬模型權重與中間張量存取。"><b>HBM／Memory Controller</b><small>外部記憶體層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" aria-pressed="false" data-title="2.5D／3D Package／Rack" data-detail="先進封裝整合運算 die 與 HBM，再部署至加速卡、伺服器或機櫃系統；實際拓撲通常受客戶專案限制。"><b>2.5D／3D Package／Rack</b><small>封裝／系統層</small></button></div></div><div class="arch-detail" aria-live="polite"><b>Host CPU／Network</b><p>主機 CPU 與網路介面負責工作提交、資料供應、管理及節點間通訊。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
+<div class="arch-visual" data-arch="Cloud AI ASIC"><div class="arch-head"><strong>互動式技術架構｜Cloud AI ASIC</strong><small>點選任一模組查看功能與研究重點</small></div><div class="arch-legend"><span>輸入／訊號</span><span>核心處理</span><span>控制／介面</span><span>系統輸出</span></div><div class="arch-lane"><div class="arch-lane-label">訊號／輸入與前端</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="asic:0" aria-pressed="false" data-title="Host CPU／Network" data-detail="主機 CPU 與網路介面負責工作提交、資料供應、管理及節點間通訊。"><b>Host CPU／Network</b><small>主機／網路層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="asic:1" aria-pressed="false" data-title="PCIe／CXL／SerDes" data-detail="提供主機連接、裝置互連或記憶體語意通訊；採用規格與版本依客戶專案決定。"><b>PCIe／CXL／SerDes</b><small>高速 I/O 層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="asic:2" aria-pressed="false" data-title="Die-to-Die／NoC" data-detail="Chiplet 內部或晶粒間互連負責封包路由、流量控制、同步與資料搬移；可能採標準或專有方案。"><b>Die-to-Die／NoC</b><small>晶片互連層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">核心處理與控制</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="asic:3" aria-pressed="false" data-title="Tensor／Matrix Engines" data-detail="矩陣與向量運算單元執行 AI 訓練或推論工作；支援精度、稀疏性與資料流依架構而異。"><b>Tensor／Matrix Engines</b><small>運算層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="asic:4" aria-pressed="false" data-title="SRAM／Cache" data-detail="提供低延遲暫存與資料重用，減少外部記憶體存取及資料搬移能耗。"><b>SRAM／Cache</b><small>片上記憶體層</small></button></div></div><div class="arch-lane"><div class="arch-lane-label">記憶體／介面／輸出</div><div class="arch-flow"><button type="button" class="arch-node" data-mid="asic:5" aria-pressed="false" data-title="HBM／Memory Controller" data-detail="記憶體控制器連接 HBM 堆疊，提供高頻寬模型權重與中間張量存取。"><b>HBM／Memory Controller</b><small>外部記憶體層</small></button><span class="arch-join" aria-hidden="true">→</span><button type="button" class="arch-node" data-mid="asic:6" aria-pressed="false" data-title="2.5D／3D Package／Rack" data-detail="先進封裝整合運算 die 與 HBM，再部署至加速卡、伺服器或機櫃系統；實際拓撲通常受客戶專案限制。"><b>2.5D／3D Package／Rack</b><small>封裝／系統層</small></button></div></div><div class="arch-detail" aria-live="polite"><b>Host CPU／Network</b><p>主機 CPU 與網路介面負責工作提交、資料供應、管理及節點間通訊。</p></div><p class="arch-disclaimer">架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。</p></div>
 
           <div class="tech-profile-body">
             <div class="tech-field"><b>1. 技術定義</b><p>Cloud AI ASIC 指為特定雲端客戶或工作負載客製設計的應用專用晶片／XPU，目標是針對模型、資料流、功耗與系統成本進行最佳化；不等同於聯發科公開販售的單一標準化零售產品型號。</p></div>
@@ -563,7 +559,7 @@
             <div class="tech-field"><b>4. 技術演進</b><p>產業演進方向包括更大規模矩陣運算、更高 HBM 容量與頻寬、Chiplet／異質整合、先進封裝、高速 SerDes、光互連及 rack-scale fabric。應區分已公開展示、客戶專案設計、流片與量產等不同成熟度。</p></div>
             <div class="tech-field"><b>5. 關鍵規格</b><p>需依客戶專案追蹤製程節點、算力（並註明精度）、HBM 世代／容量／頻寬、片上 SRAM、晶片間頻寬與延遲、SerDes 速率、PCIe／CXL 版本、封裝尺寸、TDP、散熱、良率及每瓦／每美元效能。</p></div>
             <div class="tech-field"><b>6. 應用場景</b><p>大型語言模型訓練與推論、推薦系統、資料分析、雲端加速服務、資料中心網路卸載及客製化 XPU 叢集。效益須以真實工作負載、系統軟體與整體 TCO 評估。</p></div>
-            <div class="tech-field"><b>7. 標準組織</b><p>JEDEC 維護記憶體相關標準；PCI-SIG 維護 PCI Express；CXL Consortium 維護 CXL；OIF 推動高速互連介面協定。Chiplet／Die-to-Die 介面可能採 UCIe 或專有規格，應按專案實際採用情況記錄。</p></div>
+            <div class="tech-field"><b>7. 標準與組織</b><p data-rel-product="asic"></p></div>
             <div class="tech-field"><b>8. SEP 與專利布局</b><p>此領域須區分公開標準必要專利、介面實作 IP 授權、客戶專有架構、設計服務合約與商業機密。PCIe／CXL／記憶體等標準可能涉及專利，但客製 ASIC 並不因此自動屬於傳統 SEP 專利池；應依介面版本、專利聲明與合約範圍逐項判斷。</p></div>
             <div class="tech-field"><b>9. 競爭態勢</b><p>比較對象包括 Broadcom、Marvell、Alchip（世芯-KY）及其他 ASIC 設計服務商。評估重點為大型專案設計能力、先進製程導入、HBM／封裝供應鏈、SerDes IP、量產良率、客戶黏著度、NRE 與長期量產收入。</p></div>
           </div>
@@ -573,53 +569,20 @@
       <p class="tech-footnote">研究註記：本區為技術分析框架，不構成特定晶片完整規格表、專利侵權意見或 SEP 必要性結論。所有型號規格應附官方 datasheet／產品頁及版本日期；所有 SEP 結論應附專利號、權利要求、標準版本與逐項對照證據。</p>
     </section>
 
-    <section class="pi-section" id="pi-standards">
-      <h2>標準組織與產業協會資料庫</h2>
-      <p class="pi-intro">將制定標準、維護規格、專利聲明管理及產品認證組織分開，不把所有組織統稱為標準制定組織。</p>
-      <div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>組織</th><th>角色</th><th>主要技術／規格</th><th>關聯產品線</th><th>官方入口</th></tr></thead><tbody>
-        <tr><td><b>3GPP</b></td><td>行動通訊技術規格制定合作計畫</td><td>LTE、5G NR、NB-IoT、LTE-M、RedCap</td><td>Dimensity、T 系列</td><td><a href="https://www.3gpp.org/" target="_blank" rel="noopener">3GPP</a></td></tr>
-        <tr><td><b>ETSI</b></td><td>歐洲標準組織；管理 IPR 聲明資料庫</td><td>電信、無線、聲明專利資訊</td><td>蜂巢通訊產品</td><td><a href="https://www.etsi.org/" target="_blank" rel="noopener">ETSI</a> · <a href="https://ipr.etsi.org/" target="_blank" rel="noopener">IPR Database</a></td></tr>
-        <tr><td><b>IEEE 802.11</b></td><td>WLAN 標準工作組</td><td>802.11ax / be 及後續 WLAN 規格</td><td>Filogic、Dimensity</td><td><a href="https://www.ieee802.org/11/" target="_blank" rel="noopener">IEEE 802.11</a></td></tr>
-        <tr><td><b>Wi-Fi Alliance</b></td><td>產業協會；互通性與認證</td><td>Wi-Fi CERTIFIED、互通性測試</td><td>Filogic、Dimensity</td><td><a href="https://www.wi-fi.org/" target="_blank" rel="noopener">Wi-Fi Alliance</a></td></tr>
-        <tr><td><b>ITU-T</b></td><td>聯合國電信標準化部門</td><td>H.264 / AVC、H.265 / HEVC、H.266 / VVC 等</td><td>Pentonic、Genio</td><td><a href="https://www.itu.int/ITU-T/" target="_blank" rel="noopener">ITU-T</a></td></tr>
-        <tr><td><b>ISO/IEC JTC 1</b></td><td>國際標準化組織與 IEC 聯合技術委員會</td><td>多媒體、資訊技術；SC 29 影音編碼</td><td>Pentonic、Genio</td><td><a href="https://www.iso.org/committee/45316.html" target="_blank" rel="noopener">SC 29</a></td></tr>
-        <tr><td><b>Bluetooth SIG</b></td><td>規格制定與認證／品牌管理協會</td><td>Bluetooth BR/EDR、LE、Audio</td><td>Filogic、Dimensity、Airoha</td><td><a href="https://www.bluetooth.com/" target="_blank" rel="noopener">Bluetooth SIG</a></td></tr>
-        <tr><td><b>AOMedia</b></td><td>開放媒體技術產業組織</td><td>AV1、AVIF 等</td><td>Pentonic、Genio</td><td><a href="https://aomedia.org/" target="_blank" rel="noopener">AOMedia</a></td></tr>
-      </tbody></table></div>
-      <div class="pi-callout">Wi-Fi Alliance、Bluetooth SIG、AOMedia 的角色與 IEEE、3GPP、ITU-T 等標準制定機制並不完全相同；研究資料庫應保留「組織角色」欄位。</div>
-    </section>
+    <section class="pi-section" id="pi-standards"><h2>標準組織與標準</h2><p class="pi-intro">版本欄為一般標準世代資訊，本次未逐項向官方查核；個別晶片支援版本以 datasheet 為準。</p><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>組織</th><th>角色</th><th>標準</th><th>入口</th></tr></thead><tbody id="pi-org-rows"></tbody></table></div><h3 style="margin:18px 0 8px">標準編號／版本</h3><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>標準</th><th>版本</th><th>組織</th><th>使用模組</th></tr></thead><tbody id="pi-std-rows"></tbody></table></div></section>
 
-    <section class="pi-section" id="pi-pools">
-      <h2>標準專利池與授權計畫</h2>
-      <p class="pi-intro">專利池是特定專利集合及授權安排，不等於標準組織。列入研究索引不代表聯發科或其每一項產品必然是被授權人或授權人。</p>
-      <div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>專利池／計畫</th><th>技術範圍</th><th>管理／授權平台</th><th>研究時應核對</th><th>官方入口</th></tr></thead><tbody>
-        <tr><td><b>HEVC Advance</b></td><td>HEVC / H.265</td><td>Access Advance</td><td>最新 Licensors、專利清單、產品定義及費率</td><td><a href="https://accessadvance.com/hevc-advance-patent-pool-licensors/" target="_blank" rel="noopener">Licensors</a></td></tr>
-        <tr><td><b>VVC Advance</b></td><td>VVC / H.266</td><td>Access Advance</td><td>最新 Licensors、必要性聲明與授權範圍</td><td><a href="https://accessadvance.com/vvc-advance-patent-pool-list-of-licensors/" target="_blank" rel="noopener">Licensors</a></td></tr>
-        <tr><td><b>Video Distribution Patent Pool</b></td><td>視訊分發相關技術</td><td>Access Advance</td><td>區分 Licensor、Licensee 與其他參與角色</td><td><a href="https://accessadvance.com/" target="_blank" rel="noopener">Access Advance</a></td></tr>
-        <tr><td><b>Sisvel Cellular IoT</b></td><td>LTE-M、NB-IoT</td><td>Sisvel</td><td>專利權人名單、專利家族、標準版本及授權對象</td><td><a href="https://www.sisvel.com/licensing-programmes/iot/cellular-iot" target="_blank" rel="noopener">計畫頁面</a></td></tr>
-        <tr><td><b>Sisvel Wi-Fi Multimode</b></td><td>Wi-Fi 多代標準</td><td>Sisvel</td><td>計畫涵蓋標準、授權人名單、費率與生效日期</td><td><a href="https://www.sisvel.com/licensing-programmes/Wi-Fi/wi-fi-mm/" target="_blank" rel="noopener">計畫頁面</a></td></tr>
-      </tbody></table></div>
-      <p class="pi-muted" style="margin-top:9px">註：以上是建議追蹤的計畫索引，並非完整專利池清單；費率、參與者及授權條款可能更新，應以各計畫最新公告與合約為準。</p>
-    </section>
+    <section class="pi-section" id="pi-pools"><h2>專利池與授權計畫</h2><p class="pi-intro">列入索引不代表聯發科或其產品必然是授權人或被授權人。費率與名單以各計畫最新公告為準。</p><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>專利池</th><th>範圍</th><th>管理方</th><th>備註與相關標準</th><th>入口</th></tr></thead><tbody id="pi-pool-rows"></tbody></table></div></section>
 
-    <section class="pi-section" id="pi-map">
-      <h2>產品 → 技術 → 標準 → SEP → 專利池關聯地圖</h2>
-      <p class="pi-intro">選擇產品線，查看目前建立的研究關聯。箭頭代表研究分析路徑，不代表已完成逐件專利必要性比對。</p>
-      <div class="pi-toolbar"><label class="pi-muted" for="pi-product-select">選擇產品線</label><select id="pi-product-select">
-        <option value="filogic">Filogic</option><option value="t-series">T 系列 / Cellular IoT</option><option value="genio">Genio</option><option value="pentonic">Pentonic</option><option value="dimensity">Dimensity</option><option value="asic">Cloud AI ASIC</option>
-      </select></div>
-      <div id="pi-flow" class="pi-flow" aria-live="polite"></div>
-      <div id="pi-map-notes" class="pi-card"></div>
-    </section>
+    <section class="pi-section" id="pi-map"><h2>44 個技術模組關聯查詢</h2><p class="pi-intro">點選模組，查看標準組織、標準編號／版本、SEP 證據與專利池。模組與標準的對應屬研究關聯，不代表任一型號實際支援。</p><div class="pi-toolbar"><select id="pi-product-select" aria-label="依產品篩選"><option value="all">全部產品</option><option value="filogic">Filogic</option><option value="t-series">T 系列 / Cellular IoT</option><option value="genio">Genio</option><option value="pentonic">Pentonic</option><option value="dimensity">Dimensity</option><option value="asic">Cloud AI ASIC</option></select><input id="rel-search" type="search" placeholder="搜尋模組、標準、組織、專利池…" aria-label="搜尋技術模組"></div><p id="rel-count" class="pi-muted" aria-live="polite"></p><div id="rel-modules" class="rel-grid"></div><div id="rel-panel" class="pi-card" aria-live="polite"></div></section>
 
     <section class="pi-section" id="pi-sep">
       <h2>SEP 證據資料庫｜查核與分級</h2>
-      <p class="pi-intro">目前上傳的原始頁面沒有提供完整的專利號、專利家族、標準條文及 claim mapping，因此這裡先建立可持續填入資料的證據管理表，不虛構專利紀錄。</p>
+      <p class="pi-intro">以「標準」為單位管理證據。目前沒有任何項目完成必要性驗證，因此一律不標示為已確認 SEP。</p>
       <div class="pi-toolbar">
         <input id="pi-sep-search" type="search" placeholder="搜尋技術、標準或專利權人…" aria-label="搜尋 SEP 研究資料">
         <select id="pi-evidence-filter" aria-label="依證據狀態篩選"><option value="all">全部證據狀態</option><option value="A">A｜完成逐項對照</option><option value="B">B｜公開 SEP 聲明</option><option value="C">C｜專利池角色證據</option><option value="D">D｜技術關聯待查</option></select>
       </div>
-      <div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>研究項目</th><th>產品／技術</th><th>標準／專利池</th><th>證據狀態</th><th>目前缺少的證據</th></tr></thead><tbody id="pi-sep-rows"></tbody></table></div>
+      <div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>研究項目</th><th>證據狀態</th><th>依據</th><th>專利池</th><th>缺少的證據</th><th>模組</th></tr></thead><tbody id="pi-sep-rows"></tbody></table></div>
       <div class="pi-callout"><b>證據分級：</b>A＝專利 claim 與標準條文已逐項比對；B＝資料庫有 SEP 聲明但未獨立驗證必要性；C＝有專利池參與／授權角色證據，但未證明特定專利必要性；D＝只有技術關聯或研究假設。分級是本網站的研究管理方法，不是官方法律認證。</div>
     </section>
 
@@ -629,6 +592,104 @@
   </div>
 
   <script>
+// 唯一關聯資料來源：模組 → 標準(S) → 組織(O)／專利池(P)／SEP 證據(E)。以 ID 互相引用。
+const REG = (() => {
+  const O = {}; [
+    ["3gpp","3GPP","行動通訊技術規格制定合作計畫","https://www.3gpp.org/"],
+    ["etsi","ETSI","歐洲標準組織；管理 IPR 聲明資料庫","https://ipr.etsi.org/"],
+    ["ieee","IEEE SA","IEEE 802.11 / 802.3 標準制定","https://www.ieee802.org/11/"],
+    ["wfa","Wi-Fi Alliance","產業協會；互通性認證，非 802.11 制定者","https://www.wi-fi.org/"],
+    ["btsig","Bluetooth SIG","規格制定與認證／品牌管理","https://www.bluetooth.com/"],
+    ["itu","ITU-T","聯合國電信標準化部門","https://www.itu.int/ITU-T/"],
+    ["iso","ISO/IEC JTC 1","國際標準聯合技術委員會（SC 29 影音編碼）","https://www.iso.org/committee/45316.html"],
+    ["aom","AOMedia","開放媒體產業組織","https://aomedia.org/"],
+    ["webm","WebM Project（Google）","開放格式專案，非正式標準組織","https://www.webmproject.org/"], ["hdmi","HDMI Forum","HDMI 規格"], ["mipi","MIPI Alliance","行動與嵌入式介面規格"],
+    ["usbif","USB-IF","USB 規格與認證"], ["pcisig","PCI-SIG","PCI Express 規格"],
+    ["cxl","CXL Consortium","CXL 規格"], ["ucie","UCIe Consortium","晶粒互連規格"],
+    ["jedec","JEDEC","記憶體與封裝相關標準"], ["oif","OIF","高速電氣／光互連協定"]
+  ].forEach(([id,name,role,url]) => O[id] = {id,name,role,url});
+
+  const P = {}; [
+    ["hevc","HEVC Advance","Access Advance","HEVC / H.265","HFI 列名授權人。","https://accessadvance.com/hevc-advance-patent-pool-licensors/"],
+    ["vvc","VVC Advance","Access Advance","VVC / H.266","HFI 列名授權人。","https://accessadvance.com/vvc-advance-patent-pool-list-of-licensors/"],
+    ["vcl","VCL Advance（原 Via LA HEVC/VVC 池）","Access Advance 旗下管理公司","HEVC / VVC","2025/12 由 Access Advance 收購管理公司，仍為獨立專利池。","https://accessadvance.com/licensing-programs/vcl-advance/"],
+    ["vdp","Video Distribution Patent Pool","Access Advance","視訊分發服務","HFI 列名授權人；對象為內容分發，不等同晶片解碼授權。","https://accessadvance.com/vdp-pool-licensors/"],
+    ["av1","Sisvel VP9／AV1","Sisvel","VP9、AV1","AOMedia 的免權利金承諾僅涵蓋參與者專利；聯發科角色未查證。",""],
+    ["avc","Via LA AVC/H.264","Via LA","AVC / H.264","聯發科角色未查證。",""],
+    ["ciot","Sisvel Cellular IoT","Sisvel","LTE-M、NB-IoT","HFI 列名專利權人。","https://www.sisvel.com/licensing-programmes/iot/cellular-iot"],
+    ["wifimm","Sisvel Wi-Fi Multimode","Sisvel","Wi-Fi 多代","2026/1 啟動。一般成品合規費率：Wi-Fi 6 US$0.50、Wi-Fi 7 US$0.60；標準費率 US$0.60 / US$0.72；企業級 AP 另計。聯發科未列於授權人名單。","https://www.sisvel.com/licensing-programmes/Wi-Fi/wi-fi-mm/"],
+    ["avwifi","Avanci Wi-Fi（車用）","Avanci","車用 Wi-Fi 6","2026/3 推出；僅適用車用方案。","https://www.lexology.com/library/detail.aspx?g=ab281f4f-0d6f-4675-999e-a8ea6aa60671"]
+  ].forEach(([id,name,manager,scope,note,url]) => P[id] = {id,name,manager,scope,note,url});
+
+  // [id, 組織, 標準編號, 版本／世代, 名稱, 專利池]
+  const S = {}; [
+    ["wifi6","ieee","IEEE 802.11ax","802.11ax-2021","Wi-Fi 6／6E","wifimm avwifi"],
+    ["wifi7","ieee","IEEE 802.11be","802.11be-2024","Wi-Fi 7（含 MLO）","wifimm"],
+    ["wifi8","ieee","IEEE P802.11bn","草案（制定中）","Wi-Fi 8",""],
+    ["wfacert","wfa","Wi-Fi CERTIFIED","依認證世代","互通性認證",""],
+    ["bt","btsig","Bluetooth Core Specification","6.x（依型號）","Bluetooth BR/EDR、LE",""],
+    ["eth","ieee","IEEE 802.3","依速率修訂版","Ethernet",""],
+    ["nrrf","3gpp","3GPP TS 38.101","Rel-15 起","NR 終端射頻要求",""],
+    ["nrphy","3gpp","3GPP TS 38.211–214","Rel-15 起（RedCap：Rel-17）","5G NR 實體層",""],
+    ["nrl2","3gpp","3GPP TS 38.321 / 322 / 323","Rel-15 起","NR MAC／RLC／PDCP",""],
+    ["nrrrc","3gpp","3GPP TS 38.331；TS 24.501","Rel-15 起","NR RRC；5G NAS",""],
+    ["lte","3gpp","3GPP TS 36 系列","Rel-8 起","LTE",""],
+    ["ciot","3gpp","3GPP TS 36.211 / 36.331","Rel-13 起","LTE-M、NB-IoT","ciot"],
+    ["psm","3gpp","3GPP TS 23.682","PSM：Rel-12；eDRX：Rel-13","IoT 省電機制","ciot"],
+    ["avc","itu","ITU-T H.264 / ISO/IEC 14496-10","依版次與 profile","AVC","avc"],
+    ["hevc","itu","ITU-T H.265 / ISO/IEC 23008-2","依版次與 profile","HEVC","hevc vcl"],
+    ["vvc","itu","ITU-T H.266 / ISO/IEC 23090-3","依版次與 profile","VVC","vvc vcl"],
+    ["av1","aom","AV1 Bitstream & Decoding Process","AV1 1.0","AV1","av1"],
+    ["vp9","webm","VP9 Bitstream & Decoding Process","VP9","VP9（Google／WebM 開放規格）","av1"],
+    ["aac","iso","ISO/IEC 14496-3","依版次","AAC 等音訊編碼",""],
+    ["hdmi","hdmi","HDMI Specification","2.1 系列（依型號）","影音介面",""],
+    ["csi","mipi","MIPI CSI-2","依型號","相機介面",""],
+    ["dsi","mipi","MIPI DSI-2","依型號","顯示介面",""],
+    ["usb","usbif","USB 3.2 / USB4","依型號","USB",""],
+    ["pcie","pcisig","PCI Express Base Specification","依型號／專案（如 5.0、6.0）","PCIe",""],
+    ["cxl","cxl","Compute Express Link","依專案（如 3.x）","CXL",""],
+    ["ucie","ucie","UCIe","依專案","Die-to-Die",""],
+    ["lpddr","jedec","JEDEC JESD209-5","LPDDR5 系列（依型號）","行動記憶體",""],
+    ["hbm","jedec","JEDEC JESD238 / JESD270-4","HBM3 / HBM4（依專案）","高頻寬記憶體",""],
+    ["cei","oif","OIF CEI","如 CEI-112G（依專案）","SerDes 電氣介面",""]
+  ].forEach(([id,org,no,ver,name,pools]) => S[id] = {id,org,no,ver,name,pools:pools?pools.split(" "):[]});
+
+  // SEP 證據：A 逐項對照／B SEP 聲明／C 專利池角色／D 技術關聯。目前沒有任何 A、B。
+  const C = (note,src) => ({level:"C",note,src});
+  const E = {
+    wifi6: C("聯發科曾列 Sisvel Wi-Fi 6 池授權人（ip fray，2025/4，屬歷史紀錄）","https://ipfray.com/huaweis-two-upc-lawsuits-against-mediatek-add-another-jurisdiction-to-a-dispute-that-actually-has-its-center-of-gravity-in-china/"),
+    hevc: C("HFI 列名 HEVC Advance 授權人",P.hevc.url),
+    vvc: C("HFI 列名 VVC Advance 授權人",P.vvc.url),
+    ciot: C("HFI 列名 Sisvel Cellular IoT 專利權人",P.ciot.url)
+  };
+  Object.values(S).forEach(s => {
+    s.evidence = E[s.id] || {level:"D", note: /^nr|^lte/.test(s.id) ? "僅技術關聯。聯發科／HFI 曾在英國訴訟主張部分 4G／5G 專利必要，屬當事人主張，未經本頁驗證" : "僅技術關聯"};
+  });
+
+  // 每個產品依架構圖模組順序列出標準 ID；空字串＝無直接對應的強制標準
+  const M = {
+    filogic:["wifi6 wifi7","wifi6 wifi7","wifi6 wifi7 wifi8","wifi6 wifi7 wifi8 wfacert","wifi6 wifi7","bt","eth pcie"],
+    "t-series":["nrrf lte ciot","nrrf lte ciot","nrphy lte ciot","nrl2 lte ciot","nrrrc lte ciot","psm ciot","nrrrc lte ciot"],
+    genio:["csi","avc hevc av1","","","lpddr","wifi6 bt usb pcie",""],
+    pentonic:["hdmi wifi6 eth","hevc vvc av1 avc","","","aac","usb lpddr","hdmi"],
+    dimensity:["nrrf lte","nrphy nrl2 nrrrc lte","","","","csi","avc hevc vp9 av1","lpddr","dsi wifi6 wifi7 bt aac"],
+    asic:["pcie eth","pcie cxl cei","ucie","","","hbm",""]
+  };
+  const PR = {
+    filogic:{name:"Filogic",note:"晶片支援的 Wi-Fi 世代需逐型號確認。"},
+    "t-series":{name:"T 系列 / Cellular IoT",note:"華為與聯發科的蜂巢 SEP 爭訟已於 2025/10 和解。HFI 列名專利池不代表 T 系列晶片均已取得授權。Avanci 4G／5G 為車用方案，不直接適用於 CPE 或水電表。"},
+    genio:{name:"Genio",note:"只有實際實作受專利涵蓋的標準功能，才需進行 SEP／授權分析。"},
+    pentonic:{name:"Pentonic",note:"AV1 由 AOMedia 制定，非 ITU-T 或 ISO/IEC 標準。"},
+    dimensity:{name:"Dimensity",note:"依通訊與影音模組分開追蹤。歐盟法院 Huawei v. ZTE (2015) 是歐盟境內善意談判的重要參考。"},
+    asic:{name:"Cloud AI ASIC",note:"介面 IP 授權與客製合約，不同於 SEP 專利池授權。"}
+  };
+  const uniq = a => [...new Set(a)];
+  const productStds = pid => uniq(M[pid].join(" ").split(" ").filter(Boolean));
+  const productPools = pid => uniq(productStds(pid).flatMap(s => S[s].pools));
+  return {O,P,S,M,PR,productStds,productPools};
+})();
+</script>
+<script>
     const competitors = ["全部顯示", "高通 Qualcomm", "華為 Huawei", "博通 Broadcom", "瑞昱 Realtek", "聯詠 Novatek", "晶晨 Amlogic", "AMD", "英特爾 Intel", "蘋果 Apple", "世芯-KY"];
 
     const CHECKED = "2026-12-24";
@@ -657,15 +718,8 @@
           "聯發科：鎖定 Android 裝置、電信寬頻與高階路由器（Filogic 8000 系列）。"
         ],
         sepSummary: "聯發科曾列為 Sisvel Wi-Fi 6 池授權人（ip fray，2025/4），但未列於現行 Wi-Fi Multimode 授權人名單。",
-        sepPools: "外部參考池：Sisvel Wi-Fi Multimode、Avanci Wi-Fi（車用）",
-        sepDetail: [
-          "Sisvel Wi-Fi Multimode（2026/1 啟動）：一般成品合規費率 Wi-Fi 6 為每台 US$0.50、Wi-Fi 7 為 US$0.60；標準費率為 US$0.60 / US$0.72。企業級 AP 費率另計。",
-          "Avanci Wi-Fi（2026/3 推出）：首個方案為車用 Wi-Fi 6 Vehicle；截至 2026/11 公開被授權人含 Ford、GM、Mercedes-Benz、Renault、Volvo。",
-          "專利池之外仍可進行雙邊授權，相關訴訟風險需一併評估。"
-        ],
         dynamics: "2026 年 Wi-Fi 授權呈現 Sisvel 多模池、Avanci 車用方案與雙邊授權並行。",
         sources: ["sisvel", "sisvel6", "avanci", "wifi8"],
-        archFlow: ["RF / 天線前端", "Combo 射頻與基頻", "MCU / 封包排程", "Wi-Fi 6/7/8 + BLE"],
         archNotes: [
           "同頻段（2.4/5/6GHz）射頻與數位邏輯整合，減少 PCB 面積與配對延遲。",
           "高階網關型（如 Filogic 880、8000 系列）強化多鏈路排程與 offload 引擎；輕量型（如 Filogic 130）可內建 MCU 與語音處理。"
@@ -687,15 +741,8 @@
           "聯發科：推進 5G RedCap、Pre-6G 與 NTN 衛星通訊。"
         ],
         sepSummary: "蜂巢 SEP 核心戰場。聯發科與華為的蜂巢 SEP 爭訟已於 2025 年 10 月和解。",
-        sepPools: "雙邊授權；NB-IoT / LTE-M：Sisvel Cellular IoT（HFI 為專利權人）",
-        sepDetail: [
-          "3GPP 標準涵蓋核心網、RAN 與低功耗廣域協定，必要專利多向 ETSI 宣告。",
-          "華為與聯發科 2025/10 和解，結束近 50 件案件。",
-          "Avanci 4G / 5G 為車用方案，不直接適用於 CPE 或水電表。"
-        ],
         dynamics: "跨國 FRAND 管轄權與晶片／終端授權層級仍是觀察重點。",
         sources: ["settle", "iot"],
-        archFlow: ["PA / 濾波器模組", "5G/NB-IoT 基頻 Modem", "協定堆疊與安全引擎", "PCIe / UART 外掛介面"],
         archNotes: [
           "電信頻段功率放大與射頻前端複雜，通常獨立為 Modem 晶片或模組。",
           "NB-IoT 著重 PSM / eDRX 休眠排程，讓電池供電終端可運作數年。"
@@ -717,15 +764,8 @@
           "瑞昱：以 Ameba Pro 系列切入低功耗視覺與家電；聯發科 Genio 偏向更高算力多模態。"
         ],
         sepSummary: "邊緣影像與顯示高度依賴視訊編解碼（HEVC / VVC / AV1）與多元專利池。",
-        sepPools: "HEVC Advance、VVC Advance、VCL Advance（原 Via LA 池）、Sisvel",
-        sepDetail: [
-          "視訊編解碼授權影響攝影機、機上盒與智慧看板 BOM。",
-          "Access Advance 於 2025/12 收購 Via LA HEVC/VVC 池的管理公司，VCL Advance 仍為獨立專利池。",
-          "AV1 由 AOMedia 制定；「免權利金」僅涵蓋成員專利，Sisvel 另設有 AV1 池。"
-        ],
         dynamics: "邊緣視覺從單純偵測走向多模態 VLM 與本地推論。2026/3 發表 Genio Pro、420、360。",
         sources: ["vcl", "av1", "genio"],
-        archFlow: ["MIPI 鏡頭 / 感測器", "ISP + NPU 邊緣推論", "CPU (Linux/Android)", "MQTT/HTTP 與外掛連線"],
         archNotes: [
           "作為系統『大腦』，內部常含基礎連線，高階需求可外掛 Filogic 或 5G Modem。",
           "透過硬體編解碼器與 NPU 分工，降低長時間推論功耗。"
@@ -747,15 +787,8 @@
           "聯發科：全球智慧電視晶片市占領先，覆蓋旗艦 8K/4K 144Hz 到主流機型。"
         ],
         sepSummary: "智慧電視是視訊編解碼 SEP 最核心的終端應用場景，高度依賴多個專利池。",
-        sepPools: "HEVC Advance、VVC Advance、VCL Advance（原 Via LA 池）、Sisvel（另涉 HDMI / 影音介面授權）",
-        sepDetail: [
-          "視訊解碼（H.265/HEVC、H.266/VVC、AV1）直接影響電視與串流盒的每台授權成本。",
-          "Access Advance 於 2025/12 收購 Via LA HEVC/VVC 池的管理公司，VCL Advance 仍為獨立專利池。",
-          "AV1 由 AOMedia 制定，非 ITU-T 或 ISO/IEC 標準。"
-        ],
         dynamics: "2026 年高階智慧電視持續導入 AI 超解析度（AI-SR）、Dolby Vision IQ 與 Wi-Fi 7 連網協同（常搭配 Filogic 網卡）。",
         sources: ["vcl", "av1"],
-        archFlow: ["HDMI 2.1 / 串流輸入", "HEVC/VVC/AV1 硬體解碼", "AI 畫質增強 + MEMC", "4K/8K 高更新率面板輸出"],
         archNotes: [
           "內建專用視訊解碼引擎與獨立 AI 畫質處理單元（APU），確保 4K/8K 串流與遊戲畫面低延遲。",
           "通常搭配外部 Wi-Fi/藍牙晶片（如 Filogic）以提供無縫影音投射與語音遙控體驗。"
@@ -773,15 +806,8 @@
         hwSummary: "整合 CPU、GPU、NPU、5G 數據機與連網的核心平台，為營收與規模基本盤之一。",
         hwDetail: ["高通：主攻旗艦與高階市場，並向 PC/車用延伸。", "蘋果：A 系列採垂直整合封閉生態。", "華為：以自研晶片鞏固特定市場。"],
         sepSummary: "同時疊加 5G、Wi-Fi 與視訊編解碼 SEP，非依賴單一消費池。",
-        sepPools: "雙邊授權（搭配視訊專利池）",
-        sepDetail: [
-          "FRAND 談判常圍繞全球費率與多法域程序。",
-          "歐盟法院 Huawei v. ZTE (2015) 架構是歐盟境內善意談判的重要參考。",
-          "華為與聯發科的蜂巢 SEP 爭訟已於 2025/10 和解。"
-        ],
         dynamics: "旗艦 NPU 算力與能效比決定品牌採用與定價權。",
         sources: ["settle"],
-        archFlow: ["應用處理器 CPU/GPU", "生成式 AI NPU", "整合式 5G Modem", "Wi-Fi / BT / 影像 ISP"],
         archNotes: ["極致面積與功耗預算下，採高度整合 SoC 架構。", "支援裝置端大型模型推論，減少雲端延遲。"],
         applications: [
           { name: "旗艦與中高階智慧手機", desc: "遊戲、拍照、AI 助理與 5G 雙卡連網。", combo: "天璣 9000 / 8000 系列" },
@@ -795,11 +821,8 @@
         hwSummary: "切入雲端巨頭第二供應鏈，聚焦先進製程整合、封裝與高速 SerDes 互連。",
         hwDetail: ["博通：雲端 XPU 與 AI 網通晶片現任霸主。", "世芯-KY：專注高階製程與先進封裝客製設計。"],
         sepSummary: "以專有 IP、SerDes 與封裝架構保護為主，較少走傳統電信 SEP 專利池。",
-        sepPools: "不適用電信專利池（雙邊 IP 授權與保密合約）",
-        sepDetail: ["重點在晶片間互連頻寬、功耗牆與良率控制。", "商業模式偏 NRE 與量產分潤。"],
         dynamics: "雲端客戶分散供應鏈，帶動客製化加速器能見度。",
         sources: [],
-        archFlow: ["HBM / 記憶體介面", "矩陣運算核心", "Die-to-Die 互連", "高速 SerDes 網路"],
         archNotes: ["依客戶模型拓撲客製化算力與記憶體比例。", "先進封裝與訊號完整性是成敗關鍵。"],
         applications: [
           { name: "雲端訓練／推論叢集", desc: "針對特定工作負載最佳化每瓦算力。", combo: "客製 XPU + 高速交換" },
@@ -807,6 +830,12 @@
         ]
       }
     ];
+
+    data.forEach(d => {
+      const ids = REG.productPools(d.id);
+      d.sepPools = ids.map(p => REG.P[p].name).join("、") || "本頁未收錄專利池";
+      d.sepDetail = [REG.PR[d.id].note, ...ids.map(p => `<button type="button" class="rel-chip" data-goto="pool-${p}">${REG.P[p].name}</button>`)];
+    });
 
     let currentMode = "hw";
     let activeCompetitor = "全部顯示";
@@ -874,34 +903,6 @@
       });
     }
 
-    function renderArchSvg(flow) {
-      const boxes = flow.map((label, idx) => {
-        const x = 16 + idx * 215;
-        const arrow = idx < flow.length - 1
-          ? `<path d="M ${x + 172} 42 L ${x + 205} 42" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>`
-          : "";
-        return `
-          <rect x="${x}" y="18" width="170" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="${x + 85}" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${label}</text>
-          ${arrow}
-        `;
-      }).join("");
-      const width = flow.length * 215 + 20;
-
-      return `
-        <div class="diagram-wrap">
-          <svg width="${width}" height="84" viewBox="0 0 ${width} 84" role="img" aria-label="架構示意圖：${flow.join(" → ")}">
-            <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
-              </marker>
-            </defs>
-            ${boxes}
-          </svg>
-        </div>
-      `;
-    }
-
     function renderSources(item) {
       if (!item.sources.length) return `<div class="sources">本卡片的 SEP 敘述尚未附來源。</div>`;
       const links = item.sources.map(key => `<a href="${SRC[key][1]}" target="_blank" rel="noopener">${SRC[key][0]}</a>`).join("");
@@ -932,10 +933,9 @@
       } else if (activeTab === "arch") {
         bodyHtml = `
           <div class="detail-box">
-            <h3>訊號與資料流架構示意</h3>
-            ${renderArchSvg(item.archFlow)}
             <h3>核心設計原理</h3>
             <ul>${item.archNotes.map(n => `<li>${n}</li>`).join("")}</ul>
+            <button type="button" class="rel-chip" data-product="${item.id}">查看本產品技術模組與標準關聯 →</button>
           </div>
         `;
       } else {
@@ -996,47 +996,7 @@
   </script>
 
 
-  <script>
-    // Research relationship data: hypotheses and verified public-listing references must remain distinct.
-    (function(){
-      const mapData = {
-        "filogic": {tech:"WLAN PHY/MAC、MLO、OFDMA、MU-MIMO、Bluetooth LE", standard:"IEEE 802.11；Bluetooth Core Specification", sep:"需逐項檢索聲明專利並比對 claim 與規格條文", pool:"Sisvel Wi-Fi Multimode 等計畫；須核對當期專利清單與授權範圍", note:"Wi-Fi Alliance 主要負責互通性與認證，不是 IEEE 802.11 的替代品。Filogic 晶片型號支援的 Wi-Fi 世代需逐型號確認。"},
-        "t-series": {tech:"5G NR、LTE、NB-IoT、LTE-M、RedCap", standard:"3GPP；ETSI IPR 聲明資料庫", sep:"蜂巢通訊 SEP 聲明與專利家族需按 3GPP 規格版本追蹤", pool:"Sisvel Cellular IoT（LTE-M / NB-IoT）", note:"HFI 在 Cellular IoT 計畫的公開列名可作為專利池角色研究入口，但不能據此推論所有 T 系列晶片均已取得授權。"},
-        "genio": {tech:"CPU/GPU/NPU、ISP、視訊編解碼、連線介面", standard:"依晶片實際功能對應 IEEE、3GPP、ITU-T/ISO/IEC、USB 等", sep:"需先確認晶片支援的 codec profile、level 與介面規格，再做必要性分析", pool:"HEVC Advance、VVC Advance 等影音計畫（按功能與產品範圍核對）", note:"Genio 是異質運算平台；只有實際實作受專利涵蓋的標準功能，才進一步進行 SEP／授權分析。"},
-        "pentonic": {tech:"HEVC/VVC/AV1 解碼、HDR、MEMC、顯示處理", standard:"ITU-T / ISO/IEC（HEVC、VVC）；AOMedia（AV1）", sep:"依 codec profile、level、工具集及專利 claim 做逐項比對", pool:"Access Advance HEVC/VVC；另需研究 AV1 相關授權安排", note:"AV1 的規格來源是 AOMedia；不能把 AV1 誤寫成 ITU-T 或 ISO/IEC 制定的標準。AV1 的授權安排亦不能簡化為所有專利均免權利金。"},
-        "dimensity": {tech:"5G Modem、Wi-Fi、Bluetooth、視訊 codec、SoC 整合", standard:"3GPP、IEEE 802.11、Bluetooth SIG、影音標準組織", sep:"依每個通訊／影音模組分開追蹤，不應將整顆 SoC 當成單一 SEP 技術", pool:"蜂巢通訊雙邊授權及特定影音／Wi-Fi 專利池", note:"一顆手機 SoC 可能同時涉及多種標準與授權模式，須依終端產品、晶片供應及授權合約範圍判斷。"},
-        "asic": {tech:"HBM、SerDes、PCIe、CXL、Die-to-Die、先進封裝", standard:"JEDEC、PCI-SIG、CXL Consortium、OIF（依實際介面）", sep:"區分公開標準必要專利、介面 IP 授權及客製設計合約", pool:"通常需逐項檢視介面標準與雙邊 IP 授權，不預設存在通用專利池", note:"客製 ASIC 的 IP、NRE 與保密合約，與傳統 SEP 專利池授權不是同一種商業關係。"}
-      };
-      const labels = ["產品","核心技術","標準／規格","SEP 證據","專利池／授權"];
-      const select = document.getElementById("pi-product-select");
-      const flow = document.getElementById("pi-flow");
-      const notes = document.getElementById("pi-map-notes");
-      function renderMap(){
-        const d=mapData[select.value]; if(!d)return;
-        const vals=[select.options[select.selectedIndex].text,d.tech,d.standard,d.sep,d.pool];
-        flow.innerHTML=vals.map((v,i)=>`${i?'<span class="pi-arrow" aria-hidden="true">→</span>':''}<div class="pi-node"><small>${labels[i]}</small><strong>${v}</strong></div>`).join("");
-        notes.innerHTML=`<h3>關聯判讀與研究提醒</h3><p>${d.note}</p>`;
-      }
-      select.addEventListener("change",renderMap); renderMap();
-
-      const rows=[
-        {name:"Filogic WLAN",tech:"Filogic／Wi-Fi PHY、MAC",std:"IEEE 802.11；Sisvel Wi-Fi",level:"D",missing:"產品型號、標準版本、專利號、聲明紀錄與 claim mapping"},
-        {name:"Cellular IoT",tech:"T 系列／LTE-M、NB-IoT",std:"3GPP；Sisvel Cellular IoT",level:"C",missing:"HFI 專利清單、專利家族、3GPP 條文對照與必要性分析"},
-        {name:"HEVC",tech:"Pentonic／Genio 視訊解碼",std:"ITU-T H.265；ISO/IEC 23008-2；HEVC Advance",level:"C",missing:"專利號、claim chart、profile/level 對照與最新 pool 清單"},
-        {name:"VVC",tech:"Pentonic／Genio 視訊解碼",std:"ITU-T H.266；ISO/IEC 23090-3；VVC Advance",level:"C",missing:"專利號、claim chart、標準工具集對照與最新 pool 清單"},
-        {name:"5G NR",tech:"Dimensity／T 系列 Modem",std:"3GPP 5G NR；ETSI IPR",level:"D",missing:"特定權利人聲明專利、版本／Release、專利家族與 claim mapping"},
-        {name:"AV1",tech:"Pentonic／Genio 視訊解碼",std:"AOMedia AV1",level:"D",missing:"AV1 專利聲明／授權資料、專利號及具體 claim 對照"}
-      ];
-      const tbody=document.getElementById("pi-sep-rows"), search=document.getElementById("pi-sep-search"), filter=document.getElementById("pi-evidence-filter");
-      const levelText={A:"A｜完成逐項對照",B:"B｜公開 SEP 聲明",C:"C｜專利池角色證據",D:"D｜技術關聯待查"};
-      function renderRows(){
-        const q=search.value.trim().toLowerCase(), f=filter.value;
-        const found=rows.filter(r=>(f==="all"||r.level===f)&&[r.name,r.tech,r.std,r.missing].join(" ").toLowerCase().includes(q));
-        tbody.innerHTML=found.length?found.map(r=>`<tr><td><b>${r.name}</b></td><td>${r.tech}</td><td>${r.std}</td><td><span class="pi-tag ${r.level==="C"?"warn":""}">${levelText[r.level]}</span></td><td>${r.missing}</td></tr>`).join(""):`<tr><td colspan="5" class="pi-empty">沒有符合條件的研究項目。</td></tr>`;
-      }
-      search.addEventListener("input",renderRows); filter.addEventListener("change",renderRows); renderRows();
-    })();
-  </script>
+  
 
 
 
@@ -1059,4 +1019,92 @@
     });
   </script>
 
+<script>
+(function(){
+  const {O,P,S,M,PR} = REG, $ = id => document.getElementById(id);
+  const LV = {A:"A｜完成逐項對照",B:"B｜公開 SEP 聲明",C:"C｜專利池角色證據",D:"D｜技術關聯待查"};
+  const ext = (url,t) => url ? `<a href="${url}" target="_blank" rel="noopener">${t}</a>` : "";
+  const go = (id,t) => `<button type="button" class="rel-chip" data-goto="${id}">${t}</button>`;
+  const badge = l => `<span class="pi-tag ${l==="C"?"warn":""}">${LV[l]}${l==="A"?"":"・未確認 SEP"}</span>`;
+  const mods = [...document.querySelectorAll(".arch-node[data-mid]")].map(n => {
+    const [pid,i] = n.dataset.mid.split(":");
+    return {id:n.dataset.mid,pid,name:n.dataset.title,detail:n.dataset.detail,stds:M[pid][i].split(" ").filter(Boolean)};
+  });
+  const text = m => [m.name,m.detail,PR[m.pid].name,...m.stds.flatMap(k => [S[k].no,S[k].name,S[k].ver,O[S[k].org].name,...S[k].pools.map(p=>P[p].name)])].join(" ").toLowerCase();
+  const sel = $("pi-product-select"), mq = $("rel-search"), list = $("rel-modules"), panel = $("rel-panel");
+  let current = mods[0].id;
+
+  function showModule(){
+    const m = mods.find(x => x.id === current);
+    if(!m){ panel.innerHTML = `<p class="pi-empty">沒有符合條件的模組。</p>`; return; }
+    const rows = m.stds.map(k => { const s = S[k]; return `<tr><td>${go("org-"+s.org,O[s.org].name)}</td><td>${go("std-"+k,s.no)}<br>${s.name}</td><td>${s.ver}</td><td>${badge(s.evidence.level)}<br>${s.evidence.note}<br>${go("sep-"+k,"查看證據列")}</td><td>${s.pools.map(p=>go("pool-"+p,P[p].name)).join("")||"本頁未收錄"}</td></tr>`; }).join("");
+    panel.innerHTML = `<h3>${PR[m.pid].name}｜${m.name}</h3><p>${m.detail}</p>` + (rows
+      ? `<div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>標準組織</th><th>標準編號</th><th>版本</th><th>SEP 證據</th><th>專利池</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      : `<p><b>本頁未對應到強制標準</b>（多屬實作技術或專有設計），因此不列 SEP 與專利池。</p>`) + `<p class="pi-muted">${PR[m.pid].note}</p>`;
+  }
+  function renderModules(){
+    const q = mq.value.trim().toLowerCase();
+    const found = mods.filter(m => (sel.value==="all"||m.pid===sel.value) && text(m).includes(q));
+    if(!found.some(m=>m.id===current)) current = found[0]?.id;
+    $("rel-count").textContent = `顯示 ${found.length} / ${mods.length} 個模組`;
+    list.innerHTML = found.map(m=>`<button type="button" class="rel-mod" data-mod="${m.id}" aria-pressed="${m.id===current}"><small>${PR[m.pid].name}</small>${m.name}</button>`).join("");
+    showModule();
+  }
+  const count = k => mods.filter(m=>m.stds.includes(k)).length;
+  const q4 = (q,label) => `<button type="button" class="rel-chip" data-query="${q}">${label}</button>`;
+
+  $("pi-org-rows").innerHTML = Object.values(O).map(o => {
+    const ss = Object.values(S).filter(s=>s.org===o.id);
+    return `<tr id="org-${o.id}"><td><b>${o.name}</b></td><td>${o.role}</td><td>${ss.map(s=>go("std-"+s.id,s.no)).join("")||"聲明資料庫／無直接列示規格"}</td><td>${ext(o.url,"官方入口")||"—"}</td></tr>`;
+  }).join("");
+  $("pi-std-rows").innerHTML = Object.values(S).map(s=>`<tr id="std-${s.id}"><td><b>${s.no}</b><br>${s.name}</td><td>${s.ver}</td><td>${go("org-"+s.org,O[s.org].name)}</td><td>${q4(s.no,count(s.id)+" 個模組")}</td></tr>`).join("");
+  $("pi-pool-rows").innerHTML = Object.values(P).map(p=>`<tr id="pool-${p.id}"><td><b>${p.name}</b></td><td>${p.scope}</td><td>${p.manager}</td><td>${p.note}<br>${Object.values(S).filter(s=>s.pools.includes(p.id)).map(s=>go("std-"+s.id,s.name)).join("")}</td><td>${ext(p.url,"計畫頁面")||"待補"}</td></tr>`).join("");
+
+  const sq = $("pi-sep-search"), sf = $("pi-evidence-filter");
+  function renderSep(){
+    const q = sq.value.trim().toLowerCase();
+    const found = Object.values(S).filter(s => (sf.value==="all"||s.evidence.level===sf.value) && [s.no,s.name,O[s.org].name,s.evidence.note,...s.pools.map(p=>P[p].name)].join(" ").toLowerCase().includes(q));
+    $("pi-sep-rows").innerHTML = found.map(s=>`<tr id="sep-${s.id}"><td><b>${s.name}</b><br>${go("std-"+s.id,s.no)}</td><td>${badge(s.evidence.level)}</td><td>${s.evidence.note} ${ext(s.evidence.src,"來源")}</td><td>${s.pools.map(p=>go("pool-"+p,P[p].name)).join("")||"—"}</td><td>專利號、家族、聲明紀錄、claim mapping</td><td>${q4(s.no,count(s.id)+" 個模組")}</td></tr>`).join("") || `<tr><td colspan="6" class="pi-empty">沒有符合條件的研究項目。</td></tr>`;
+  }
+  $("kpi-mod").textContent = mods.length; $("kpi-org").textContent = Object.keys(O).length;
+  $("kpi-pool").textContent = Object.keys(P).length;
+  $("kpi-sep").textContent = Object.values(S).filter(s=>s.evidence.level==="A").length;
+
+  // 技術解析中的「標準與 SEP」欄位由共用資料產生
+  document.querySelectorAll("[data-rel-product]").forEach(el => {
+    const pid = el.dataset.relProduct;
+    el.innerHTML = REG.productStds(pid).map(k=>go("std-"+k,S[k].no)).join("") + `<br><button type="button" class="rel-chip" data-product="${pid}">查看本產品模組關聯 →</button>`;
+  });
+
+  function scrollTo(el){
+    for(let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    el.scrollIntoView({behavior:"smooth",block:"center"});
+    el.classList.add("rel-flash"); setTimeout(()=>el.classList.remove("rel-flash"),1800);
+  }
+  function openModules(pid,q,mid){
+    sel.value = pid; mq.value = q; if(mid) current = mid; renderModules(); scrollTo(mid ? panel : $("pi-map"));
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-goto],[data-mod],[data-query],[data-product],[data-open-mod]"); if(!t) return;
+    const d = t.dataset;
+    if(d.mod){ current = d.mod; renderModules(); list.querySelector(`[data-mod="${current}"]`).focus({preventScroll:true}); }
+    else if(d.openMod) openModules("all","",d.openMod);
+    else if(d.query) openModules("all",d.query);
+    else if(d.product) openModules(d.product,"");
+    else {
+      if(d.goto.startsWith("sep-")){ sq.value=""; sf.value="all"; renderSep(); }
+      const el = $(d.goto); if(el) scrollTo(el);
+    }
+  });
+  // 架構圖點選模組：同步顯示關聯摘要
+  document.querySelectorAll(".arch-node[data-mid]").forEach(n => n.addEventListener("click", () => {
+    const m = mods.find(x=>x.id===n.dataset.mid), box = n.closest(".arch-visual").querySelector(".arch-detail");
+    box.querySelector(".arch-rel")?.remove();
+    box.insertAdjacentHTML("beforeend", `<div class="arch-rel">${m.stds.map(k=>go("std-"+k,S[k].no)).join("")}<button type="button" class="rel-chip" data-open-mod="${m.id}">完整關聯（SEP／專利池）→</button></div>`);
+  }));
+  sel.addEventListener("change",renderModules); mq.addEventListener("input",renderModules);
+  sq.addEventListener("input",renderSep); sf.addEventListener("change",renderSep);
+  renderModules(); renderSep();
+})();
+</script>
 </body></html>
