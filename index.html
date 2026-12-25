@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- saved from url=(0042)https://fanfishhahaha.github.io/MTK-study/ -->
+<html lang="zh-Hant"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>聯發科研究</title>
   <style>
     :root {
@@ -104,6 +104,42 @@
     .section-head p { color: var(--text-muted); font-size: 14px; max-width: 720px; margin: 0 auto; }
 
     footer { margin-top: 28px; text-align: center; font-size: 12px; color: var(--text-muted); }
+
+    /* === Patent Intelligence extension === */
+    .pi-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .pi-nav a{color:var(--text);text-decoration:none;font-size:13px;font-weight:700;padding:7px 11px;border-radius:8px;background:var(--surface-alt)}
+    .pi-nav a:hover{background:var(--primary-soft);color:#c2410c}
+    .pi-section{margin:26px 0;scroll-margin-top:20px}
+    .pi-section>h2{font-size:21px;margin-bottom:6px}
+    .pi-intro{color:var(--text-muted);font-size:13px;margin-bottom:14px}
+    .pi-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+    .pi-kpi,.pi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+    .pi-kpi strong{display:block;font-size:20px;margin:4px 0;color:var(--primary)}
+    .pi-kpi span,.pi-muted{font-size:12px;color:var(--text-muted)}
+    .pi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+    .pi-card h3{font-size:15px;margin-bottom:8px}
+    .pi-card p,.pi-card li{font-size:13px;color:var(--text-muted)}
+    .pi-card ul{padding-left:19px}
+    .pi-tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:#e0f2fe;color:#075985;margin:2px}
+    .pi-tag.warn{background:#fef3c7;color:#92400e}
+    .pi-tag.ok{background:#dcfce7;color:#166534}
+    .pi-table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+    .pi-table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
+    .pi-table th,.pi-table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+    .pi-table th{background:var(--surface-alt);font-size:12px;color:var(--text-muted)}
+    .pi-table tr:last-child td{border-bottom:0}
+    .pi-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+    .pi-toolbar input,.pi-toolbar select{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:9px 11px;color:var(--text);font:inherit;font-size:13px;min-width:190px}
+    .pi-flow{display:flex;align-items:stretch;gap:7px;overflow-x:auto;padding:12px 2px}
+    .pi-node{min-width:145px;flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+    .pi-node strong{display:block;font-size:13px;margin-bottom:5px}
+    .pi-node small{font-size:11px;color:var(--text-muted)}
+    .pi-arrow{align-self:center;color:var(--text-muted);font-size:20px}
+    .pi-callout{border-left:4px solid #d97706;background:#fffbeb;padding:12px 14px;border-radius:7px;font-size:13px;color:#78350f;margin:12px 0}
+    .pi-source-list a{display:inline-block;margin:4px 10px 4px 0;font-size:12px}
+    .pi-empty{padding:16px;text-align:center;color:var(--text-muted);font-size:13px}
+    @media(max-width:600px){.pi-nav{gap:6px}.pi-nav a{font-size:12px;padding:7px 8px}.pi-section>h2{font-size:18px}.pi-table{min-width:620px}}
+
   </style>
 </head>
 <body>
@@ -208,12 +244,230 @@
       </div>
       <div class="control-row">
         <span class="control-label">篩選競爭對手</span>
-        <div class="chips" id="competitor-chips"></div>
+        <div class="chips" id="competitor-chips">
+        <button class="chip active" aria-pressed="true" data-comp="全部顯示">全部顯示</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="高通 Qualcomm">高通 Qualcomm</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="華為 Huawei">華為 Huawei</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="博通 Broadcom">博通 Broadcom</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="瑞昱 Realtek">瑞昱 Realtek</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="聯詠 Novatek">聯詠 Novatek</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="晶晨 Amlogic">晶晨 Amlogic</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="AMD">AMD</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="英特爾 Intel">英特爾 Intel</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="蘋果 Apple">蘋果 Apple</button>
+      
+        <button class="chip " aria-pressed="false" data-comp="世芯-KY">世芯-KY</button>
+      </div>
       </div>
     </section>
 
-    <section class="grid" id="cards-grid"></section>
-    <section class="detail-panel" id="detail-panel"></section>
+    <section class="grid" id="cards-grid">
+        <article class="card hw-mode selected " data-id="filogic" tabindex="0" role="button" aria-pressed="true">
+          <div class="card-header">
+            <div class="card-title">Filogic 系列</div>
+            <div class="card-sub">Wi-Fi 6/7/8 + 藍牙</div>
+          </div>
+          <div class="card-body">將 2.4GHz / 5GHz / 6GHz 頻段的 Wi-Fi 與藍牙整合於單晶片，涵蓋智慧家電到高速路由器網關。</div>
+          <div class="card-meta">
+            <strong>代表產品：</strong>
+            Filogic 8000 系列 (Wi-Fi 8)、Filogic 880、Filogic 130
+          </div>
+          <div class="card-tags">
+            <span class="tag ">博通 Broadcom</span><span class="tag ">高通 Qualcomm</span><span class="tag ">華為 Huawei</span><span class="tag ">瑞昱 Realtek</span>
+          </div>
+        </article>
+      
+        <article class="card hw-mode  " data-id="t-series" tabindex="0" role="button" aria-pressed="false">
+          <div class="card-header">
+            <div class="card-title">T 系列 / NB-IoT</div>
+            <div class="card-sub">5G / 4G / 廣域低功耗</div>
+          </div>
+          <div class="card-body">獨立數據機晶片（Modem），專攻 5G CPE、工廠搬運車與需撐好幾年的智慧水電表。</div>
+          <div class="card-meta">
+            <strong>代表產品：</strong>
+            T750 / T830、MT2625 (NB-IoT)
+          </div>
+          <div class="card-tags">
+            <span class="tag ">高通 Qualcomm</span><span class="tag ">華為 Huawei</span>
+          </div>
+        </article>
+      
+        <article class="card hw-mode  " data-id="genio" tabindex="0" role="button" aria-pressed="false">
+          <div class="card-header">
+            <div class="card-title">Genio 系列</div>
+            <div class="card-sub">邊緣 AI / AIoT SoC</div>
+          </div>
+          <div class="card-body">物聯網主處理器（SoC），負責跑 Linux/Android、MQTT/HTTP 協定與影像／邊緣 AI 運算。</div>
+          <div class="card-meta">
+            <strong>代表產品：</strong>
+            Genio Pro、Genio 360 / 420 / 510 / 720 / 1200
+          </div>
+          <div class="card-tags">
+            <span class="tag ">AMD</span><span class="tag ">英特爾 Intel</span><span class="tag ">高通 Qualcomm</span><span class="tag ">瑞昱 Realtek</span>
+          </div>
+        </article>
+      
+        <article class="card hw-mode  " data-id="pentonic" tabindex="0" role="button" aria-pressed="false">
+          <div class="card-header">
+            <div class="card-title">Pentonic 系列</div>
+            <div class="card-sub">4K / 8K 智慧電視 SoC</div>
+          </div>
+          <div class="card-body">聯發科「智慧裝置平台（Smart Edge）」核心強項，整合 AI 畫質增強、MEMC 動態補償與高更新率遊戲支援。</div>
+          <div class="card-meta">
+            <strong>代表產品：</strong>
+            Pentonic 2000 / 1000 / 800 / 700
+          </div>
+          <div class="card-tags">
+            <span class="tag ">瑞昱 Realtek</span><span class="tag ">聯詠 Novatek</span><span class="tag ">晶晨 Amlogic</span>
+          </div>
+        </article>
+      
+        <article class="card hw-mode  " data-id="dimensity" tabindex="0" role="button" aria-pressed="false">
+          <div class="card-header">
+            <div class="card-title">智慧型手機 SoC</div>
+            <div class="card-sub">天璣 Dimensity</div>
+          </div>
+          <div class="card-body">整合 CPU、GPU、NPU、5G 數據機與連網的核心平台，為營收與規模基本盤之一。</div>
+          <div class="card-meta">
+            <strong>代表產品：</strong>
+            天璣 9000 / 8000 / 7000 / 6000 系列
+          </div>
+          <div class="card-tags">
+            <span class="tag ">高通 Qualcomm</span><span class="tag ">蘋果 Apple</span><span class="tag ">華為 Huawei</span>
+          </div>
+        </article>
+      
+        <article class="card hw-mode  " data-id="asic" tabindex="0" role="button" aria-pressed="false">
+          <div class="card-header">
+            <div class="card-title">雲端 AI ASIC</div>
+            <div class="card-sub">資料中心加速器</div>
+          </div>
+          <div class="card-body">切入雲端巨頭第二供應鏈，聚焦先進製程整合、封裝與高速 SerDes 互連。</div>
+          <div class="card-meta">
+            <strong>代表產品：</strong>
+            客製化雲端 AI 晶片專案
+          </div>
+          <div class="card-tags">
+            <span class="tag ">博通 Broadcom</span><span class="tag ">世芯-KY</span>
+          </div>
+        </article>
+      </section>
+    <section class="detail-panel" id="detail-panel">
+        <div class="detail-header">
+          <h2>Filogic 系列</h2>
+          <span class="mode-pill hw">硬體產品視角</span>
+        </div>
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-tab="overview">總覽／動態</button>
+          <button class="sub-tab " data-tab="arch">原理／架構</button>
+          <button class="sub-tab " data-tab="apps">應用產品</button>
+        </div>
+        
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h3>主要對手與定位</h3>
+              <ul><li>博通（Broadcom）：企業級與電信端閘道器龍頭。</li><li>高通（Qualcomm）：FastConnect 主導旗艦手機與 XR。</li><li>瑞昱（Realtek）：以 BE7200/BE6400/BE3600 搶攻消費與中小企業網通。</li><li>聯發科：鎖定 Android 裝置、電信寬頻與高階路由器（Filogic 8000 系列）。</li></ul>
+            </div>
+            <div class="detail-box">
+              <h3>代表產品 / 型號</h3>
+              <p>Filogic 8000 系列 (Wi-Fi 8)、Filogic 880、Filogic 130</p>
+              <h3 style="margin-top:14px;">近期觀察動態</h3>
+              <p>2026 年 Wi-Fi 授權呈現 Sisvel 多模池、Avanci 車用方案與雙邊授權並行。</p>
+            </div>
+          </div>
+          <div class="sources">參考來源（查閱日期 2026-12-24，未涵蓋本卡片全部敘述）：<br><a href="https://www.sisvel.com/licensing-programmes/Wi-Fi/wi-fi-mm/" target="_blank" rel="noopener">Sisvel Wi-Fi Multimode</a><a href="https://ipfray.com/huaweis-two-upc-lawsuits-against-mediatek-add-another-jurisdiction-to-a-dispute-that-actually-has-its-center-of-gravity-in-china/" target="_blank" rel="noopener">ip fray：聯發科與 Sisvel Wi-Fi 6 池</a><a href="https://www.lexology.com/library/detail.aspx?g=ab281f4f-0d6f-4675-999e-a8ea6aa60671" target="_blank" rel="noopener">Lexology：Avanci Wi-Fi 6 Vehicles</a><a href="https://www.mediatek.com/press-room/mediatek-filogic-8000-family-pioneers-the-wi-fi-8-ecosystem-at-ces-2026" target="_blank" rel="noopener">聯發科：Filogic 8000</a></div>
+        
+      </section>
+
+
+    <nav class="pi-nav" aria-label="研究平台功能導覽">
+      <a href="#pi-dashboard">研究總覽</a><a href="#pi-products">產品技術</a><a href="#pi-standards">標準組織</a>
+      <a href="#pi-pools">專利池</a><a href="#pi-map">關聯地圖</a><a href="#pi-sep">SEP 證據資料</a>
+    </nav>
+
+    <section class="pi-section" id="pi-dashboard">
+      <h2>Patent Intelligence｜研究總覽</h2>
+      <p class="pi-intro">將產品、技術、標準、專利聲明與專利池分層管理。下列是研究入口與分類，不代表已完成逐件 SEP 必要性驗證。</p>
+      <div class="pi-kpis">
+        <div class="pi-kpi"><span>產品研究線</span><strong>6</strong><span>Filogic、T 系列、Genio、Pentonic、Dimensity、AI ASIC</span></div>
+        <div class="pi-kpi"><span>標準／產業組織</span><strong>8</strong><span>依技術領域整理，非全部皆為標準制定組織</span></div>
+        <div class="pi-kpi"><span>專利池／授權計畫</span><strong>5+</strong><span>依公開計畫建立研究索引</span></div>
+        <div class="pi-kpi"><span>逐件 SEP 必要性驗證</span><strong>待建立</strong><span>目前上傳資料未提供可供驗證的完整專利清單</span></div>
+      </div>
+      <div class="pi-callout"><strong>資料判讀原則：</strong>標準相關專利 ≠ 已聲明 SEP；已聲明 SEP ≠ 已確認必要；專利池 Licensor 名單 ≠ 該公司所有相關產品均已取得授權。研究時應保留這三個層次。</div>
+    </section>
+
+    <section class="pi-section" id="pi-products">
+      <h2>產品 × 技術解析資料庫</h2>
+      <p class="pi-intro">以下為產品技術研究框架。標準與產品的對應是技術領域關聯，實際支援規格仍須以各晶片型號的官方 Datasheet、產品頁及認證資料確認。</p>
+      <div class="pi-grid">
+        <article class="pi-card"><h3>Filogic｜Wi-Fi / Bluetooth</h3><p><b>技術模組：</b>RF 前端、PHY、MAC、MLO、OFDMA、MU-MIMO、頻譜管理、Bluetooth LE。</p><p><b>標準方向：</b>IEEE 802.11 系列；Bluetooth Core Specification。</p><p><b>解析重點：</b>PHY 調變與編碼、MAC 排程、通道接取、多鏈路操作及共存干擾管理。</p><span class="pi-tag">WLAN</span><span class="pi-tag">WPAN</span></article>
+        <article class="pi-card"><h3>T 系列 / Cellular IoT</h3><p><b>技術模組：</b>5G NR、LTE、NB-IoT、LTE-M、RedCap、RF、基頻與協定堆疊。</p><p><b>標準方向：</b>3GPP；ETSI 為區域標準化與聲明資料的重要入口。</p><p><b>解析重點：</b>OFDM、MIMO、HARQ、PSM、eDRX、功率控制與移動性管理。</p><span class="pi-tag">Cellular</span><span class="pi-tag">LPWA</span></article>
+        <article class="pi-card"><h3>Genio｜Edge AI / AIoT</h3><p><b>技術模組：</b>CPU、GPU、NPU、ISP、影像編解碼、記憶體與 I/O。</p><p><b>標準方向：</b>依實際搭載連線、影音及介面模組，分別對應 IEEE、3GPP、USB-IF、HDMI 等規格。</p><p><b>解析重點：</b>異質運算、模型量化、記憶體頻寬、影像管線及功耗管理。</p><span class="pi-tag">Edge AI</span><span class="pi-tag">Multimedia</span></article>
+        <article class="pi-card"><h3>Pentonic｜Smart TV SoC</h3><p><b>技術模組：</b>HEVC、VVC、AV1 解碼、HDR、MEMC、顯示輸出與音訊。</p><p><b>標準方向：</b>ITU-T / ISO/IEC JCT 1/SC 29；AOMedia（AV1 規格生態）。</p><p><b>解析重點：</b>區塊式混合視訊編碼、預測、轉換、量化、熵編碼及硬體解碼管線。</p><span class="pi-tag">Video Codec</span><span class="pi-tag">Display</span></article>
+        <article class="pi-card"><h3>Dimensity｜Mobile SoC</h3><p><b>技術模組：</b>CPU、GPU、NPU、5G Modem、Wi-Fi、Bluetooth、ISP。</p><p><b>標準方向：</b>3GPP、IEEE 802.11、Bluetooth SIG；視產品支援而定。</p><p><b>解析重點：</b>SoC 整合、蜂巢協定堆疊、射頻共存、電源管理與裝置端 AI。</p><span class="pi-tag">Mobile</span><span class="pi-tag">5G</span></article>
+        <article class="pi-card"><h3>Cloud AI ASIC｜客製化晶片</h3><p><b>技術模組：</b>HBM、Chiplet、Die-to-Die、SerDes、PCIe、CXL、先進封裝。</p><p><b>標準方向：</b>PCI-SIG、CXL Consortium、JEDEC、OIF 等（依專案介面選用）。</p><p><b>解析重點：</b>訊號完整性、互連頻寬、封裝熱設計、記憶體一致性與系統效能。</p><span class="pi-tag">AI Accelerator</span><span class="pi-tag">High-speed I/O</span></article>
+      </div>
+    </section>
+
+    <section class="pi-section" id="pi-standards">
+      <h2>標準組織與產業協會資料庫</h2>
+      <p class="pi-intro">將制定標準、維護規格、專利聲明管理及產品認證組織分開，不把所有組織統稱為標準制定組織。</p>
+      <div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>組織</th><th>角色</th><th>主要技術／規格</th><th>關聯產品線</th><th>官方入口</th></tr></thead><tbody>
+        <tr><td><b>3GPP</b></td><td>行動通訊技術規格制定合作計畫</td><td>LTE、5G NR、NB-IoT、LTE-M、RedCap</td><td>Dimensity、T 系列</td><td><a href="https://www.3gpp.org/" target="_blank" rel="noopener">3GPP</a></td></tr>
+        <tr><td><b>ETSI</b></td><td>歐洲標準組織；管理 IPR 聲明資料庫</td><td>電信、無線、聲明專利資訊</td><td>蜂巢通訊產品</td><td><a href="https://www.etsi.org/" target="_blank" rel="noopener">ETSI</a> · <a href="https://ipr.etsi.org/" target="_blank" rel="noopener">IPR Database</a></td></tr>
+        <tr><td><b>IEEE 802.11</b></td><td>WLAN 標準工作組</td><td>802.11ax / be 及後續 WLAN 規格</td><td>Filogic、Dimensity</td><td><a href="https://www.ieee802.org/11/" target="_blank" rel="noopener">IEEE 802.11</a></td></tr>
+        <tr><td><b>Wi-Fi Alliance</b></td><td>產業協會；互通性與認證</td><td>Wi-Fi CERTIFIED、互通性測試</td><td>Filogic、Dimensity</td><td><a href="https://www.wi-fi.org/" target="_blank" rel="noopener">Wi-Fi Alliance</a></td></tr>
+        <tr><td><b>ITU-T</b></td><td>聯合國電信標準化部門</td><td>H.264 / AVC、H.265 / HEVC、H.266 / VVC 等</td><td>Pentonic、Genio</td><td><a href="https://www.itu.int/ITU-T/" target="_blank" rel="noopener">ITU-T</a></td></tr>
+        <tr><td><b>ISO/IEC JTC 1</b></td><td>國際標準化組織與 IEC 聯合技術委員會</td><td>多媒體、資訊技術；SC 29 影音編碼</td><td>Pentonic、Genio</td><td><a href="https://www.iso.org/committee/45316.html" target="_blank" rel="noopener">SC 29</a></td></tr>
+        <tr><td><b>Bluetooth SIG</b></td><td>規格制定與認證／品牌管理協會</td><td>Bluetooth BR/EDR、LE、Audio</td><td>Filogic、Dimensity、Airoha</td><td><a href="https://www.bluetooth.com/" target="_blank" rel="noopener">Bluetooth SIG</a></td></tr>
+        <tr><td><b>AOMedia</b></td><td>開放媒體技術產業組織</td><td>AV1、AVIF 等</td><td>Pentonic、Genio</td><td><a href="https://aomedia.org/" target="_blank" rel="noopener">AOMedia</a></td></tr>
+      </tbody></table></div>
+      <div class="pi-callout">Wi-Fi Alliance、Bluetooth SIG、AOMedia 的角色與 IEEE、3GPP、ITU-T 等標準制定機制並不完全相同；研究資料庫應保留「組織角色」欄位。</div>
+    </section>
+
+    <section class="pi-section" id="pi-pools">
+      <h2>標準專利池與授權計畫</h2>
+      <p class="pi-intro">專利池是特定專利集合及授權安排，不等於標準組織。列入研究索引不代表聯發科或其每一項產品必然是被授權人或授權人。</p>
+      <div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>專利池／計畫</th><th>技術範圍</th><th>管理／授權平台</th><th>研究時應核對</th><th>官方入口</th></tr></thead><tbody>
+        <tr><td><b>HEVC Advance</b></td><td>HEVC / H.265</td><td>Access Advance</td><td>最新 Licensors、專利清單、產品定義及費率</td><td><a href="https://accessadvance.com/hevc-advance-patent-pool-licensors/" target="_blank" rel="noopener">Licensors</a></td></tr>
+        <tr><td><b>VVC Advance</b></td><td>VVC / H.266</td><td>Access Advance</td><td>最新 Licensors、必要性聲明與授權範圍</td><td><a href="https://accessadvance.com/vvc-advance-patent-pool-list-of-licensors/" target="_blank" rel="noopener">Licensors</a></td></tr>
+        <tr><td><b>Video Distribution Patent Pool</b></td><td>視訊分發相關技術</td><td>Access Advance</td><td>區分 Licensor、Licensee 與其他參與角色</td><td><a href="https://accessadvance.com/" target="_blank" rel="noopener">Access Advance</a></td></tr>
+        <tr><td><b>Sisvel Cellular IoT</b></td><td>LTE-M、NB-IoT</td><td>Sisvel</td><td>專利權人名單、專利家族、標準版本及授權對象</td><td><a href="https://www.sisvel.com/licensing-programmes/iot/cellular-iot" target="_blank" rel="noopener">計畫頁面</a></td></tr>
+        <tr><td><b>Sisvel Wi-Fi Multimode</b></td><td>Wi-Fi 多代標準</td><td>Sisvel</td><td>計畫涵蓋標準、授權人名單、費率與生效日期</td><td><a href="https://www.sisvel.com/licensing-programmes/Wi-Fi/wi-fi-mm/" target="_blank" rel="noopener">計畫頁面</a></td></tr>
+      </tbody></table></div>
+      <p class="pi-muted" style="margin-top:9px">註：以上是建議追蹤的計畫索引，並非完整專利池清單；費率、參與者及授權條款可能更新，應以各計畫最新公告與合約為準。</p>
+    </section>
+
+    <section class="pi-section" id="pi-map">
+      <h2>產品 → 技術 → 標準 → SEP → 專利池關聯地圖</h2>
+      <p class="pi-intro">選擇產品線，查看目前建立的研究關聯。箭頭代表研究分析路徑，不代表已完成逐件專利必要性比對。</p>
+      <div class="pi-toolbar"><label class="pi-muted" for="pi-product-select">選擇產品線</label><select id="pi-product-select">
+        <option value="filogic">Filogic</option><option value="t-series">T 系列 / Cellular IoT</option><option value="genio">Genio</option><option value="pentonic">Pentonic</option><option value="dimensity">Dimensity</option><option value="asic">Cloud AI ASIC</option>
+      </select></div>
+      <div id="pi-flow" class="pi-flow" aria-live="polite"></div>
+      <div id="pi-map-notes" class="pi-card"></div>
+    </section>
+
+    <section class="pi-section" id="pi-sep">
+      <h2>SEP 證據資料庫｜查核與分級</h2>
+      <p class="pi-intro">目前上傳的原始頁面沒有提供完整的專利號、專利家族、標準條文及 claim mapping，因此這裡先建立可持續填入資料的證據管理表，不虛構專利紀錄。</p>
+      <div class="pi-toolbar">
+        <input id="pi-sep-search" type="search" placeholder="搜尋技術、標準或專利權人…" aria-label="搜尋 SEP 研究資料">
+        <select id="pi-evidence-filter" aria-label="依證據狀態篩選"><option value="all">全部證據狀態</option><option value="A">A｜完成逐項對照</option><option value="B">B｜公開 SEP 聲明</option><option value="C">C｜專利池角色證據</option><option value="D">D｜技術關聯待查</option></select>
+      </div>
+      <div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>研究項目</th><th>產品／技術</th><th>標準／專利池</th><th>證據狀態</th><th>目前缺少的證據</th></tr></thead><tbody id="pi-sep-rows"></tbody></table></div>
+      <div class="pi-callout"><b>證據分級：</b>A＝專利 claim 與標準條文已逐項比對；B＝資料庫有 SEP 聲明但未獨立驗證必要性；C＝有專利池參與／授權角色證據，但未證明特定專利必要性；D＝只有技術關聯或研究假設。分級是本網站的研究管理方法，不是官方法律認證。</div>
+    </section>
 
     <footer>
       本頁為公開資訊整理，非聯發科官方網站；產品規格、專利池名單與授權費率請以各官方公告與法院文件為準。
@@ -586,5 +840,49 @@
 
     renderAll();
   </script>
-</body>
-</html>
+
+
+  <script>
+    // Research relationship data: hypotheses and verified public-listing references must remain distinct.
+    (function(){
+      const mapData = {
+        "filogic": {tech:"WLAN PHY/MAC、MLO、OFDMA、MU-MIMO、Bluetooth LE", standard:"IEEE 802.11；Bluetooth Core Specification", sep:"需逐項檢索聲明專利並比對 claim 與規格條文", pool:"Sisvel Wi-Fi Multimode 等計畫；須核對當期專利清單與授權範圍", note:"Wi-Fi Alliance 主要負責互通性與認證，不是 IEEE 802.11 的替代品。Filogic 晶片型號支援的 Wi-Fi 世代需逐型號確認。"},
+        "t-series": {tech:"5G NR、LTE、NB-IoT、LTE-M、RedCap", standard:"3GPP；ETSI IPR 聲明資料庫", sep:"蜂巢通訊 SEP 聲明與專利家族需按 3GPP 規格版本追蹤", pool:"Sisvel Cellular IoT（LTE-M / NB-IoT）", note:"HFI 在 Cellular IoT 計畫的公開列名可作為專利池角色研究入口，但不能據此推論所有 T 系列晶片均已取得授權。"},
+        "genio": {tech:"CPU/GPU/NPU、ISP、視訊編解碼、連線介面", standard:"依晶片實際功能對應 IEEE、3GPP、ITU-T/ISO/IEC、USB 等", sep:"需先確認晶片支援的 codec profile、level 與介面規格，再做必要性分析", pool:"HEVC Advance、VVC Advance 等影音計畫（按功能與產品範圍核對）", note:"Genio 是異質運算平台；只有實際實作受專利涵蓋的標準功能，才進一步進行 SEP／授權分析。"},
+        "pentonic": {tech:"HEVC/VVC/AV1 解碼、HDR、MEMC、顯示處理", standard:"ITU-T / ISO/IEC（HEVC、VVC）；AOMedia（AV1）", sep:"依 codec profile、level、工具集及專利 claim 做逐項比對", pool:"Access Advance HEVC/VVC；另需研究 AV1 相關授權安排", note:"AV1 的規格來源是 AOMedia；不能把 AV1 誤寫成 ITU-T 或 ISO/IEC 制定的標準。AV1 的授權安排亦不能簡化為所有專利均免權利金。"},
+        "dimensity": {tech:"5G Modem、Wi-Fi、Bluetooth、視訊 codec、SoC 整合", standard:"3GPP、IEEE 802.11、Bluetooth SIG、影音標準組織", sep:"依每個通訊／影音模組分開追蹤，不應將整顆 SoC 當成單一 SEP 技術", pool:"蜂巢通訊雙邊授權及特定影音／Wi-Fi 專利池", note:"一顆手機 SoC 可能同時涉及多種標準與授權模式，須依終端產品、晶片供應及授權合約範圍判斷。"},
+        "asic": {tech:"HBM、SerDes、PCIe、CXL、Die-to-Die、先進封裝", standard:"JEDEC、PCI-SIG、CXL Consortium、OIF（依實際介面）", sep:"區分公開標準必要專利、介面 IP 授權及客製設計合約", pool:"通常需逐項檢視介面標準與雙邊 IP 授權，不預設存在通用專利池", note:"客製 ASIC 的 IP、NRE 與保密合約，與傳統 SEP 專利池授權不是同一種商業關係。"}
+      };
+      const labels = ["產品","核心技術","標準／規格","SEP 證據","專利池／授權"];
+      const select = document.getElementById("pi-product-select");
+      const flow = document.getElementById("pi-flow");
+      const notes = document.getElementById("pi-map-notes");
+      function renderMap(){
+        const d=mapData[select.value]; if(!d)return;
+        const vals=[select.options[select.selectedIndex].text,d.tech,d.standard,d.sep,d.pool];
+        flow.innerHTML=vals.map((v,i)=>`${i?'<span class="pi-arrow" aria-hidden="true">→</span>':''}<div class="pi-node"><small>${labels[i]}</small><strong>${v}</strong></div>`).join("");
+        notes.innerHTML=`<h3>關聯判讀與研究提醒</h3><p>${d.note}</p>`;
+      }
+      select.addEventListener("change",renderMap); renderMap();
+
+      const rows=[
+        {name:"Filogic WLAN",tech:"Filogic／Wi-Fi PHY、MAC",std:"IEEE 802.11；Sisvel Wi-Fi",level:"D",missing:"產品型號、標準版本、專利號、聲明紀錄與 claim mapping"},
+        {name:"Cellular IoT",tech:"T 系列／LTE-M、NB-IoT",std:"3GPP；Sisvel Cellular IoT",level:"C",missing:"HFI 專利清單、專利家族、3GPP 條文對照與必要性分析"},
+        {name:"HEVC",tech:"Pentonic／Genio 視訊解碼",std:"ITU-T H.265；ISO/IEC 23008-2；HEVC Advance",level:"C",missing:"專利號、claim chart、profile/level 對照與最新 pool 清單"},
+        {name:"VVC",tech:"Pentonic／Genio 視訊解碼",std:"ITU-T H.266；ISO/IEC 23090-3；VVC Advance",level:"C",missing:"專利號、claim chart、標準工具集對照與最新 pool 清單"},
+        {name:"5G NR",tech:"Dimensity／T 系列 Modem",std:"3GPP 5G NR；ETSI IPR",level:"D",missing:"特定權利人聲明專利、版本／Release、專利家族與 claim mapping"},
+        {name:"AV1",tech:"Pentonic／Genio 視訊解碼",std:"AOMedia AV1",level:"D",missing:"AV1 專利聲明／授權資料、專利號及具體 claim 對照"}
+      ];
+      const tbody=document.getElementById("pi-sep-rows"), search=document.getElementById("pi-sep-search"), filter=document.getElementById("pi-evidence-filter");
+      const levelText={A:"A｜完成逐項對照",B:"B｜公開 SEP 聲明",C:"C｜專利池角色證據",D:"D｜技術關聯待查"};
+      function renderRows(){
+        const q=search.value.trim().toLowerCase(), f=filter.value;
+        const found=rows.filter(r=>(f==="all"||r.level===f)&&[r.name,r.tech,r.std,r.missing].join(" ").toLowerCase().includes(q));
+        tbody.innerHTML=found.length?found.map(r=>`<tr><td><b>${r.name}</b></td><td>${r.tech}</td><td>${r.std}</td><td><span class="pi-tag ${r.level==="C"?"warn":""}">${levelText[r.level]}</span></td><td>${r.missing}</td></tr>`).join(""):`<tr><td colspan="5" class="pi-empty">沒有符合條件的研究項目。</td></tr>`;
+      }
+      search.addEventListener("input",renderRows); filter.addEventListener("change",renderRows); renderRows();
+    })();
+  </script>
+
+
+</body></html>
