@@ -138,6 +138,28 @@
     .pi-callout{border-left:4px solid #d97706;background:#fffbeb;padding:12px 14px;border-radius:7px;font-size:13px;color:#78350f;margin:12px 0}
     .pi-source-list a{display:inline-block;margin:4px 10px 4px 0;font-size:12px}
     .pi-empty{padding:16px;text-align:center;color:var(--text-muted);font-size:13px}
+
+    .tech-library-head{margin:24px 0 10px;padding-top:18px;border-top:1px solid var(--border)}
+    .tech-library-head h3{font-size:18px;margin-bottom:5px}
+    .tech-library-head p,.tech-footnote{font-size:12.5px;color:var(--text-muted)}
+    .tech-library{display:grid;gap:10px;margin-top:12px}
+    .tech-profile{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .tech-profile>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-weight:800}
+    .tech-profile>summary::-webkit-details-marker{display:none}
+    .tech-profile>summary:after{content:'＋';font-size:18px;color:var(--primary);flex:0 0 auto}
+    .tech-profile[open]>summary:after{content:'－'}
+    .tech-profile>summary span{font-size:15px}
+    .tech-profile>summary small{font-size:12px;color:var(--text-muted);font-weight:500;text-align:right}
+    .tech-profile-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 14px 14px}
+    .tech-field{border:1px solid var(--border);border-radius:9px;padding:12px;background:var(--bg);min-width:0}
+    .tech-field b{display:block;font-size:13px;margin-bottom:5px;color:var(--text)}
+    .tech-field p{font-size:12.5px;line-height:1.65;color:var(--text-muted)}
+    .tech-sources{grid-column:1/-1;padding:3px 2px;font-size:12px;color:var(--text-muted)}
+    .tech-sources a{display:inline-block;margin:0 10px 0 5px;color:var(--sep);text-decoration:none}
+    .tech-sources a:hover{text-decoration:underline}
+    .tech-footnote{margin-top:12px;padding:10px 12px;border-left:3px solid var(--primary);background:var(--surface-alt);border-radius:6px}
+    @media(max-width:680px){.tech-profile-body{grid-template-columns:1fr}.tech-profile>summary{align-items:flex-start;flex-direction:column;gap:3px}.tech-profile>summary small{text-align:left}}
+
     @media(max-width:600px){.pi-nav{gap:6px}.pi-nav a{font-size:12px;padding:7px 8px}.pi-section>h2{font-size:18px}.pi-table{min-width:620px}}
 
   </style>
@@ -170,7 +192,7 @@
               <h4>專利營運</h4>
               <ul>
                 <li>HFI Innovation 列名多個視訊編解碼與蜂巢 IoT 專利池。</li>
-                <li>與華為的爭訟已於 2025/10 和解、案件撤回或終止程序。</li>
+                <li>與華為的爭訟已於 2025/10 和解。</li>
                 <li>IAM 統計中，Wi-Fi 7 專利家族數排名第 5。</li>
               </ul>
             </div>
@@ -408,7 +430,7 @@
 
     <section class="pi-section" id="pi-products">
       <h2>產品 × 技術解析資料庫</h2>
-      <p class="pi-intro">以下為產品技術研究框架。標準與產品的對應是技術領域關聯，實際支援規格仍須以各晶片型號的官方 Datasheet、產品頁及認證資料確認。</p>
+      <p class="pi-intro">先以六大產品線建立技術索引，再以統一九面向模板深入分析。產品與標準的對應屬研究關聯；實際支援規格仍須以各晶片型號的官方 Datasheet、產品頁及認證資料確認。</p>
       <div class="pi-grid">
         <article class="pi-card"><h3>Filogic｜Wi-Fi / Bluetooth</h3><p><b>技術模組：</b>RF 前端、PHY、MAC、MLO、OFDMA、MU-MIMO、頻譜管理、Bluetooth LE。</p><p><b>標準方向：</b>IEEE 802.11 系列；Bluetooth Core Specification。</p><p><b>解析重點：</b>PHY 調變與編碼、MAC 排程、通道接取、多鏈路操作及共存干擾管理。</p><span class="pi-tag">WLAN</span><span class="pi-tag">WPAN</span></article>
         <article class="pi-card"><h3>T 系列 / Cellular IoT</h3><p><b>技術模組：</b>5G NR、LTE、NB-IoT、LTE-M、RedCap、RF、基頻與協定堆疊。</p><p><b>標準方向：</b>3GPP；ETSI 為區域標準化與聲明資料的重要入口。</p><p><b>解析重點：</b>OFDM、MIMO、HARQ、PSM、eDRX、功率控制與移動性管理。</p><span class="pi-tag">Cellular</span><span class="pi-tag">LPWA</span></article>
@@ -417,6 +439,103 @@
         <article class="pi-card"><h3>Dimensity｜Mobile SoC</h3><p><b>技術模組：</b>CPU、GPU、NPU、5G Modem、Wi-Fi、Bluetooth、ISP。</p><p><b>標準方向：</b>3GPP、IEEE 802.11、Bluetooth SIG；視產品支援而定。</p><p><b>解析重點：</b>SoC 整合、蜂巢協定堆疊、射頻共存、電源管理與裝置端 AI。</p><span class="pi-tag">Mobile</span><span class="pi-tag">5G</span></article>
         <article class="pi-card"><h3>Cloud AI ASIC｜客製化晶片</h3><p><b>技術模組：</b>HBM、Chiplet、Die-to-Die、SerDes、PCIe、CXL、先進封裝。</p><p><b>標準方向：</b>PCI-SIG、CXL Consortium、JEDEC、OIF 等（依專案介面選用）。</p><p><b>解析重點：</b>訊號完整性、互連頻寬、封裝熱設計、記憶體一致性與系統效能。</p><span class="pi-tag">AI Accelerator</span><span class="pi-tag">High-speed I/O</span></article>
       </div>
+      <div class="tech-library-head">
+        <h3>六大產品線｜統一技術解析模板</h3>
+        <p>每個產品線均依相同九個面向整理。點開產品線可閱讀完整分析；涉及型號規格、標準版本與專利必要性的內容，仍須回到官方資料及專利文件逐項核實。</p>
+      </div>
+      <div class="tech-library">
+        <details class="tech-profile" open>
+          <summary><span>01｜Filogic</span><small>Wi-Fi、Bluetooth、無線連線晶片</small></summary>
+          <div class="tech-profile-body">
+            <div class="tech-field"><b>1. 技術定義</b><p>Filogic 是聯發科無線連線產品系列，涵蓋 WLAN 與部分 Bluetooth 連線方案，應用於路由器、寬頻閘道器、智慧家庭及終端裝置。不同型號的連線世代與功能組合並不相同。</p></div>
+            <div class="tech-field"><b>2. 技術原理</b><p>Wi-Fi PHY 負責通道編碼、調變與無線訊號收發；MAC 負責媒介存取、封包排程與重傳。相關技術包括 OFDMA、MU-MIMO、波束成形、通道頻寬管理及（支援時）Multi-Link Operation（MLO）。Bluetooth LE 則使用低功耗短距離無線連線機制。</p></div>
+            <div class="tech-field"><b>3. 系統架構</b><p>典型架構可拆為 RF／天線前端、基頻 PHY、MAC、主機介面與韌體／驅動程式；整合型產品可能再包含 Bluetooth 共存控制、網路卸載或安全功能。實際整合程度依晶片型號與參考設計確認。</p></div>
+            <div class="tech-field"><b>4. 技術演進</b><p>Wi-Fi 世代由 Wi-Fi 5（802.11ac）演進至 Wi-Fi 6／6E（802.11ax）、Wi-Fi 7（802.11be），並持續朝更高效率、低延遲與多鏈路協同發展。Wi-Fi 8／802.11bn 的功能與產品支援情況須按標準進度及正式產品資料更新，不可由系列名稱直接推定。</p></div>
+            <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號記錄：支援 IEEE 802.11 修訂版、2.4／5／6 GHz 頻段、最大通道頻寬、調變階數、空間串流數、MLO／OFDMA／MU-MIMO 能力、介面、Bluetooth 版本及功耗。未取得 datasheet 的欄位標記「待查」，不以系列最高規格代填。</p></div>
+            <div class="tech-field"><b>6. 應用場景</b><p>家用與企業路由器、電信寬頻閘道器、Mesh 節點、智慧電視、串流裝置、智慧家電及具備無線連線的手機／平板等。</p></div>
+            <div class="tech-field"><b>7. 標準組織</b><p>IEEE 802.11 工作組制定 WLAN 標準；Wi-Fi Alliance 推動互通性認證與品牌計畫；Bluetooth SIG 維護 Bluetooth 規格及認證制度。三者角色不同，不應互相替代。</p></div>
+            <div class="tech-field"><b>8. SEP 與專利布局</b><p>研究範圍包括 802.11 標準相關專利聲明、專利家族、權利人及 claim-to-standard mapping。可追蹤 Sisvel Wi-Fi Multimode 等授權計畫，但專利池列名、產品採用 Wi-Fi 技術與個別晶片取得授權是不同事實；目前不將任何未完成 claim chart 的專利標為已確認 SEP。</p></div>
+            <div class="tech-field"><b>9. 競爭態勢</b><p>主要比較對象包括 Qualcomm、Broadcom、Realtek 等。比較時應統一晶片定位與世代，評估吞吐量、延遲、RF 效能、功耗、軟體成熟度、認證進度、客戶導入及成本，而非只比較標示的 Wi-Fi 世代。</p></div>
+          </div>
+        <div class="tech-sources"><b>官方參考：</b><a href="https://www.mediatek.com/products/networking-and-connectivity/wifi-6" target="_blank" rel="noopener">Filogic 系列總覽</a><a href="https://www.mediatek.com/products/broadband-wifi/mediatek-filogic-880" target="_blank" rel="noopener">Filogic 880</a></div>
+        </details>
+        <details class="tech-profile">
+          <summary><span>02｜T 系列／Cellular IoT</span><small>蜂巢式數據機、LTE、NB-IoT、LTE-M</small></summary>
+          <div class="tech-profile-body">
+            <div class="tech-field"><b>1. 技術定義</b><p>本研究將 T 系列及相關 Cellular IoT 晶片作為蜂巢式連線產品線觀察，涵蓋特定 4G／5G CPE、LTE-M、NB-IoT 等應用。各產品支援的 RAT、頻段與功能需依確切型號確認，不將不同世代晶片視為同一規格。</p></div>
+            <div class="tech-field"><b>2. 技術原理</b><p>蜂巢式數據機透過基頻處理上／下行訊號、通道編碼、調變解調、同步、重傳與移動性管理；低功耗 IoT 另使用 PSM、eDRX、窄頻傳輸及省電排程，降低終端待機與連線能耗。</p></div>
+            <div class="tech-field"><b>3. 系統架構</b><p>典型模組包含 RF 收發器與前端、基頻處理器、SIM／eSIM、安全與協定堆疊、主機介面及電源管理。產品可能以獨立 modem、模組或整合式 SoC 形式出現；天線、功率放大器及認證配置依終端設計而定。</p></div>
+            <div class="tech-field"><b>4. 技術演進</b><p>蜂巢式技術由 GSM／UMTS、LTE 演進至 5G NR；IoT 分支包括 LTE-M（eMTC）與 NB-IoT，並延伸至 5G RedCap 等低複雜度裝置方向。應按 3GPP Release 記錄功能導入時間，不把路線圖等同已量產支援。</p></div>
+            <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號核對 RAT、3GPP Release、頻段組合、頻寬、Cat／UE 類別、上下載速率、功率等級、MIMO、VoLTE／語音能力、PSM／eDRX、定位、SIM 形式、主機介面及區域認證。</p></div>
+            <div class="tech-field"><b>6. 應用場景</b><p>固定無線接取（FWA／CPE）、工業閘道器、智慧電表、追蹤器、物流設備、智慧城市感測器、警報器及長期部署的低功耗 IoT 終端。</p></div>
+            <div class="tech-field"><b>7. 標準組織</b><p>3GPP 制定 GSM／LTE／5G NR 等蜂巢式技術規格；ETSI 是 3GPP 組織夥伴之一，並提供 IPR 聲明資料入口。專利聲明資料庫與標準制定組織的角色須分開描述。</p></div>
+            <div class="tech-field"><b>8. SEP 與專利布局</b><p>以 3GPP Release、規格編號與版本為索引，蒐集 SEP 聲明、專利家族、權利人及必要性分析。Sisvel Cellular IoT 等計畫可作為 LTE-M／NB-IoT 授權研究入口；需逐一核對計畫涵蓋技術、專利清單、授權對象與產品範圍。</p></div>
+            <div class="tech-field"><b>9. 競爭態勢</b><p>比較 Qualcomm、Huawei 等蜂巢式晶片／模組供應商，以及專注 IoT 的模組與晶片廠。核心指標為網路相容性、頻段覆蓋、功耗、連線穩定度、模組生態系、認證成本、長期供貨與總體 BOM。</p></div>
+          </div>
+        <div class="tech-sources"><b>官方參考：</b><a href="https://www.mediatek.com/products/5g-broadband/mediatek-t750" target="_blank" rel="noopener">T750 產品頁</a><a href="https://www.mediatek.com/products/5g-broadband/mediatek-t830" target="_blank" rel="noopener">T830 產品頁</a></div>
+        </details>
+        <details class="tech-profile">
+          <summary><span>03｜Genio</span><small>Edge AI、AIoT、嵌入式運算 SoC</small></summary>
+          <div class="tech-profile-body">
+            <div class="tech-field"><b>1. 技術定義</b><p>Genio 是面向智慧家庭、商用與工業物聯網的嵌入式 SoC 平台，整合通用運算、多媒體、影像處理及邊緣 AI 能力。不同型號在 CPU、GPU、NPU、影像輸入、顯示輸出與連線功能上有差異。</p></div>
+            <div class="tech-field"><b>2. 技術原理</b><p>CPU 執行作業系統與控制流程，GPU 處理圖形／平行工作負載，NPU 或 DLA 加速神經網路推論，ISP 處理感測器影像；模型部署通常涉及算子支援、量化（如 INT8／FP16）、記憶體配置與推論排程。</p></div>
+            <div class="tech-field"><b>3. 系統架構</b><p>典型資料路徑為相機／感測器 → MIPI CSI／ISP → CPU／GPU／NPU → 記憶體 → 顯示或網路輸出。平台另包含 DRAM、儲存、USB、PCIe、Ethernet、音訊及 Wi-Fi／Bluetooth 等介面，實際組合依 SKU 與板卡設計而定。</p></div>
+            <div class="tech-field"><b>4. 技術演進</b><p>平台演進方向包括 CPU／GPU 效能提升、NPU 算力與能效增加、多相機與多顯示支援、較高記憶體頻寬，以及從傳統視覺模型擴展至裝置端生成式 AI。需以各代產品正式發布資料確認型號與功能。</p></div>
+            <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號記錄製程、CPU 核心組合與頻率、GPU 型號、NPU TOPS（需標註精度與測試條件）、DRAM 類型／頻寬／容量、ISP 相機數與解析度、編解碼格式、顯示輸出、I/O、作業系統支援及工作溫度。</p></div>
+            <div class="tech-field"><b>6. 應用場景</b><p>智慧零售 POS／看板、自助服務終端、工業 HMI、機器視覺、智慧攝影機、視訊會議、智慧家電、醫療設備及需要本地低延遲推論的 IoT 裝置。</p></div>
+            <div class="tech-field"><b>7. 標準組織</b><p>標準組織依功能模組分開記錄：IEEE 802.11（WLAN）、Bluetooth SIG（Bluetooth）、3GPP（蜂巢連線）、USB-IF（USB）、PCI-SIG（PCIe）；影音 codec 則依實際支援格式對應 ITU-T／ISO/IEC 或 AOMedia。並非每顆 Genio 都支援全部介面或 codec。</p></div>
+            <div class="tech-field"><b>8. SEP 與專利布局</b><p>Genio 的 SEP 風險通常不是「AI SoC」本身，而是實際實作的連線、影音 codec 或介面標準功能。應先確認產品是否實作標準必要功能，再針對 HEVC／VVC／AV1、Wi-Fi、Bluetooth 等分支蒐集專利聲明與授權資料；不得因平台具備影音能力就直接推定涉入特定專利池。</p></div>
+            <div class="tech-field"><b>9. 競爭態勢</b><p>比較對象可包括 Qualcomm、NXP、Renesas、Rockchip、Amlogic 及 Intel／AMD 的部分嵌入式平台。評估重點為每瓦效能、AI 推論實測、影像管線、OS／BSP 維護年限、開發工具、工業溫度與供貨週期。</p></div>
+          </div>
+        <div class="tech-sources"><b>官方參考：</b><a href="https://www.mediatek.com/products/iot/genio-iot" target="_blank" rel="noopener">Genio 平台總覽</a><a href="https://www.mediatek.com/products/iot/genio-iot/genio-700" target="_blank" rel="noopener">Genio 700</a></div>
+        </details>
+        <details class="tech-profile">
+          <summary><span>04｜Pentonic</span><small>Smart TV SoC、影音與顯示處理</small></summary>
+          <div class="tech-profile-body">
+            <div class="tech-field"><b>1. 技術定義</b><p>Pentonic 是智慧電視系統單晶片平台，整合電視主控、影音解碼、顯示處理、AI 畫質增強、音訊及部分連線／廣播功能，協助電視品牌打造不同解析度與更新率的產品。</p></div>
+            <div class="tech-field"><b>2. 技術原理</b><p>影音解碼器依 codec 規格執行熵解碼、反量化、反轉換、預測與迴圈濾波；顯示管線再進行色彩處理、HDR tone mapping、縮放、降噪及 MEMC 動態補償，最後輸出至面板時序控制器。</p></div>
+            <div class="tech-field"><b>3. 系統架構</b><p>典型架構包含廣播／HDMI／串流輸入、CPU／GPU／NPU、視訊解碼引擎、音訊 DSP、畫質處理器、DRAM、顯示輸出與面板 TCON。各型號支援的輸入數、解碼格式、顯示管線及 TCON 整合程度需逐一核對。</p></div>
+            <div class="tech-field"><b>4. 技術演進</b><p>電視 SoC 從 HD／FHD 進入 4K，再向 8K、高更新率、VRR、HDR、多畫面與 AI 畫質處理發展；影音編碼生態由 AVC／HEVC 延伸至 VVC，並有 AV1 等網路影音格式。規格世代與產品上市時間不可混為一談。</p></div>
+            <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號核對最大解析度與更新率、解碼 codec／profile／level、HDR 格式、MEMC、VRR、HDMI 版本與頻寬、TCON、色深、音訊格式、廣播制式、DRAM 與 AI 引擎規格。</p></div>
+            <div class="tech-field"><b>6. 應用場景</b><p>4K／8K 智慧電視、遊戲電視、串流播放裝置、機上盒、商用顯示器與數位看板。終端功能仍取決於電視品牌的面板、韌體、認證及周邊配置。</p></div>
+            <div class="tech-field"><b>7. 標準組織</b><p>ITU-T 與 ISO/IEC JTC 1／SC 29 共同制定多項視訊編碼標準（如 HEVC、VVC）；AOMedia 維護 AV1 規格；HDMI Forum 管理 HDMI 規格。Dolby 等格式／技術另有各自授權與認證體系。</p></div>
+            <div class="tech-field"><b>8. SEP 與專利布局</b><p>優先追蹤 HEVC（H.265／ISO/IEC 23008-2）、VVC（H.266／ISO/IEC 23090-3）等標準專利池及專利聲明；AV1 應獨立分析 AOMedia 規格與相關授權計畫。必須按 codec profile、level、工具集及晶片實際解碼能力核對，不以支援某格式直接認定侵權或必要性。</p></div>
+            <div class="tech-field"><b>9. 競爭態勢</b><p>可比較 Realtek、Amlogic、Novatek 等電視／顯示晶片供應商。比較面向包括影像畫質、解碼格式覆蓋、更新率、AI 畫質、遊戲延遲、廣播支援、客戶設計導入及整體 BOM 成本。</p></div>
+          </div>
+        <div class="tech-sources"><b>官方參考：</b><a href="https://www.mediatek.com/products/smart-home/pentonic-smart-tvs/pentonic-700" target="_blank" rel="noopener">Pentonic 700</a></div>
+        </details>
+        <details class="tech-profile">
+          <summary><span>05｜Dimensity</span><small>智慧型手機與行動運算 SoC</small></summary>
+          <div class="tech-profile-body">
+            <div class="tech-field"><b>1. 技術定義</b><p>Dimensity（天璣）是面向智慧型手機及部分行動裝置的 SoC 品牌，整合應用處理器、圖形、AI、影像、蜂巢式數據機及依型號配置的無線連線功能。</p></div>
+            <div class="tech-field"><b>2. 技術原理</b><p>CPU 負責通用運算與系統控制，GPU 執行圖形工作負載，NPU 加速 AI 推論，ISP 處理相機資料，Modem 執行 4G／5G 協定與基頻訊號處理；排程器與電源管理依負載調整頻率、電壓及核心狀態。</p></div>
+            <div class="tech-field"><b>3. 系統架構</b><p>典型 SoC 包含 CPU cluster、GPU、NPU、ISP、記憶體控制器、影像／影音引擎、5G modem、RF 控制與安全子系統；Wi-Fi／Bluetooth 可能整合或由外部晶片提供，需依特定機種 BOM 確認。</p></div>
+            <div class="tech-field"><b>4. 技術演進</b><p>行動平台持續從 4G 走向 5G，並提升 CPU／GPU 效能、AI 運算、相機影像處理、能效、衛星／非地面網路等能力。不同 Dimensity 系列與代際的定位不同，避免用單一旗艦型號規格代表整個品牌。</p></div>
+            <div class="tech-field"><b>5. 關鍵規格</b><p>逐型號記錄製程、CPU 架構／頻率、GPU、NPU 算力與精度、記憶體類型／頻寬、ISP 能力、顯示支援、5G NR 頻段與 CA、Wi-Fi／Bluetooth 版本、影像編解碼、封裝與功耗測試條件。</p></div>
+            <div class="tech-field"><b>6. 應用場景</b><p>旗艦、中高階與主流智慧手機，以及依平台規格延伸的平板、可攜式裝置或其他行動終端。最終功能會受到手機品牌的射頻設計、散熱、相機模組及軟體調校影響。</p></div>
+            <div class="tech-field"><b>7. 標準組織</b><p>3GPP 制定 LTE／5G NR；IEEE 802.11 制定 WLAN；Bluetooth SIG 維護 Bluetooth 規格；影音編碼則依實際支援格式對應 ITU-T／ISO/IEC 或 AOMedia。Wi-Fi Alliance 的認證角色與 IEEE 標準制定角色應區分。</p></div>
+            <div class="tech-field"><b>8. SEP 與專利布局</b><p>需按技術模組分開處理：蜂巢式通訊（3GPP／ETSI IPR）、Wi-Fi（IEEE 802.11）、影音 codec（HEVC／VVC 等）及 Bluetooth。蒐集聲明專利、家族、標準版本、權利人與授權範圍，再進行 claim mapping；不能把整顆 SoC 一概標記為 SEP。</p></div>
+            <div class="tech-field"><b>9. 競爭態勢</b><p>主要比較對象為 Qualcomm Snapdragon、Apple A 系列及其他區域性手機 SoC。應在相近價位與產品世代比較 CPU／GPU 持續效能、遊戲功耗、AI 實測、影像品質、數據機連線、熱設計、客戶採用與供應鏈成本。</p></div>
+          </div>
+        <div class="tech-sources"><b>官方參考：</b><a href="https://www.mediatek.com/products/smartphones/dimensity-5g" target="_blank" rel="noopener">Dimensity 5G 產品總覽</a></div>
+        </details>
+        <details class="tech-profile">
+          <summary><span>06｜Cloud AI ASIC</span><small>客製化 AI 加速器與資料中心晶片</small></summary>
+          <div class="tech-profile-body">
+            <div class="tech-field"><b>1. 技術定義</b><p>Cloud AI ASIC 指為特定雲端客戶或工作負載客製設計的應用專用晶片／XPU，目標是針對模型、資料流、功耗與系統成本進行最佳化；不等同於聯發科公開販售的單一標準化零售產品型號。</p></div>
+            <div class="tech-field"><b>2. 技術原理</b><p>AI 加速器以矩陣／向量運算單元執行張量計算，透過資料重用、片上 SRAM、外部 HBM 頻寬及平行化提升吞吐量；互連架構負責晶片內、晶片間及節點間資料交換，並需管理同步、流量控制與錯誤處理。</p></div>
+            <div class="tech-field"><b>3. 系統架構</b><p>系統可能包含運算 die、HBM、I/O die、Die-to-Die 互連、SerDes、PCIe／CXL、封裝基板及 2.5D／3D 先進封裝，並整合至伺服器、加速卡或整櫃系統。實際拓撲與客戶共同設計，通常不公開完整細節。</p></div>
+            <div class="tech-field"><b>4. 技術演進</b><p>產業演進方向包括更大規模矩陣運算、更高 HBM 容量與頻寬、Chiplet／異質整合、先進封裝、高速 SerDes、光互連及 rack-scale fabric。應區分已公開展示、客戶專案設計、流片與量產等不同成熟度。</p></div>
+            <div class="tech-field"><b>5. 關鍵規格</b><p>需依客戶專案追蹤製程節點、算力（並註明精度）、HBM 世代／容量／頻寬、片上 SRAM、晶片間頻寬與延遲、SerDes 速率、PCIe／CXL 版本、封裝尺寸、TDP、散熱、良率及每瓦／每美元效能。</p></div>
+            <div class="tech-field"><b>6. 應用場景</b><p>大型語言模型訓練與推論、推薦系統、資料分析、雲端加速服務、資料中心網路卸載及客製化 XPU 叢集。效益須以真實工作負載、系統軟體與整體 TCO 評估。</p></div>
+            <div class="tech-field"><b>7. 標準組織</b><p>JEDEC 維護記憶體相關標準；PCI-SIG 維護 PCI Express；CXL Consortium 維護 CXL；OIF 推動高速互連介面協定。Chiplet／Die-to-Die 介面可能採 UCIe 或專有規格，應按專案實際採用情況記錄。</p></div>
+            <div class="tech-field"><b>8. SEP 與專利布局</b><p>此領域須區分公開標準必要專利、介面實作 IP 授權、客戶專有架構、設計服務合約與商業機密。PCIe／CXL／記憶體等標準可能涉及專利，但客製 ASIC 並不因此自動屬於傳統 SEP 專利池；應依介面版本、專利聲明與合約範圍逐項判斷。</p></div>
+            <div class="tech-field"><b>9. 競爭態勢</b><p>比較對象包括 Broadcom、Marvell、Alchip（世芯-KY）及其他 ASIC 設計服務商。評估重點為大型專案設計能力、先進製程導入、HBM／封裝供應鏈、SerDes IP、量產良率、客戶黏著度、NRE 與長期量產收入。</p></div>
+          </div>
+        <div class="tech-sources"><b>官方參考：</b><a href="https://www.mediatek.com/products/data-center" target="_blank" rel="noopener">Data Center Solutions</a></div>
+        </details>
+      </div>
+      <p class="tech-footnote">研究註記：本區為技術分析框架，不構成特定晶片完整規格表、專利侵權意見或 SEP 必要性結論。所有型號規格應附官方 datasheet／產品頁及版本日期；所有 SEP 結論應附專利號、權利要求、標準版本與逐項對照證據。</p>
     </section>
 
     <section class="pi-section" id="pi-standards">
@@ -613,7 +732,7 @@
         ]
       },
       {
-        id: "dimensity", title: "天璣 Dimensity", hwTag: "智慧型手機 SoC", sepTag: "3GPP / ITU-T / IEEE / Bluetooth SIG",
+        id: "dimensity", title: "智慧型手機 SoC", hwTag: "天璣 Dimensity", sepTag: "3GPP / ITU-T / IEEE / Bluetooth SIG",
         products: "天璣 9000 / 8000 / 7000 / 6000 系列",
         competitors: ["高通 Qualcomm", "蘋果 Apple", "華為 Huawei"],
         hwSummary: "整合 CPU、GPU、NPU、5G 數據機與連網的核心平台，為營收與規模基本盤之一。",
