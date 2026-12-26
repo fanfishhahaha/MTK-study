@@ -303,7 +303,7 @@
       
         <button class="chip " aria-pressed="false" data-comp="高通 Qualcomm">高通 Qualcomm</button>
       
-        <button class="chip " aria-pressed="false" data-comp="華為 Huawei">華為 Huawei</button>
+        <button class="chip " aria-pressed="false" data-comp="華為／海思">華為／海思</button>
       
         <button class="chip " aria-pressed="false" data-comp="博通 Broadcom">博通 Broadcom</button>
       
@@ -336,7 +336,7 @@
             Filogic 8000 系列 (Wi-Fi 8)、Filogic 880、Filogic 130
           </div>
           <div class="card-tags">
-            <span class="tag ">博通 Broadcom</span><span class="tag ">高通 Qualcomm</span><span class="tag ">華為 Huawei</span><span class="tag ">瑞昱 Realtek</span>
+            <span class="tag ">博通 Broadcom</span><span class="tag ">高通 Qualcomm</span><span class="tag ">華為／海思</span><span class="tag ">瑞昱 Realtek</span>
           </div>
         </article>
       
@@ -351,7 +351,7 @@
             T750 / T830、MT2625 (NB-IoT)
           </div>
           <div class="card-tags">
-            <span class="tag ">高通 Qualcomm</span><span class="tag ">華為 Huawei</span>
+            <span class="tag ">高通 Qualcomm</span><span class="tag ">華為／海思</span>
           </div>
         </article>
       
@@ -396,7 +396,7 @@
             天璣 9000 / 8000 / 7000 / 6000 系列
           </div>
           <div class="card-tags">
-            <span class="tag ">高通 Qualcomm</span><span class="tag ">蘋果 Apple</span><span class="tag ">華為 Huawei</span>
+            <span class="tag ">高通 Qualcomm</span><span class="tag ">蘋果 Apple</span><span class="tag ">華為／海思</span>
           </div>
         </article>
       
@@ -691,7 +691,7 @@ const REG = (() => {
 })();
 </script>
 <script>
-    const competitors = ["全部顯示", "高通 Qualcomm", "華為 Huawei", "博通 Broadcom", "瑞昱 Realtek", "聯詠 Novatek", "晶晨 Amlogic", "AMD", "英特爾 Intel", "蘋果 Apple", "世芯-KY"];
+    const competitors = ["全部顯示", "高通 Qualcomm", "華為／海思", "博通 Broadcom", "瑞昱 Realtek", "聯詠 Novatek", "晶晨 Amlogic", "AMD", "英特爾 Intel", "蘋果 Apple", "世芯-KY", "紫光展銳 UNISOC", "三星 Samsung", "ASR 翱捷", "移芯 Eigencomm", "Marvell", "創意 GUC", "MaxLinear", "NXP", "瑞芯微 Rockchip"];
 
     const CHECKED = "2026-12-24";
     const SRC = {
@@ -702,6 +702,9 @@ const REG = (() => {
       vcl: ["Access Advance：VCL Advance", "https://accessadvance.com/licensing-programs/vcl-advance/"],
       av1: ["Lumenci：視訊編解碼授權", "https://lumenci.com/blogs/hevc-vs-av1-vs-vvc-royalties-licensing-risk/"],
       wifi8: ["聯發科：Filogic 8000", "https://www.mediatek.com/press-room/mediatek-filogic-8000-family-pioneers-the-wi-fi-8-ecosystem-at-ces-2026"],
+      cp: ["Counterpoint 2026 Q3（Sammy Fans 轉載）", "https://www.sammyfans.com/2026/10/31/apple-samsung-outperform-mobile-chip-titans/"],
+      iotshare: ["IoT Analytics 蜂巢 IoT 市場（2026）", "https://iot-analytics.com/cellular-iot-market-update-spring-2026/"],
+      asicshare: ["Dataintelo ASIC 市場估計", "https://dataintelo.com/report/global-asic-design-service-market"],
       iot: ["Sisvel Cellular IoT", "https://www.sisvel.com/licensing-programmes/iot/cellular-iot"],
       genio: ["聯發科 2026 新聞稿", "https://www.mediatek.com/press-room/archive/2026"]
     };
@@ -710,9 +713,9 @@ const REG = (() => {
       {
         id: "filogic", title: "Filogic 系列", hwTag: "Wi-Fi 6/7/8 + 藍牙", sepTag: "IEEE 802.11 / Bluetooth SIG",
         products: "Filogic 8000 系列 (Wi-Fi 8)、Filogic 880、Filogic 130",
-        competitors: ["博通 Broadcom", "高通 Qualcomm", "華為 Huawei", "瑞昱 Realtek"],
+        competitors: ["博通 Broadcom", "高通 Qualcomm", "華為／海思", "瑞昱 Realtek", "MaxLinear"],
         hwSummary: "將 2.4GHz / 5GHz / 6GHz 頻段的 Wi-Fi 與藍牙整合於單晶片，涵蓋智慧家電到高速路由器網關。",
-        hwDetail: [
+        hwDetail: ["公開市場直接競爭：博通、高通、瑞昱、華為／海思、MaxLinear（路由器／AP）。", 
           "博通（Broadcom）：企業級與電信端閘道器主要供應商。",
           "高通（Qualcomm）：以 FastConnect 布局旗艦手機與 XR。",
           "瑞昱（Realtek）：以 BE7200/BE6400/BE3600 搶攻消費與中小企業網通。",
@@ -734,16 +737,16 @@ const REG = (() => {
       {
         id: "t-series", title: "T 系列 / NB-IoT", hwTag: "5G / 4G / 廣域低功耗", sepTag: "3GPP / ETSI",
         products: "T750 / T830、MT2625 (NB-IoT)",
-        competitors: ["高通 Qualcomm", "華為 Huawei"],
+        competitors: ["高通 Qualcomm", "華為／海思", "紫光展銳 UNISOC", "ASR 翱捷", "移芯 Eigencomm"],
         hwSummary: "獨立數據機晶片（Modem），專攻 5G CPE、工廠搬運車與需撐好幾年的智慧水電表。",
-        hwDetail: [
+        hwDetail: ["公開市場競爭：高通、紫光展銳、ASR（翱捷）、移芯（Eigencomm）、華為／海思；各家著重的蜂巢技術世代不同。", "IoT Analytics 2025 年蜂巢 IoT 晶片營收占比：高通 73%、紫光展銳 10%、ASR 6%、海思 5%、聯發科 3%（不含 5G CPE 單獨市占）。", "訴訟紀錄（與競爭關係分開）：華為與聯發科的 SEP 爭訟已於 2025/10 和解。", 
           "高通：全球 5G 基頻數據機主要供應商。",
           "華為：電信基礎設施與基地台垂直整合深厚。",
           "聯發科：推進 5G RedCap、Pre-6G 與 NTN 衛星通訊。"
         ],
         sepSummary: "蜂巢 SEP 核心戰場。聯發科與華為的蜂巢 SEP 爭訟已於 2025 年 10 月和解。",
         dynamics: "跨國 FRAND 管轄權與晶片／終端授權層級仍是觀察重點。",
-        sources: ["settle", "iot"],
+        sources: ["settle", "iot", "iotshare"],
         archNotes: [
           "電信頻段功率放大與射頻前端複雜，通常獨立為 Modem 晶片或模組。",
           "NB-IoT 著重 PSM / eDRX 休眠排程，讓電池供電終端可運作數年。"
@@ -757,9 +760,9 @@ const REG = (() => {
       {
         id: "genio", title: "Genio 系列", hwTag: "邊緣 AI / AIoT SoC", sepTag: "ITU-T / ISO/IEC / AOMedia",
         products: "Genio Pro、Genio 350 / 360 / 420 / 510 / 520 / 700 / 720 / 1200",
-        competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm", "瑞昱 Realtek"],
+        competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm", "瑞昱 Realtek", "NXP", "瑞芯微 Rockchip"],
         hwSummary: "物聯網主處理器（SoC），負責跑 Linux/Android、MQTT/HTTP 協定與影像／邊緣 AI 運算。",
-        hwDetail: [
+        hwDetail: ["可能的競爭者：NXP、瑞芯微（本頁尚未查證）。", 
           "AMD / 英特爾：在工業與嵌入式平台正面交鋒。",
           "高通：以邊緣 AI 與無線整合切入工業、零售。",
           "瑞昱：以 Ameba Pro 系列切入低功耗視覺與家電；聯發科 Genio 偏向更高算力多模態。"
@@ -780,12 +783,12 @@ const REG = (() => {
       {
         id: "pentonic", title: "Pentonic 系列", hwTag: "4K / 8K 智慧電視 SoC", sepTag: "ITU-T / ISO/IEC (HEVC/VVC) · AOMedia (AV1)",
         products: "Pentonic 2000 / 1000 / 800 / 700",
-        competitors: ["瑞昱 Realtek", "聯詠 Novatek", "晶晨 Amlogic"],
+        competitors: ["瑞昱 Realtek", "聯詠 Novatek", "晶晨 Amlogic", "華為／海思"],
         hwSummary: "聯發科「智慧裝置平台（Smart Edge）」核心強項，整合 AI 畫質增強、MEMC 動態補償與高更新率遊戲支援。",
-        hwDetail: [
+        hwDetail: ["公開市場競爭：瑞昱、聯詠、晶晨、海思。", 
           "瑞昱（Realtek）：在主流與中階智慧電視 SoC 市場直接交鋒。",
           "聯詠（Novatek）與晶晨（Amlogic）：在消費級電視品牌、顯示器與區域市場激烈競爭。",
-          "聯發科：智慧電視晶片主要供應商（第三方市調估計市占約三成，未經本頁查證），覆蓋旗艦 8K/4K 144Hz 到主流機型。"
+          "聯發科：智慧電視晶片主要供應商，覆蓋旗艦 8K/4K 144Hz 到主流機型。"
         ],
         sepSummary: "智慧電視是視訊編解碼 SEP 最核心的終端應用場景，高度依賴多個專利池。",
         dynamics: "2026 年高階智慧電視持續導入 AI 超解析度（AI-SR）、Dolby Vision IQ 與 Wi-Fi 7 連網協同（常搭配 Filogic 網卡）。",
@@ -803,12 +806,12 @@ const REG = (() => {
       {
         id: "dimensity", title: "智慧型手機 SoC", hwTag: "天璣 Dimensity", sepTag: "3GPP / ITU-T / IEEE / Bluetooth SIG",
         products: "天璣 9000 / 8000 / 7000 / 6000 系列",
-        competitors: ["高通 Qualcomm", "蘋果 Apple", "華為 Huawei"],
-        hwSummary: "整合 CPU、GPU、NPU、5G 數據機與連網的核心平台，為營收與規模基本盤之一。",
-        hwDetail: ["高通：主攻旗艦與高階市場，並向 PC/車用延伸。", "蘋果：A 系列採垂直整合封閉生態。", "華為：以自研晶片鞏固特定市場。"],
+        competitors: ["高通 Qualcomm", "蘋果 Apple", "華為／海思", "紫光展銳 UNISOC", "三星 Samsung"],
+        hwSummary: "整合 CPU、GPU、NPU、5G 數據機與連網的核心平台，為營收與規模基本盤之一。2026 Q3 按出貨量市占 28%（Counterpoint）。",
+        hwDetail: ["公開市場直接競爭：高通、紫光展銳。", "自研晶片（以自家裝置使用為主）：蘋果、三星 Exynos、華為／海思。", "Counterpoint 2026 Q3 手機 SoC 出貨量占比（轉載數字略有出入）：聯發科 28%、高通 22%、蘋果 21%、紫光展銳 13%、三星 8%。", "訴訟紀錄（與競爭關係分開）：華為與聯發科的 SEP 爭訟已於 2025/10 和解。", "高通：主攻旗艦與高階市場，並向 PC/車用延伸。", "蘋果：A 系列採垂直整合封閉生態。", "華為：以自研晶片鞏固特定市場。"],
         sepSummary: "同時疊加 5G、Wi-Fi 與視訊編解碼 SEP，非依賴單一消費池。",
         dynamics: "旗艦 NPU 算力與能效比決定品牌採用與定價權。",
-        sources: ["settle"],
+        sources: ["cp", "settle"],
         archNotes: ["極致面積與功耗預算下，採高度整合 SoC 架構。", "支援裝置端大型模型推論，減少雲端延遲。"],
         applications: [
           { name: "旗艦與中高階智慧手機", desc: "遊戲、拍照、AI 助理與 5G 雙卡連網。", combo: "天璣 9000 / 8000 系列" },
@@ -818,12 +821,12 @@ const REG = (() => {
       {
         id: "asic", title: "雲端 AI ASIC", hwTag: "資料中心加速器", sepTag: "高速介面 / 專有 IP",
         products: "客製化雲端 AI 晶片專案",
-        competitors: ["博通 Broadcom", "世芯-KY"],
+        competitors: ["博通 Broadcom", "世芯-KY", "Marvell", "創意 GUC"],
         hwSummary: "切入雲端巨頭第二供應鏈，聚焦先進製程整合、封裝與高速 SerDes 互連。",
-        hwDetail: ["博通：雲端 XPU 與 AI 網通晶片主要供應商。", "世芯-KY：專注高階製程與先進封裝客製設計。"],
+        hwDetail: ["客製 ASIC 同業：博通、Marvell、世芯-KY、創意（GUC）。市調估計博通與 Marvell 合計約占共同設計市場 95%（次級來源）。", "博通：雲端 XPU 與 AI 網通晶片主要供應商。", "世芯-KY：專注高階製程與先進封裝客製設計。"],
         sepSummary: "以專有 IP、SerDes 與封裝架構保護為主，較少走傳統電信 SEP 專利池。",
         dynamics: "雲端客戶分散供應鏈，帶動客製化加速器能見度。",
-        sources: [],
+        sources: ["asicshare"],
         archNotes: ["依客戶模型拓撲客製化算力與記憶體比例。", "先進封裝與訊號完整性是成敗關鍵。"],
         applications: [
           { name: "雲端訓練／推論叢集", desc: "針對特定工作負載最佳化每瓦算力。", combo: "客製 XPU + 高速交換" },
@@ -882,7 +885,7 @@ const REG = (() => {
             ${currentMode === "hw" ? item.products : item.sepPools}
           </div>
           <div class="card-tags">
-            ${item.competitors.map(c => `<span class="tag ${c === activeCompetitor ? "highlight" : ""}">${c}</span>`).join("")}
+            ${item.competitors.map(c => `<span class="tag ${c === activeCompetitor ? "highlight" : ""}">${c}${item.id === "dimensity" && ["蘋果 Apple","三星 Samsung","華為／海思"].includes(c) ? "・自研自用" : ""}</span>`).join("")}
           </div>
         </article>
       `).join("");
