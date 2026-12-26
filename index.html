@@ -139,30 +139,8 @@
     .pi-source-list a{display:inline-block;margin:4px 10px 4px 0;font-size:12px}
     .pi-empty{padding:16px;text-align:center;color:var(--text-muted);font-size:13px}
 
-    .tech-library-head{margin:24px 0 10px;padding-top:18px;border-top:1px solid var(--border)}
-    .tech-library-head h3{font-size:18px;margin-bottom:5px}
-    .tech-library-head p,.tech-footnote{font-size:12.5px;color:var(--text-muted)}
-    .tech-library{display:grid;gap:10px;margin-top:12px}
-    .tech-profile{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-    .tech-profile>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-weight:800}
-    .tech-profile>summary::-webkit-details-marker{display:none}
-    .tech-profile>summary:after{content:'＋';font-size:18px;color:var(--primary);flex:0 0 auto}
-    .tech-profile[open]>summary:after{content:'－'}
-    .tech-profile>summary span{font-size:15px}
-    .tech-profile>summary small{font-size:12px;color:var(--text-muted);font-weight:500;text-align:right}
-    .tech-profile-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 14px 14px}
-    .tech-field{border:1px solid var(--border);border-radius:9px;padding:12px;background:var(--bg);min-width:0}
-    .tech-field b{display:block;font-size:13px;margin-bottom:5px;color:var(--text)}
-    .tech-field p{font-size:12.5px;line-height:1.65;color:var(--text-muted)}
-    .tech-sources{grid-column:1/-1;padding:3px 2px;font-size:12px;color:var(--text-muted)}
-    .tech-sources a{display:inline-block;margin:0 10px 0 5px;color:var(--sep);text-decoration:none}
-    .tech-sources a:hover{text-decoration:underline}
-    .tech-footnote{margin-top:12px;padding:10px 12px;border-left:3px solid var(--primary);background:var(--surface-alt);border-radius:6px}
-    @media(max-width:680px){.tech-profile-body{grid-template-columns:1fr}.tech-profile>summary{align-items:flex-start;flex-direction:column;gap:3px}.tech-profile>summary small{text-align:left}}
-
     @media(max-width:600px){.pi-nav{gap:6px}.pi-nav a{font-size:12px;padding:7px 8px}.pi-section>h2{font-size:18px}.pi-table{min-width:620px}}
 
-  
     /* Interactive architecture diagrams */
     .arch-visual{margin:14px 14px 16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
     .arch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -207,14 +185,14 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">非官方個人技術整理筆記 · 2026 年 12 月更新</div>
+      <div class="badge">非官方個人技術整理筆記 · 2026 年 12 月 27 日更新</div>
       <h1>聯發科研究</h1>
     </header>
 <nav class="pi-nav" aria-label="研究平台功能導覽"><a href="#orgs-title">聯發科集團主要公司與專利角色</a><a href="#product-map">聯發科產品線 × 標準必要專利 (SEP) 互動對照圖</a><a href="#pi-standards">標準組織與標準</a><a href="#pi-pools">專利池與授權計畫</a><a href="#pi-map">44 個技術模組關聯查詢</a><a href="#pi-sep">SEP 證據資料庫｜查核與分級</a><a href="#pi-dashboard">Patent Intelligence｜研究總覽</a></nav>
 
     <section class="orgs" aria-labelledby="orgs-title">
       <h2 id="orgs-title">聯發科集團主要公司與專利角色</h2>
-      <p class="orgs-note">以下為集團公司，不是標準制定組織。查閱日期 2026-12-24；列名狀況可能變動，也不代表完整專利布局。</p>
+      <p class="orgs-note">以下為集團公司，不是標準制定組織。查閱日期 2026-12-27；列名狀況可能變動，也不代表完整專利布局。</p>
       <div class="org-grid">
         <article class="org-card org-main">
           <h3>聯發科 MediaTek Inc.</h3>
@@ -232,7 +210,7 @@
             <div>
               <h4>專利營運</h4>
               <ul>
-                <li>HFI Innovation 列名多個視訊編解碼與蜂巢 IoT 專利池。</li>
+                <li>HFI Innovation 列名多個視訊編解碼與蜂巢 IoT 專利池；Sisvel Cellular IoT 計畫公告於 2026/12/31 停止營運，應與專利權存續及既有契約分開判讀。</li>
                 <li>與華為的爭訟已於 2025/10 和解。</li>
                 <li>IAM 統計中，Wi-Fi 7 專利家族數排名第 5。</li>
               </ul>
@@ -265,7 +243,7 @@
           <h3>寰發 HFI Innovation Inc.</h3>
           <span class="org-role">聯發科 100% 子公司 · 台灣 · 智慧財產權管理</span>
           <p><strong>技術重點：</strong>從公開的授權與訴訟紀錄看，涵蓋視訊編解碼（HEVC、VVC）與蜂巢通訊（含 LTE-M / NB-IoT）。</p>
-          <p><strong>專利營運：</strong>列名 HEVC Advance、VVC Advance、Video Distribution Patent 池及 Sisvel Cellular IoT 的專利權人；曾就聯發科與華為爭議在 UPC 等法院提告。</p>
+          <p><strong>專利營運：</strong>列名 HEVC Advance、VVC Advance、Video Distribution Patent 池及 Sisvel Cellular IoT 的專利權人；Sisvel Cellular IoT 計畫預定於 2026/12/31 停止營運；曾就聯發科與華為爭議在 UPC 等法院提告。</p>
           <div class="org-links"><a href="https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2025/Q4%20Consolidated%20Report.pdf" target="_blank" rel="noopener">聯發科財報（持股）</a><a href="https://accessadvance.com/hevc-advance-patent-pool-licensors/" target="_blank" rel="noopener">HEVC</a><a href="https://accessadvance.com/vvc-advance-patent-pool-list-of-licensors/" target="_blank" rel="noopener">VVC</a><a href="https://accessadvance.com/vdp-pool-licensors/" target="_blank" rel="noopener">VDP</a><a href="https://www.sisvel.com/licensing-programmes/iot/cellular-iot" target="_blank" rel="noopener">Sisvel IoT</a></div>
         </article>
         <article class="org-card">
@@ -314,12 +292,9 @@
     <section class="grid" id="cards-grid"></section>
     <section class="detail-panel" id="detail-panel"></section>
 
-
-    
-
     <section class="pi-section" id="pi-standards"><h2>標準組織與標準</h2><p class="pi-intro">標準編號與組織關係作為研究索引；部分版本仍需依官方規格文件逐項確認。影音標準可能由 ITU-T 與 ISO/IEC 共同制定或發布，故同一標準可關聯多個組織。</p><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>組織</th><th>角色</th><th>標準</th><th>入口</th></tr></thead><tbody id="pi-org-rows"></tbody></table></div><h3 style="margin:18px 0 8px">標準編號／版本</h3><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>標準</th><th>版本</th><th>組織</th><th>使用模組</th></tr></thead><tbody id="pi-std-rows"></tbody></table></div></section>
 
-    <section class="pi-section" id="pi-pools"><h2>專利池與授權計畫</h2><p class="pi-intro">列入索引不代表聯發科或其產品必然是授權人或被授權人。費率與名單以各計畫最新公告為準。</p><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>專利池</th><th>範圍</th><th>管理方</th><th>備註與相關標準</th><th>入口</th></tr></thead><tbody id="pi-pool-rows"></tbody></table></div></section>
+    <section class="pi-section" id="pi-pools"><h2>專利池與授權計畫</h2><p class="pi-intro">列入索引不代表聯發科或其產品必然是授權人或被授權人。請分開判讀專利權人／Licensor、被授權人／Licensee、授權標的與價值鏈位置；完成品費率不得直接套用到晶片或中間產品。Sisvel Cellular IoT 計畫公告於 2026/12/31 停止營運。費率與名單以各計畫最新公告及契約為準。</p><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>專利池</th><th>範圍</th><th>管理方</th><th>備註與相關標準</th><th>入口</th></tr></thead><tbody id="pi-pool-rows"></tbody></table></div></section>
 
     <section class="pi-section" id="pi-map"><h2>44 個技術模組關聯查詢</h2><p class="pi-intro">點選模組，查看相關標準、所有相關標準組織、SEP 證據與專利池。此處是技術研究關聯，不等於該模組必然實施標準必要功能，也不代表特定型號已取得授權。</p><div class="pi-toolbar"><select id="pi-product-select" aria-label="依產品篩選"><option value="all">全部產品</option><option value="filogic">Filogic</option><option value="t-series">T 系列（5G）／蜂巢 IoT</option><option value="genio">Genio</option><option value="pentonic">Pentonic</option><option value="dimensity">天璣 Dimensity</option><option value="asic">雲端 AI ASIC</option></select><input id="rel-search" type="search" placeholder="搜尋模組、標準、組織、專利池…" aria-label="搜尋技術模組"></div><p id="rel-count" class="pi-muted" aria-live="polite"></p><div id="rel-modules" class="rel-grid"></div><div id="rel-panel" class="pi-card" aria-live="polite"></div></section>
 
@@ -371,12 +346,12 @@ const REG = (() => {
   const P = {}; [
     ["hevc","HEVC Advance","Access Advance","HEVC / H.265","HFI 列名授權人。","https://accessadvance.com/hevc-advance-patent-pool-licensors/"],
     ["vvc","VVC Advance","Access Advance","VVC / H.266","HFI 列名授權人。","https://accessadvance.com/vvc-advance-patent-pool-list-of-licensors/"],
-    ["vcl","VCL Advance（原 Via LA HEVC/VVC 池）","Access Advance 旗下管理公司","HEVC / VVC","2025/12 由 Access Advance 收購管理公司，仍為獨立專利池。","https://accessadvance.com/licensing-programs/vcl-advance/"],
+    ["vcl","VCL Advance（原 Via LA HEVC/VVC 池）","Access Advance 旗下管理公司","HEVC / VVC","2025/12/15 Access Advance 取得 Via Licensing Alliance 的 HEVC／VVC 授權計畫並命名為 VCL Advance；不是收購 Via LA 公司。","https://accessadvance.com/licensing-programs/vcl-advance/"],
     ["vdp","Video Distribution Patent Pool","Access Advance","視訊分發服務","HFI 列名授權人；對象為內容分發，不等同晶片解碼授權。","https://accessadvance.com/vdp-pool-licensors/"],
     ["av1","Sisvel VP9／AV1","Sisvel","VP9、AV1","AOMedia 的免權利金承諾僅涵蓋參與者專利；聯發科角色未查證。",""],
     ["avc","Via LA AVC/H.264","Via LA","AVC / H.264","聯發科角色未查證。",""],
-    ["ciot","Sisvel Cellular IoT","Sisvel","LTE-M、NB-IoT","HFI 列名專利權人。","https://www.sisvel.com/licensing-programmes/iot/cellular-iot"],
-    ["wifimm","Sisvel Wi-Fi Multimode","Sisvel","Wi-Fi 多代","2026/1 啟動。一般成品合規費率：Wi-Fi 6 US$0.50、Wi-Fi 7 US$0.60；標準費率 US$0.60 / US$0.72；企業級 AP 另計。聯發科未列於授權人名單。","https://www.sisvel.com/licensing-programmes/Wi-Fi/wi-fi-mm/"],
+    ["ciot","Sisvel Cellular IoT","Sisvel","LTE-M、NB-IoT","HFI 曾列名專利權人；Sisvel 公告本計畫於 2026/12/31 停止營運。計畫停止不等於專利權消滅，既有契約及後續授權安排須另行確認。","https://www.sisvel.com/licensing-programmes/iot/cellular-iot"],
+    ["wifimm","Sisvel Wi-Fi Multimode","Sisvel","Wi-Fi 多代","2026/1 啟動。一般完成品費率：Wi-Fi 6 合規 US$0.50／標準 US$0.60；Wi-Fi 7 合規 US$0.60／標準 US$0.72；Enterprise AP 另計。公開次授權契約將獨立出售的 ASIC、chipset、半導體元件、嵌入式模組等列為 Intermediate Products，排除於一般完成品定義。晶片供應商不應直接套用終端產品費率；聯發科未列於本頁所查授權人名單。","https://www.sisvel.com/licensing-programmes/Wi-Fi/wi-fi-mm/"],
     ["avwifi","Avanci Wi-Fi（車用）","Avanci","車用 Wi-Fi 6","2026/3 推出；僅適用車用方案。","https://www.lexology.com/library/detail.aspx?g=ab281f4f-0d6f-4675-999e-a8ea6aa60671"]
   ].forEach(([id,name,manager,scope,note,url]) => P[id] = {id,name,manager,scope,note,url});
 
@@ -424,7 +399,7 @@ const REG = (() => {
     wifi6: C("聯發科曾列 Sisvel Wi-Fi 6 池授權人（ip fray，2025/4，屬歷史紀錄）","https://ipfray.com/huaweis-two-upc-lawsuits-against-mediatek-add-another-jurisdiction-to-a-dispute-that-actually-has-its-center-of-gravity-in-china/"),
     hevc: C("HFI 列名 HEVC Advance 授權人",P.hevc.url),
     vvc: C("HFI 列名 VVC Advance 授權人",P.vvc.url),
-    ciot: C("HFI 列名 Sisvel Cellular IoT 專利權人",P.ciot.url)
+    ciot: C("HFI 曾列名 Sisvel Cellular IoT 專利權人；授權計畫公告於 2026/12/31 停止營運，專利權與既有契約狀態須另查",P.ciot.url)
   };
   Object.values(S).forEach(s => {
     s.evidence = E[s.id] || {level:"D", note: /^nr|^lte/.test(s.id) ? "僅技術關聯。聯發科／HFI 曾在英國訴訟主張部分 4G／5G 專利必要，屬當事人主張，未經本頁驗證" : "僅技術關聯"};
@@ -435,8 +410,8 @@ const REG = (() => {
     // 只連結可合理對應的標準；RF、演算法、架構等非標準本身的模組不硬套 SEP 標準。
     filogic:["","","wifi6 wifi7 wifi8","wifi6 wifi7","wifi6 wifi7","bt","eth pcie"],
     "t-series":["nrrf","nrrf","nrphy lte ciot","nrl2 lte ciot","nrrrc lte ciot","psm ciot",""],
-    genio:["csi","avc hevc vp9 av1","","","lpddr","wifi6 bt usb pcie",""],
-    pentonic:["hdmi eth wifi6 dvb atsc isdbt","avc hevc vvc vp9 av1 avs3","","","aac","usb lpddr","hdmi"],
+    genio:["csi","avc hevc vp9 av1","","","lpddr","wifi6 wifi7 bt usb pcie",""],
+    pentonic:["hdmi eth wifi6 wifi7 dvb atsc isdbt","avc hevc vvc vp9 av1 avs3","","","aac","usb lpddr",""],
     dimensity:["nrrf","nrphy nrl2 nrrrc lte","","","","csi","avc hevc vvc vp9 av1","lpddr lpddr6","dsi wifi6 wifi7 bt aac"],
     asic:["pcie eth","pcie cxl cei","ucie","","","hbm","ucie hbm"]
   };
@@ -444,14 +419,14 @@ const REG = (() => {
     filogic:{name:"Filogic",note:"晶片支援的 Wi-Fi 世代需逐型號確認。"},
     "t-series":{name:"T 系列（5G）／蜂巢 IoT",note:"華為與聯發科的蜂巢 SEP 爭訟已於 2025/10 和解。HFI 列名專利池不代表 T 系列晶片均已取得授權。Avanci 4G／5G 為車用方案，不直接適用於 CPE 或水電表。"},
     genio:{name:"Genio",note:"只有實際實作受專利涵蓋的標準功能，才需進行 SEP／授權分析。"},
-    pentonic:{name:"Pentonic",note:"AV1 由 AOMedia 制定；AVS3 由 AVS 工作組制定，並有 IEEE 1857.10 對應標準。晶片解碼支援仍須依型號與 profile 核實。"},
+    pentonic:{name:"Pentonic",note:"AV1 由 AOMedia 制定；AVS3 由 AVS 工作組制定，並有 IEEE 1857.10 對應標準。Wi-Fi 7 僅作為搭配 Filogic 等外接連線方案的系統層關聯，不代表 Pentonic SoC 內建 Wi-Fi 7。HDMI 為外部影音介面，不等同 SoC 至面板的內部顯示介面。晶片解碼支援仍須依型號與 profile 核實。"},
     dimensity:{name:"天璣 Dimensity",note:"依通訊與影音模組分開追蹤。歐盟法院 Huawei v. ZTE (2015) 是歐盟境內善意談判的重要參考。"},
     asic:{name:"雲端 AI ASIC",note:"介面 IP 授權與客製合約，不同於 SEP 專利池授權。"}
   };
   const uniq = a => [...new Set(a)];
   const productStds = pid => uniq(M[pid].join(" ").split(" ").filter(Boolean));
   const productPools = pid => uniq(productStds(pid).flatMap(s => S[s].pools));
-  const A = {"filogic": {"lead": "Filogic 是聯發科無線連線產品系列，涵蓋 WLAN 與部分 Bluetooth 連線方案，應用於路由器、寬頻閘道器、智慧家庭及終端裝置。不同型號的連線世代與功能組合並不相同。", "principle": "Wi-Fi PHY 負責通道編碼、調變與無線訊號收發；MAC 負責媒介存取、封包排程與重傳。相關技術包括 OFDMA、MU-MIMO、波束成形、通道頻寬管理及（支援時）Multi-Link Operation（MLO）。Bluetooth LE 則使用低功耗短距離無線連線機制。", "lanes": [["訊號／輸入與前端", [["filogic:0", "天線／RF 前端", "天線、濾波器、功率放大器與低雜訊放大器構成射頻前端；實際整合方式依晶片與模組設計而異。", true], ["filogic:1", "RF Transceiver", "完成射頻訊號的上／下變頻與增益控制，連接 RF 前端與基頻；類比／數位轉換的配置依晶片設計而異。", true], ["filogic:2", "Wi-Fi PHY", "負責 OFDM/OFDMA、調變編碼、通道估測、MIMO 空間處理及封包收發；功能依 Wi-Fi 世代而定。", false]]], ["核心處理與控制", [["filogic:3", "Wi-Fi MAC", "處理媒介存取、排程、重傳、封包聚合與 QoS；多使用者排程功能依標準版本及型號確認。", false], ["filogic:4", "MLO／OFDMA／MU-MIMO", "MLO 可在支援的 Wi-Fi 7 設備間管理多條鏈路；OFDMA 與 MU-MIMO 用於資源分配及多使用者傳輸。", false]]], ["記憶體／介面／輸出", [["filogic:5", "Bluetooth LE／Coexistence", "Bluetooth LE 與 Wi-Fi 可能共享天線或鄰近頻譜，需透過排程、濾波與共存機制降低互相干擾。藍牙是否內建或需搭配晶片依型號而定；Filogic 880 規格頁未列藍牙。", false], ["filogic:6", "Host／Ethernet／PCIe", "將資料連接至主處理器、交換器或乙太網路介面；具體介面取決於產品型號。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-26，僅限所列型號）：<\/b>Filogic 880：Wi-Fi 7、MLO、PCIe 3.0、10Gbps 乙太網路相符；未列藍牙，也不適用 Wi-Fi 8。 <a href=\"https://www.mediatek.com/products/broadband-wifi/mediatek-filogic-880\" target=\"_blank\" rel=\"noopener\">官方規格頁<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/networking-and-connectivity/wifi-6\" target=\"_blank\" rel=\"noopener\">Filogic 系列總覽<\/a><a href=\"https://www.mediatek.com/products/broadband-wifi/mediatek-filogic-880\" target=\"_blank\" rel=\"noopener\">Filogic 880<\/a>"}, "t-series": {"lead": "本研究將 T 系列（5G）及蜂巢 IoT 晶片作為蜂巢式連線產品線觀察，涵蓋特定 4G／5G CPE、LTE-M、NB-IoT 等應用。各產品支援的 RAT、頻段與功能需依確切型號確認，不將不同世代晶片視為同一規格。", "principle": "蜂巢式數據機透過基頻處理上／下行訊號、通道編碼、調變解調、同步、重傳與移動性管理；低功耗 IoT 另使用 PSM、eDRX、窄頻傳輸及省電排程，降低終端待機與連線能耗。", "lanes": [["訊號／輸入與前端", [["t-series:0", "天線／RF Front-end", "天線、濾波、功率放大與低雜訊放大鏈路；頻段與 RF 配置需依模組及認證資料確認。", true], ["t-series:1", "RF Transceiver", "完成蜂巢式無線訊號收發、頻率轉換與增益控制，連接 RF 與基頻。", true], ["t-series:2", "Baseband PHY", "處理通道編碼、調變、HARQ 等實體層程序；下行採 OFDM，上行波形與 MIMO 支援依 LTE、NB-IoT、LTE-M 或 NR 而異。", false]]], ["核心處理與控制", [["t-series:3", "MAC／RLC／PDCP", "負責無線資源存取、分段重組、重傳、排序與資料加密等協定功能。", true], ["t-series:4", "RRC／NAS", "處理連線建立、移動性、閒置／連線狀態管理及核心網路信令。", false]]], ["記憶體／介面／輸出", [["t-series:5", "PSM／eDRX／省電控制", "NB-IoT／LTE-M 裝置可依網路與產品支援使用 PSM、eDRX 等機制降低待機功耗。", false], ["t-series:6", "基地台／核心網路", "裝置透過基地台連接營運商核心網路；實際支援頻段、Release 與功能須逐型號核對。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-26，僅限所列型號）：<\/b>T830：3GPP R16、Sub-6GHz 5G、整合射頻收發器與 GNSS。MT2625：NB-IoT R13／R14、PSM／eDRX；僅代表 NB-IoT，不代表 LTE-M 或 5G。 <a href=\"https://www.mediatek.com/press-room/mediatek-unveils-t830-platform-for-5g-cpe-devices-including-fixed-wireless-access-routers-and-mobile-hotspots\" target=\"_blank\" rel=\"noopener\">T830 新聞稿<\/a>　<a href=\"https://www.t-mobile.com/content/dam/tfb/pdf/tfb-iot/MediaTek_2625_Datasheet.pdf\" target=\"_blank\" rel=\"noopener\">MT2625 資料（T-Mobile 網站存放）<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/5g-broadband/mediatek-t750\" target=\"_blank\" rel=\"noopener\">T750 產品頁<\/a><a href=\"https://www.mediatek.com/products/5g-broadband/mediatek-t830\" target=\"_blank\" rel=\"noopener\">T830 產品頁<\/a>"}, "genio": {"lead": "Genio 是面向智慧家庭、商用與工業物聯網的嵌入式 SoC 平台，整合通用運算、多媒體、影像處理及邊緣 AI 能力。不同型號在 CPU、GPU、NPU、影像輸入、顯示輸出與連線功能上有差異。", "principle": "CPU 執行作業系統與控制流程，GPU 處理圖形／平行工作負載，NPU 或 DLA 加速神經網路推論，ISP 處理感測器影像；模型部署通常涉及算子支援、量化（如 INT8／FP16）、記憶體配置與推論排程。", "lanes": [["訊號／輸入與前端", [["genio:0", "Camera／Sensors", "相機、麥克風、感測器與外部資料介面提供原始資料；輸入組合依平台型號而異。", true], ["genio:1", "ISP／Video Codec", "ISP 執行影像前處理與畫質處理；硬體編解碼器處理支援格式的影音串流。支援格式依型號而異；Genio 720 解碼 HEVC、H.264、VP9，編碼 HEVC、H.264，文件未列 AV1。", false], ["genio:2", "CPU／GPU", "CPU 執行系統與通用工作負載；GPU 負責圖形、平行運算及部分 AI 工作。", false]]], ["核心處理與控制", [["genio:3", "NPU／Edge AI", "NPU 加速神經網路推論；模型格式、算力、精度及軟體工具鏈需依 Genio 型號確認。", false], ["genio:4", "Memory／Interconnect", "記憶體控制器與片上互連連接運算引擎、影像及 I/O 模組，影響頻寬、延遲與功耗。", false]]], ["記憶體／介面／輸出", [["genio:5", "Wi-Fi／BT／USB／PCIe", "連接網路、周邊與擴充裝置；不是每個 Genio 型號都具備相同介面或無線功能。", false], ["genio:6", "OS／SDK／AI Runtime", "作業系統、驅動程式、媒體框架與 AI runtime 將硬體能力提供給終端應用。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-26，僅限所列型號）：<\/b>Genio 720：雙 ISP、第 8 代 NPU、Wi-Fi 6/6E（Wi-Fi 7 需外接模組）、Bluetooth 5.3；視訊格式為 HEVC、H.264、VP9（解碼），未列 AV1。 <a href=\"https://genio.mediatek.com/doc/android/hw/mt8391-soc.html\" target=\"_blank\" rel=\"noopener\">官方開發文件<\/a>　<a href=\"https://www.mediatek.com/products/iot/genio-iot/genio-720\" target=\"_blank\" rel=\"noopener\">產品頁<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/iot/genio-iot\" target=\"_blank\" rel=\"noopener\">Genio 平台總覽<\/a><a href=\"https://www.mediatek.com/products/iot/genio-iot/genio-700\" target=\"_blank\" rel=\"noopener\">Genio 700<\/a>"}, "pentonic": {"lead": "Pentonic 是智慧電視系統單晶片平台，整合電視主控、視訊解碼、顯示處理、AI 畫質增強、音訊及部分連線／廣播功能，協助電視品牌打造不同解析度與更新率的產品。", "principle": "視訊解碼器依 codec 規格執行熵解碼、反量化、反轉換、預測與迴圈濾波；顯示管線再進行色彩處理、HDR tone mapping、縮放、降噪及 MEMC 動態補償，最後輸出至面板時序控制器。", "lanes": [["訊號／輸入與前端", [["pentonic:0", "HDMI／Tuner／Network", "來自 HDMI、數位電視調諧器或網路串流的影音訊號；介面支援依型號與電視設計而異。", true], ["pentonic:1", "Demux／Video Decoder", "解封裝影音串流並進行 HEVC、AV1 或其他型號支援格式的硬體解碼。Pentonic 800 官方列出 HEVC、VVC、AV1、VP9、AVS3；AVS3 標準關聯已納入資料庫。", true], ["pentonic:2", "HDR／MEMC／Noise Reduction", "執行高動態範圍映射、動態補償與降噪等畫質處理；各功能支援範圍須按型號核實。", false]]], ["核心處理與控制", [["pentonic:3", "Display Engine／Scaler", "完成縮放、色彩處理、畫面合成與更新時序管理，輸出至面板。", false], ["pentonic:4", "Audio Decoder／DSP", "處理音訊解碼、混音、音效與輸出；格式與認證依產品配置而定。", false]]], ["記憶體／介面／輸出", [["pentonic:5", "CPU／Memory／I/O", "管理智慧電視作業系統、應用程式、記憶體與周邊連接。", false], ["pentonic:6", "Panel／Audio Output", "將處理後的影像送至顯示面板，音訊送往喇叭或外接音響。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-26，僅限所列型號）：<\/b>Pentonic 800：視訊解碼含 HEVC、VVC、AV1、VP9、AVS3，整合 MEMC、TCON 與解調器。AVS3 已加入標準索引；專利池與聯發科權利角色仍待查證。 <a href=\"https://www.mediatek.com/products/pentonic/800\" target=\"_blank\" rel=\"noopener\">官方產品頁<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/smart-home/pentonic-smart-tvs/pentonic-700\" target=\"_blank\" rel=\"noopener\">Pentonic 700<\/a>"}, "dimensity": {"lead": "天璣（Dimensity）是面向智慧型手機及部分行動裝置的 SoC 品牌，整合應用處理器、圖形、AI、影像、蜂巢式數據機及依型號配置的無線連線功能。", "principle": "CPU 負責通用運算與系統控制，GPU 執行圖形工作負載，NPU 加速 AI 推論，ISP 處理相機資料，Modem 執行 4G／5G 協定與基頻訊號處理；排程器與電源管理依負載調整頻率、電壓及核心狀態。", "lanes": [["訊號／輸入與前端", [["dimensity:0", "Antenna／RF Front-end", "天線、濾波器、PA、LNA 與 RF 路徑支援行動網路；頻段與天線配置由終端設計決定。", true], ["dimensity:1", "5G Modem／Baseband", "執行 5G NR／LTE 協定與基頻處理，包括 PHY、MAC 及更高層協定功能。", false], ["dimensity:2", "CPU", "執行作業系統、應用程式與一般運算工作；核心數量及架構依 SoC 型號而異。", false]]], ["核心處理與控制", [["dimensity:3", "GPU", "處理 3D 圖形、顯示及平行運算工作負載。", false], ["dimensity:4", "NPU／APU", "加速裝置端 AI 工作，例如影像、語音及生成式 AI 推論；能力需按型號確認。", false]]], ["記憶體／介面／輸出", [["dimensity:5", "ISP／Camera Pipeline", "接收相機感測器資料，進行降噪、HDR、色彩與影像訊號處理。", false], ["dimensity:6", "Video Codec／硬體編解碼", "天璣 9600 Pro：解碼支援 VVC、HEVC、AVC、VP9、AV1。天璣 9500：解碼支援 HEVC、AVC、VP9、AV1，未列 VVC。編碼支援 HEVC、AVC；其他型號須逐一核對。", false], ["dimensity:7", "Memory／Interconnect", "連接 CPU、GPU、NPU、ISP、顯示及多媒體模組，提供共享記憶體與資料流通路。", false], ["dimensity:8", "Display／Wi-Fi／BT／Audio", "連接顯示器、無線網路、Bluetooth、音訊與周邊；實際整合與版本依產品型號。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-26，僅限所列型號）：<\/b>天璣 9500：CPU、GPU、NPU、ISP、視訊編解碼與連線規格無矛盾；射頻前端元件與音訊格式未列。 <a href=\"https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500\" target=\"_blank\" rel=\"noopener\">官方規格頁<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/smartphones/dimensity-5g\" target=\"_blank\" rel=\"noopener\">天璣 5G 產品總覽<\/a><a href=\"https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500\" target=\"_blank\" rel=\"noopener\">天璣 9500 規格<\/a>"}, "asic": {"lead": "雲端 AI ASIC 指為特定雲端客戶或工作負載客製設計的應用專用晶片／XPU，目標是針對模型、資料流、功耗與系統成本進行最佳化；不等同於聯發科公開販售的單一標準化零售產品型號。", "principle": "AI 加速器以矩陣／向量運算單元執行張量計算，透過資料重用、片上 SRAM、外部 HBM 頻寬及平行化提升吞吐量；互連架構負責晶片內、晶片間及節點間資料交換，並需管理同步、流量控制與錯誤處理。", "lanes": [["訊號／輸入與前端", [["asic:0", "Host CPU／Network", "主機 CPU 與網路介面負責工作提交、資料供應、管理及節點間通訊。", true], ["asic:1", "PCIe／CXL／SerDes", "提供主機連接、裝置互連或記憶體語意通訊；採用規格與版本依客戶專案決定。查到的聯發科資料中心資料列有 PCIe 與 SerDes，未確認 CXL。", false], ["asic:2", "Die-to-Die／NoC", "NoC 負責晶粒內的資料路由；Die-to-Die 介面負責晶粒間傳輸，可能採標準或專有方案。", false]]], ["核心處理與控制", [["asic:3", "Tensor／Matrix Engines", "矩陣與向量運算單元執行 AI 訓練或推論工作；支援精度、稀疏性與資料流依架構而異。", false], ["asic:4", "SRAM／Cache", "提供低延遲暫存與資料重用，減少外部記憶體存取及資料搬移能耗。", false]]], ["記憶體／介面／輸出", [["asic:5", "HBM／Memory Controller", "記憶體控制器連接 HBM 堆疊，提供高頻寬模型權重與中間張量存取。", false], ["asic:6", "2.5D／3D Package／Rack", "先進封裝整合運算 die 與 HBM，再部署至加速卡、伺服器或機櫃系統；實際拓撲通常受客戶專案限制。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-26，僅限所列型號）：<\/b>聯發科公開的技術能力包含客製 ASIC、2.5D／3.5D 封裝、HBM、UCIe／MLink、SerDes 與 PCIe。這是能力層級資料，無法逐模組證實任一客戶晶片；CXL、Host CPU 等未確認。 <a href=\"https://www.mediatek.com/products/data-center\" target=\"_blank\" rel=\"noopener\">資料中心頁面<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/data-center\" target=\"_blank\" rel=\"noopener\">Data Center Solutions<\/a>"}};
+  const A = {"filogic": {"lead": "Filogic 是聯發科無線連線產品系列，涵蓋 WLAN 與部分 Bluetooth 連線方案，應用於路由器、寬頻閘道器、智慧家庭及終端裝置。不同型號的連線世代與功能組合並不相同。", "principle": "Wi-Fi PHY 負責通道編碼、調變與無線訊號收發；MAC 負責媒介存取、封包排程與重傳。相關技術包括 OFDMA、MU-MIMO、波束成形、通道頻寬管理及（支援時）Multi-Link Operation（MLO）。Bluetooth LE 則使用低功耗短距離無線連線機制。", "lanes": [["訊號／輸入與前端", [["filogic:0", "天線／RF 前端", "天線、濾波器、功率放大器與低雜訊放大器構成射頻前端；實際整合方式依晶片與模組設計而異。", true], ["filogic:1", "RF Transceiver", "完成射頻訊號的上／下變頻與增益控制，連接 RF 前端與基頻；類比／數位轉換的配置依晶片設計而異。", true], ["filogic:2", "Wi-Fi PHY", "負責 OFDM/OFDMA、調變編碼、通道估測、MIMO 空間處理及封包收發；功能依 Wi-Fi 世代而定。", false]]], ["核心處理與控制", [["filogic:3", "Wi-Fi MAC", "處理媒介存取、排程、重傳、封包聚合與 QoS；多使用者排程功能依標準版本及型號確認。", false], ["filogic:4", "MLO／OFDMA／MU-MIMO", "MLO 是 Wi-Fi 7（802.11be）功能；OFDMA 與 MU-MIMO 自 Wi-Fi 6（802.11ax）起已有相關支援。此模組合併多項功能，不能將 MLO 歸到 Wi-Fi 6。", false]]], ["記憶體／介面／輸出", [["filogic:5", "Bluetooth LE／Coexistence", "Bluetooth LE 與 Wi-Fi 可能共享天線或鄰近頻譜，需透過排程、濾波與共存機制降低互相干擾。藍牙是否內建或需搭配晶片依型號而定；Filogic 880 規格頁未列藍牙。", false], ["filogic:6", "Host／Ethernet／PCIe", "將資料連接至主處理器、交換器或乙太網路介面；具體介面取決於產品型號。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-27，僅限所列型號）：<\/b>Filogic 880：Wi-Fi 7、MLO、PCIe 3.0、10Gbps 乙太網路相符；未列藍牙，也不適用 Wi-Fi 8。 <a href=\"https://www.mediatek.com/products/broadband-wifi/mediatek-filogic-880\" target=\"blank\" rel=\"noopener\">官方規格頁<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/networking-and-connectivity/wifi-6\" target=\"blank\" rel=\"noopener\">Filogic 系列總覽<\/a><a href=\"https://www.mediatek.com/products/broadband-wifi/mediatek-filogic-880\" target=\"blank\" rel=\"noopener\">Filogic 880<\/a>"}, "t-series": {"lead": "本研究將 T 系列（5G）及蜂巢 IoT 晶片作為蜂巢式連線產品線觀察，涵蓋特定 4G／5G CPE、LTE-M、NB-IoT 等應用。各產品支援的 RAT、頻段與功能需依確切型號確認，不將不同世代晶片視為同一規格。", "principle": "蜂巢式數據機透過基頻處理上／下行訊號、通道編碼、調變解調、同步、重傳與移動性管理；低功耗 IoT 另使用 PSM、eDRX、窄頻傳輸及省電排程，降低終端待機與連線能耗。", "lanes": [["訊號／輸入與前端", [["t-series:0", "天線／RF Front-end", "天線、濾波、功率放大與低雜訊放大鏈路；頻段與 RF 配置需依模組及認證資料確認。", true], ["t-series:1", "RF Transceiver", "完成蜂巢式無線訊號收發、頻率轉換與增益控制，連接 RF 與基頻。", true], ["t-series:2", "Baseband PHY", "處理通道編碼、調變、HARQ 等實體層程序；下行採 OFDM，上行波形與 MIMO 支援依 LTE、NB-IoT、LTE-M 或 NR 而異。", false]]], ["核心處理與控制", [["t-series:3", "MAC／RLC／PDCP", "負責無線資源存取、分段重組、重傳、排序與資料加密等協定功能。", true], ["t-series:4", "RRC／NAS", "處理連線建立、移動性、閒置／連線狀態管理及核心網路信令。", false]]], ["記憶體／介面／輸出", [["t-series:5", "PSM／eDRX／省電控制", "NB-IoT／LTE-M 裝置可依網路與產品支援使用 PSM、eDRX 等機制降低待機功耗。", false], ["t-series:6", "基地台／核心網路", "裝置透過基地台連接營運商核心網路；實際支援頻段、Release 與功能須逐型號核對。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-27，僅限所列型號）：<\/b>T830：3GPP R16、Sub-6GHz 5G、整合射頻收發器與 GNSS。MT2625：NB-IoT R13／R14、PSM／eDRX；僅代表 NB-IoT，不代表 LTE-M 或 5G。 <a href=\"https://www.mediatek.com/press-room/mediatek-unveils-t830-platform-for-5g-cpe-devices-including-fixed-wireless-access-routers-and-mobile-hotspots\" target=\"blank\" rel=\"noopener\">T830 新聞稿<\/a> <a href=\"https://www.t-mobile.com/content/dam/tfb/pdf/tfb-iot/MediaTek_2625_Datasheet.pdf\" target=\"blank\" rel=\"noopener\">MT2625 資料（T-Mobile 網站存放）<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/5g-broadband/mediatek-t750\" target=\"blank\" rel=\"noopener\">T750 產品頁<\/a><a href=\"https://www.mediatek.com/products/5g-broadband/mediatek-t830\" target=\"blank\" rel=\"noopener\">T830 產品頁<\/a>"}, "genio": {"lead": "Genio 是面向智慧家庭、商用與工業物聯網的嵌入式 SoC 平台，整合通用運算、多媒體、影像處理及邊緣 AI 能力。不同型號在 CPU、GPU、NPU、影像輸入、顯示輸出與連線功能上有差異。", "principle": "CPU 執行作業系統與控制流程，GPU 處理圖形／平行工作負載，NPU 或 DLA 加速神經網路推論，ISP 處理感測器影像；模型部署通常涉及算子支援、量化（如 INT8／FP16）、記憶體配置與推論排程。", "lanes": [["訊號／輸入與前端", [["genio:0", "Camera／Sensors", "相機、麥克風、感測器與外部資料介面提供原始資料；輸入組合依平台型號而異。", true], ["genio:1", "ISP／Video Codec", "ISP 執行影像前處理與畫質處理；硬體編解碼器處理支援格式的影音串流。支援格式依型號而異；Genio 720 解碼 HEVC、H.264、VP9，編碼 HEVC、H.264，文件未列 AV1。", false], ["genio:2", "CPU／GPU", "CPU 執行系統與通用工作負載；GPU 負責圖形、平行運算及部分 AI 工作。", false]]], ["核心處理與控制", [["genio:3", "NPU／Edge AI", "NPU 加速神經網路推論；模型格式、算力、精度及軟體工具鏈需依 Genio 型號確認。", false], ["genio:4", "Memory／Interconnect", "記憶體控制器與片上互連連接運算引擎、影像及 I/O 模組，影響頻寬、延遲與功耗。", false]]], ["記憶體／介面／輸出", [["genio:5", "Wi-Fi／BT／USB／PCIe", "連接網路、周邊與擴充裝置；不是每個 Genio 型號都具備相同介面或無線功能。", false], ["genio:6", "OS／SDK／AI Runtime", "作業系統、驅動程式、媒體框架與 AI runtime 將硬體能力提供給終端應用。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-27，僅限所列型號）：<\/b>Genio 720：雙 ISP、第 8 代 NPU；官方產品頁列 Wi-Fi 6/6E、Wi-Fi 7 與 Bluetooth 5.3，並說明支援 Wi-Fi 7／5G RedCap 模組配置；實際內建基頻或外接模組依板卡設計。Genio Pro 5100（MT8894）：3nm、第 8 代 NPU 50+ TOPS、外接 Wi-Fi 7 + Bluetooth 5.4 模組；型號規格應以其獨立產品頁為準。 <a href=\"https://genio.mediatek.com/doc/android/hw/mt8391-soc.html\" target=\"blank\" rel=\"noopener\">官方開發文件<\/a> <a href=\"https://www.mediatek.com/products/iot/genio-iot/genio-720\" target=\"blank\" rel=\"noopener\">產品頁<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/iot/genio-iot\" target=\"blank\" rel=\"noopener\">Genio 平台總覽<\/a><a href=\"https://www.mediatek.com/products/iot/genio-iot/genio-700\" target=\"blank\" rel=\"noopener\">Genio 700<\/a>"}, "pentonic": {"lead": "Pentonic 是智慧電視系統單晶片平台，整合電視主控、視訊解碼、顯示處理、AI 畫質增強、音訊及部分連線／廣播功能，協助電視品牌打造不同解析度與更新率的產品。", "principle": "視訊解碼器依 codec 規格執行熵解碼、反量化、反轉換、預測與迴圈濾波；顯示管線再進行色彩處理、HDR tone mapping、縮放、降噪及 MEMC 動態補償，最後輸出至面板時序控制器。", "lanes": [["訊號／輸入與前端", [["pentonic:0", "HDMI／Tuner／Network", "來自 HDMI、數位電視調諧器或網路串流的影音訊號；介面支援依型號與電視設計而異。", true], ["pentonic:1", "Demux／Video Decoder", "解封裝影音串流並進行 HEVC、AV1 或其他型號支援格式的硬體解碼。Pentonic 800 官方列出 HEVC、VVC、AV1、VP9、AVS3；AVS3 標準關聯已納入資料庫。", true], ["pentonic:2", "HDR／MEMC／Noise Reduction", "執行高動態範圍映射、動態補償與降噪等畫質處理；各功能支援範圍須按型號核實。", false]]], ["核心處理與控制", [["pentonic:3", "Display Engine／Scaler", "完成縮放、色彩處理、畫面合成與更新時序管理，輸出至面板。", false], ["pentonic:4", "Audio Decoder／DSP", "處理音訊解碼、混音、音效與輸出；格式與認證依產品配置而定。", false]]], ["記憶體／介面／輸出", [["pentonic:5", "CPU／Memory／I/O", "管理智慧電視作業系統、應用程式、記憶體與周邊連接。", false], ["pentonic:6", "Panel／Audio Output", "將處理後的影像透過面板介面（例如 eDP／VB1 等，依型號）送至顯示面板，音訊送往喇叭或外接音響；此處不以 HDMI 代表內部面板介面。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-27，僅限所列型號）：<\/b>Pentonic 800：視訊解碼含 HEVC、VVC、AV1、VP9、AVS3，整合 MEMC、TCON 與解調器。AVS3 已加入標準索引；專利池與聯發科權利角色仍待查證。 <a href=\"https://www.mediatek.com/products/pentonic/800\" target=\"blank\" rel=\"noopener\">官方產品頁<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/smart-home/pentonic-smart-tvs/pentonic-700\" target=\"blank\" rel=\"noopener\">Pentonic 700<\/a>"}, "dimensity": {"lead": "天璣（Dimensity）是面向智慧型手機及部分行動裝置的 SoC 品牌，整合應用處理器、圖形、AI、影像、蜂巢式數據機及依型號配置的無線連線功能。", "principle": "CPU 負責通用運算與系統控制，GPU 執行圖形工作負載，NPU 加速 AI 推論，ISP 處理相機資料，Modem 執行 4G／5G 協定與基頻訊號處理；排程器與電源管理依負載調整頻率、電壓及核心狀態。", "lanes": [["訊號／輸入與前端", [["dimensity:0", "Antenna／RF Front-end", "天線、濾波器、PA、LNA 與 RF 路徑支援行動網路；頻段與天線配置由終端設計決定。", true], ["dimensity:1", "5G Modem／Baseband", "執行 5G NR／LTE 協定與基頻處理，包括 PHY、MAC 及更高層協定功能。", false], ["dimensity:2", "CPU", "執行作業系統、應用程式與一般運算工作；核心數量及架構依 SoC 型號而異。", false]]], ["核心處理與控制", [["dimensity:3", "GPU", "處理 3D 圖形、顯示及平行運算工作負載。", false], ["dimensity:4", "NPU／APU", "加速裝置端 AI 工作，例如影像、語音及生成式 AI 推論；能力需按型號確認。", false]]], ["記憶體／介面／輸出", [["dimensity:5", "ISP／Camera Pipeline", "接收相機感測器資料，進行降噪、HDR、色彩與影像訊號處理。", false], ["dimensity:6", "Video Codec／硬體編解碼", "天璣 9600 Pro：解碼支援 VVC、HEVC、AVC、VP9、AV1。天璣 9500：解碼支援 HEVC、AVC、VP9、AV1，未列 VVC。編碼支援 HEVC、AVC；其他型號須逐一核對。", false], ["dimensity:7", "Memory／Interconnect", "連接 CPU、GPU、NPU、ISP、顯示及多媒體模組，提供共享記憶體與資料流通路。", false], ["dimensity:8", "Display／Wi-Fi／BT／Audio", "連接顯示器、無線網路、Bluetooth、音訊與周邊；實際整合與版本依產品型號。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-27，僅限所列型號）：<\/b>天璣 9500：CPU、GPU、NPU、ISP、視訊編解碼與連線規格無矛盾；射頻前端元件與音訊格式未列。 <a href=\"https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500\" target=\"blank\" rel=\"noopener\">官方規格頁<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/smartphones/dimensity-5g\" target=\"blank\" rel=\"noopener\">天璣 5G 產品總覽<\/a><a href=\"https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500\" target=\"blank\" rel=\"noopener\">天璣 9500 規格<\/a>"}, "asic": {"lead": "雲端 AI ASIC 指為特定雲端客戶或工作負載客製設計的應用專用晶片／XPU，目標是針對模型、資料流、功耗與系統成本進行最佳化；不等同於聯發科公開販售的單一標準化零售產品型號。", "principle": "AI 加速器以矩陣／向量運算單元執行張量計算，透過資料重用、片上 SRAM、外部 HBM 頻寬及平行化提升吞吐量；互連架構負責晶片內、晶片間及節點間資料交換，並需管理同步、流量控制與錯誤處理。", "lanes": [["訊號／輸入與前端", [["asic:0", "Host CPU／Network", "主機 CPU 與網路介面負責工作提交、資料供應、管理及節點間通訊。", true], ["asic:1", "PCIe／CXL／SerDes", "提供主機連接、裝置互連或記憶體語意通訊；採用規格與版本依客戶專案決定。查到的聯發科資料中心資料列有 PCIe 與 SerDes，未確認 CXL。", false], ["asic:2", "Die-to-Die／NoC", "NoC 負責晶粒內的資料路由；Die-to-Die 介面負責晶粒間傳輸，可能採標準或專有方案。", false]]], ["核心處理與控制", [["asic:3", "Tensor／Matrix Engines", "矩陣與向量運算單元執行 AI 訓練或推論工作；支援精度、稀疏性與資料流依架構而異。", false], ["asic:4", "SRAM／Cache", "提供低延遲暫存與資料重用，減少外部記憶體存取及資料搬移能耗。", false]]], ["記憶體／介面／輸出", [["asic:5", "HBM／Memory Controller", "記憶體控制器連接 HBM 堆疊，提供高頻寬模型權重與中間張量存取。", false], ["asic:6", "2.5D／3D Package／Rack", "先進封裝整合運算 die 與 HBM，再部署至加速卡、伺服器或機櫃系統；實際拓撲通常受客戶專案限制。", false]]]], "notes": ["架構為功能層級研究示意，並非聯發科未公開的實際電路圖或特定晶片 floorplan；模組整合、連接順序與支援功能須依具體型號官方文件確認。箭頭僅表示主要訊號／資料流向；未以箭頭連接的模組為並列呈現。", "<b>官方資料核對（2026-12-27，僅限所列型號）：<\/b>聯發科公開的技術能力包含客製 ASIC、2.5D／3.5D 封裝、HBM、UCIe／MLink、SerDes 與 PCIe。這是能力層級資料，無法逐模組證實任一客戶晶片；CXL、Host CPU 等未確認。 <a href=\"https://www.mediatek.com/products/data-center\" target=\"blank\" rel=\"noopener\">資料中心頁面<\/a>"], "src": "<b>官方參考：<\/b><a href=\"https://www.mediatek.com/products/data-center\" target=\"blank\" rel=\"noopener\">Data Center Solutions<\/a>"}};
   return {O,P,S,M,PR,A,productStds,productPools};
 })();
 </script>
@@ -517,7 +492,7 @@ const REG = (() => {
       },
       {
         id: "genio", title: "Genio 系列", hwTag: "邊緣 AI / AIoT SoC", sepTag: "ITU-T / ISO/IEC / AOMedia",
-        products: "Genio Pro、Genio 350 / 360 / 420 / 510 / 520 / 700 / 720 / 1200",
+        products: "Genio Pro 5100（MT8894）、Genio 350 / 360 / 420 / 510 / 520 / 700 / 720 / 1200",
         competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm", "瑞昱 Realtek", "NXP", "瑞芯微 Rockchip"],
         hwSummary: "物聯網主處理器（SoC），負責跑 Linux/Android、MQTT/HTTP 協定與影像／邊緣 AI 運算。",
         hwDetail: ["可能的競爭者：NXP、瑞芯微（本頁尚未查證）。", 
@@ -526,7 +501,7 @@ const REG = (() => {
           "瑞昱：以 Ameba Pro 系列切入低功耗視覺與家電；聯發科 Genio 偏向更高算力多模態。"
         ],
         sepSummary: "邊緣影像與顯示高度依賴視訊編解碼（HEVC / VVC / AV1）與多元專利池。",
-        dynamics: "邊緣視覺從單純偵測走向多模態 VLM 與本地推論。2026/3 發表 Genio Pro、420、360。",
+        dynamics: "邊緣視覺從單純偵測走向多模態 VLM 與本地推論。2026/3 發表 Genio Pro 5100（MT8894）；型號與規格以官方產品頁為準。",
         sources: ["vcl", "av1", "genio"],
         applications: [
           { name: "智慧零售與自助終端", desc: "本地辨識、互動螢幕與雲端同步。", combo: "Genio 510 / 720" },
@@ -683,8 +658,56 @@ const REG = (() => {
       { group: "IoT SoC", feature: "內建 Cortex-M33 MCU，低功耗", use: "智慧家庭與 IoT 裝置", list: [
         { name: "130 / 130A", wifi: "Wi-Fi 6 (1T1R)＋Bluetooth 5.2", intro: "整合 MCU 與電源管理單元；130A 另含 HiFi4 音訊 DSP，支援語音應用。", url: "https://www.mediatek.com/zh-tw/press-room/mediatek-announces-new-filogic-130-and-filogic-130a-single-chip-solutions-to-bring-wi-fi-6-and-bluetooth-5.2-connectivity-to-iot-devices", official: true }
       ]},
-      { group: "Wi-Fi 8 (8000 系列)", feature: "802.11bn 仍為草案", use: "新一代網通與終端平台", list: [
-        { name: "8000 系列", wifi: "Wi-Fi 8", intro: "聯發科於 CES 2026 發表的產品家族。", url: "https://www.mediatek.com/press-room/mediatek-filogic-8000-family-pioneers-the-wi-fi-8-ecosystem-at-ces-2026", official: true }
+      { group: "Wi-Fi 8 (8000 系列)", feature: "IEEE P802.11bn 草案／制定中；產品家族發布不代表標準已定案", use: "新一代網通與終端平台", list: [
+        { name: "8000 系列", wifi: "Wi-Fi 8", intro: "聯發科於 CES 2026 發表的 Wi-Fi 8 平台家族；截至本頁查核日，IEEE P802.11bn 仍以草案／制定中狀態標示，尚不可當成已定案標準。", url: "https://www.mediatek.com/press-room/mediatek-filogic-8000-family-pioneers-the-wi-fi-8-ecosystem-at-ces-2026", official: true }
+      ]}
+    ],
+    "t-series": [
+      { group: "5G CPE／寬頻平台", feature: "整合式平台，支援能力依終端設計及區域版本核對", use: "5G FWA、CPE、行動熱點", list: [
+        { name: "T830", fullName: "MediaTek T830", wifi: "5G NR Sub-6／3GPP Rel-16", intro: "整合式 5G CPE 平台，含 5G modem、CPU、NPU 等；實際頻段、RF 前端與終端功能依產品設計及認證確認。", url: "https://www.mediatek.com/products/5g-broadband/mediatek-t830", official: true },
+        { name: "T750", fullName: "MediaTek T750", wifi: "5G NR Sub-6", intro: "5G CPE 平台；需依官方資料及區域 SKU 核對頻段、CA、介面與整合功能。", url: "https://www.mediatek.com/products/5g-broadband/mediatek-t750", official: true }
+      ]},
+      { group: "低功耗蜂巢 IoT SoC", feature: "NB-IoT／LTE-M 功能不可跨型號推定", use: "智慧電表、追蹤器、感測器", list: [
+        { name: "MT2625", fullName: "MediaTek MT2625", wifi: "NB-IoT（非 5G）", intro: "NB-IoT SoC；公開資料列出 PSM／eDRX。不得將其描述為 LTE-M 或 5G 晶片。", url: "https://www.t-mobile.com/content/dam/tfb/pdf/tfb-iot/MediaTek_2625_Datasheet.pdf", official: false }
+      ]}
+    ],
+    genio: [
+      { group: "高階邊緣 AI／工業 IoT", feature: "多核心 CPU、NPU、ISP 與豐富 I/O；以官方 SKU 規格為準", use: "機器人、機器視覺、邊緣 GenAI", list: [
+        { name: "Pro 5100（MT8894）", fullName: "Genio Pro 5100（MT8894）", wifi: "3nm／NPU 50+ TOPS／外接 Wi-Fi 7 模組", intro: "3nm、Arm v9.2 八核心、MediaTek 第 8 代 NPU 50+ TOPS；官方列外接 Wi-Fi 7 + Bluetooth 5.4 模組。TOPS 為系統級加速宣稱，勿與單一 NPU 規格混用。", url: "https://www.mediatek.com/zh-tw/products/iot/genio-iot/genio-pro-5100", official: true },
+        { name: "720（MT8391）", fullName: "Genio 720（MT8391）", wifi: "6nm／第 8 代 NPU／Wi-Fi 6/6E、Wi-Fi 7 模組", intro: "八核心 CPU、雙 ISP、第 8 代 NPU；官方列 Wi-Fi 6/6E、Wi-Fi 7 與 Bluetooth 5.3 支援，實際模組配置依設計確認。", url: "https://www.mediatek.com/products/iot/genio-iot/genio-720", official: true },
+        { name: "700", fullName: "Genio 700", wifi: "6nm Edge AI SoC", intro: "面向智慧家庭、零售與工業 IoT 的嵌入式平台；詳細介面與多媒體規格依官方資料核對。", url: "https://www.mediatek.com/products/iot/genio-iot/genio-700", official: true },
+        { name: "1200", fullName: "Genio 1200", wifi: "高階 IoT／多媒體平台", intro: "列為 Genio 系列代表平台；具體 SKU、量產狀態與規格以聯發科產品文件確認。", url: "https://www.mediatek.com/products/iot/genio-iot", official: true }
+      ]},
+      { group: "主流／入門 IoT SoC", feature: "型號代際與規格不同，勿以單一 SKU 代表整個系列", use: "智慧零售、HMI、智慧家庭", list: [
+        { name: "520", fullName: "Genio 520", sourceLabel: "聯發科系列總覽（非型號規格頁）", wifi: "IoT／Edge AI SoC", intro: "產品線索引型號；詳細規格需回到對應 datasheet 與開發文件核對。", url: "https://www.mediatek.com/products/iot/genio-iot", official: true },
+        { name: "510", fullName: "Genio 510", sourceLabel: "聯發科系列總覽（非型號規格頁）", wifi: "IoT／Edge AI SoC", intro: "產品線索引型號；詳細規格需回到對應 datasheet 與開發文件核對。", url: "https://www.mediatek.com/products/iot/genio-iot", official: true },
+        { name: "420", fullName: "Genio 420", sourceLabel: "聯發科系列總覽（非型號規格頁）", wifi: "IoT／Edge AI SoC", intro: "產品線索引型號；詳細規格需回到對應 datasheet 與開發文件核對。", url: "https://www.mediatek.com/products/iot/genio-iot", official: true },
+        { name: "360", fullName: "Genio 360", sourceLabel: "聯發科系列總覽（非型號規格頁）", wifi: "IoT／Edge AI SoC", intro: "產品線索引型號；詳細規格需回到對應 datasheet 與開發文件核對。", url: "https://www.mediatek.com/products/iot/genio-iot", official: true },
+        { name: "350", fullName: "Genio 350", sourceLabel: "聯發科系列總覽（非型號規格頁）", wifi: "IoT／Edge AI SoC", intro: "產品線索引型號；詳細規格需回到對應 datasheet 與開發文件核對。", url: "https://www.mediatek.com/products/iot/genio-iot", official: true }
+      ]}
+    ],
+    pentonic: [
+      { group: "旗艦 8K／4K 智慧電視 SoC", feature: "高解析度、多媒體與顯示處理；依終端電視設計落地", use: "旗艦 8K／高更新率 4K 電視", list: [
+        { name: "2000", fullName: "Pentonic 2000", wifi: "8K／120Hz 級平台", intro: "面向旗艦 8K 電視，整合 8K MEMC 與 AI 引擎；實際輸入輸出、面板介面與認證依 TV OEM 設計。", url: "https://www.mediatek.com/products/smart-home/pentonic-smart-tvs/pentonic-2000", official: true },
+        { name: "1000", fullName: "Pentonic 1000", wifi: "4K／120Hz、VRR 最高 144Hz", intro: "旗艦 4K TV SoC，支援 VVC、HEVC、AV1、AVS3 等視訊解碼；規格依產品頁核對。", url: "https://www.mediatek.com/products/smart-home/pentonic-smart-tvs/pentonic-1000", official: true }
+      ]},
+      { group: "主流／高階 4K 智慧電視 SoC", feature: "解碼格式、更新率與介面依型號不同", use: "主流 4K 智慧電視、串流電視", list: [
+        { name: "800", fullName: "Pentonic 800", wifi: "4K／165Hz；支援 VVC、AVS3 解碼", intro: "官方列出 HEVC、VVC、AV1、AVS3、VP9 解碼；外部 HDMI 與內部 VB1／eDP 面板介面需分開判讀。", url: "https://www.mediatek.com/zh-tw/products/smart-home/pentonic-smart-tvs/pentonic-800", official: true },
+        { name: "700", fullName: "Pentonic 700", wifi: "4K TV SoC", intro: "智慧電視 SoC；依特定版本核對解碼、HDR、MEMC、介面與廣播功能。", url: "https://www.mediatek.com/products/smart-home/pentonic-smart-tvs/pentonic-700", official: true }
+      ]}
+    ],
+    dimensity: [
+      { group: "2026 旗艦／次旗艦手機平台", feature: "5G SoC；型號功能不可互相代填", use: "旗艦與高階智慧型手機", list: [
+        { name: "9600 Pro", fullName: "Dimensity 9600 Pro", wifi: "2nm／3GPP Rel-17／VVC 解碼", intro: "官方規格列 2nm、LPDDR6、Wi-Fi 7、Bluetooth 6.2、3GPP Rel-17 與 VVC 硬體解碼。此為官方產品頁所列規格，不代表所有手機實際啟用。", url: "https://www.mediatek.com/zh-tw/products/smartphones/mediatek-dimensity-9600-pro", official: true },
+        { name: "9500", fullName: "Dimensity 9500", wifi: "旗艦 5G SoC", intro: "旗艦行動平台；CPU、GPU、NPU、ISP、連線及影音規格以官方型號頁為準。", url: "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500", official: true },
+        { name: "9500s", fullName: "Dimensity 9500s", wifi: "3nm／3GPP Rel-17／Wi-Fi 7", intro: "官方列出 3nm、全大核 CPU、Wi-Fi 7、Bluetooth 5.4 與 8K60 解碼；未列 VVC 解碼。", url: "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500s", official: true },
+        { name: "8500", fullName: "Dimensity 8500", wifi: "高階 5G SoC", intro: "高階行動平台；具體 CPU、GPU、NPU、modem、Wi-Fi 與 codec 能力依官方型號規格核對。", url: "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8500", official: true }
+      ]}
+    ],
+    asic: [
+      { group: "公開技術能力（非公開零售 SKU）", feature: "不建立未公開客戶型號；按已公開能力及專案階段管理", use: "客製化 AI 加速器、資料中心 XPU", list: [
+        { name: "2.5D／3.5D 封裝", fullName: "MediaTek Data Center：先進封裝能力", wifi: "技術能力／非特定晶片型號", intro: "聯發科公開資料提及 2.5D／3.5D 封裝與 HBM 等能力；不能據此推定特定客戶產品已量產。", url: "https://www.mediatek.com/products/data-center", official: true },
+        { name: "HBM／高速互連", fullName: "MediaTek Data Center：HBM／互連能力", wifi: "技術能力／非特定晶片型號", intro: "HBM、SerDes、PCIe、UCIe／MLink 等列為能力研究項目；CXL 僅在有具體客戶或官方證據時才標示已採用。", url: "https://www.mediatek.com/products/data-center", official: true }
       ]}
     ]};
 
@@ -755,12 +778,12 @@ const REG = (() => {
             <td data-label="代表型號">${g.list.map((m, j) => `<button type="button" class="rel-chip" data-model="${i}-${j}">${m.name}</button>`).join("")}</td>
             <td data-label="架構特點">${g.feature}</td><td data-label="主要應用">${g.use}</td></tr>`).join("")}</tbody>
         </table></div>
-        <h3 style="margin-top:16px">各型號介紹（點選展開）</h3>
+        <h3 style="margin-top:16px">型號／公開技術項目介紹（可搜尋並點選展開）</h3><input type="search" data-model-search placeholder="搜尋型號、規格或應用…" aria-label="搜尋本產品線型號" style="width:100%;max-width:420px;margin:8px 0;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font:inherit">
         ${groups.map((g, i) => `<h4 class="model-group">${g.group}</h4>` + g.list.map((m, j) => `
-          <details class="model-item" id="model-${i}-${j}">
-            <summary><b>Filogic ${m.name}</b><span>${m.wifi}</span></summary>
+          <details class="model-item" id="model-${i}-${j}" data-model-text="${(m.fullName || (item.title + " " + m.name)).toLowerCase()} ${(m.wifi || "").toLowerCase()} ${(m.intro || "").toLowerCase()}">
+            <summary><b>${m.fullName || (item.title + " " + m.name)}</b><span>${m.wifi}</span></summary>
             <p>${m.intro}</p>
-            <p><a href="${m.url}" target="_blank" rel="noopener">${m.official ? "聯發科官方資料" : "第三方資料（待官方核對）"}</a> · 查閱日期 2026-12-26</p>
+            <p><a href="${m.url}" target="_blank" rel="noopener">${m.sourceLabel || (m.official ? "聯發科官方資料" : "第三方資料（待官方核對）")}</a> · 查閱日期 2026-12-27</p>
           </details>`).join("")).join("")}
       </div>`;
     }
@@ -825,6 +848,16 @@ const REG = (() => {
         ${bodyHtml}
       `;
 
+      const modelSearch = detailEl.querySelector("[data-model-search]");
+      if (modelSearch) modelSearch.addEventListener("input", () => {
+        const q = modelSearch.value.trim().toLowerCase();
+        detailEl.querySelectorAll(".model-item").forEach(el => { el.hidden = !!q && !el.dataset.modelText.includes(q); });
+        detailEl.querySelectorAll(".model-group").forEach(h => {
+          let n = h.nextElementSibling, any = false;
+          while (n && !n.classList.contains("model-group")) { if (n.classList.contains("model-item") && !n.hidden) any = true; n = n.nextElementSibling; }
+          h.hidden = !!q && !any;
+        });
+      });
       detailEl.querySelectorAll("[data-model]").forEach(btn => btn.addEventListener("click", () => {
         const box = detailEl.querySelector("#model-" + btn.dataset.model);
         box.open = true;
@@ -868,13 +901,6 @@ const REG = (() => {
     renderAll();
   </script>
 
-
-  
-
-
-
-  
-
 <script>
 (function(){
   const {O,P,S,M,PR} = REG, $ = id => document.getElementById(id);
@@ -914,7 +940,7 @@ const REG = (() => {
     return `<tr id="org-${o.id}"><td><b>${o.name}</b></td><td>${o.role}</td><td>${ss.map(s=>go("std-"+s.id,s.no)).join("")||"聲明資料庫／無直接列示規格"}</td><td>${ext(o.url,"官方入口")||"—"}</td></tr>`;
   }).join("");
   $("pi-std-rows").innerHTML = Object.values(S).map(s=>`<tr id="std-${s.id}"><td><b>${s.no}</b><br>${s.name}</td><td>${s.ver}</td><td>${s.orgs.map(o=>go("org-"+o,O[o].name)).join(" ")}</td><td>${q4(s.no,count(s.id)+" 個模組")}</td></tr>`).join("");
-  $("pi-pool-rows").innerHTML = Object.values(P).map(p=>`<tr id="pool-${p.id}"><td><b>${p.name}</b></td><td>${p.scope}</td><td>${p.manager}</td><td>${p.note}<br>${Object.values(S).filter(s=>s.pools.includes(p.id)).map(s=>go("std-"+s.id,s.name)).join("")}</td><td>${ext(p.url,"計畫頁面")||"待補"}</td></tr>`).join("");
+  $("pi-pool-rows").innerHTML = Object.values(P).map(p=>`<tr id="pool-${p.id}"><td><b>${p.name}</b></td><td>${p.scope}</td><td>${p.manager}</td><td>${p.note}${p.id==="wifimm"?"<br><a href=\"https://www.sisvel.com/xlin7ipl485u/4TzHtnkRCBNjPnYHZsM3hG/020dcb0710d4c1fb7ec75b63d0ad2f30/Sisvel_Wi-Fi_MM_Sublicence_Agreement.pdf\" target=\"blank\" rel=\"noopener\">官方次授權契約（完成品／中間產品定義）</a>":""}<br>${Object.values(S).filter(s=>s.pools.includes(p.id)).map(s=>go("std-"+s.id,s.name)).join("")}</td><td>${ext(p.url,"計畫頁面")||"待補"}</td></tr>`).join("");
 
   const sq = $("pi-sep-search"), sf = $("pi-evidence-filter");
   function renderSep(){
@@ -925,7 +951,6 @@ const REG = (() => {
   $("kpi-mod").textContent = mods.length; $("kpi-org").textContent = Object.keys(O).length;
   $("kpi-pool").textContent = Object.keys(P).length;
   $("kpi-sep").textContent = Object.values(S).filter(s=>s.evidence.level==="A").length;
-
 
   function scrollTo(el){
     for(let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
