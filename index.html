@@ -56,7 +56,13 @@
     .card-meta { font-size: 12.5px; padding: 8px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.03); border: 1px dashed var(--border); }
     .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
     .tag { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: var(--surface-alt); color: var(--text); font-weight: 600; }
+    .tag.rel-direct { border: 1px solid #64748b; }
+    .tag.rel-partial { border: 1px dashed #64748b; font-weight: 500; }
+    .tag.rel-self { border: 1px dotted #7c3aed; background: #f5f3ff; }
     .tag.highlight { background: #0f172a; color: #fff; }
+    .rchip { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; }
+    .rchip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .rel-note { font-size: 12px; color: var(--text-muted); }
 
     .detail-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); scroll-margin-top: 20px; }
     .detail-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
@@ -295,12 +301,18 @@
         <span class="control-label">篩選競爭對手</span>
         <div class="chips" id="competitor-chips"></div>
       </div>
+      <div class="control-row">
+        <span class="control-label">競爭關係</span>
+        <div class="chips" id="relation-chips"></div>
+      </div>
+      <p class="rel-note">直接競爭＝同類產品、同一採購場景；部分重疊＝僅部分應用或規格級距重疊；自研自用＝主要供自家產品使用。此分類為本站研究判斷。</p>
+      <p class="rel-note" id="relation-empty" hidden>沒有符合這個廠商與關係組合的產品。</p>
     </section>
 
     <section class="grid" id="cards-grid"></section>
     <section class="detail-panel" id="detail-panel"></section>
 
-    <section class="pi-section" id="pi-standards"><h2>標準組織與標準</h2><p class="pi-intro">標準編號與組織關係作為研究索引；部分版本仍需依官方規格文件逐項確認。影音標準可能由 ITU-T 與 ISO/IEC 共同制定或發布，故同一標準可關聯多個組織。</p><p class="pi-muted">查閱日期 2026-12-28。證據分為會員身分、工作組參與、公開提案、僅產品支援、待查證；目前可列示的會員證據以可追溯法人文件為準；3GPP 另有 2021 年 MediaTek Beijing Inc. 經 CCSA 的個別會員證據。未核實的其他法人不作概括推定。產品支援某標準不代表公司是會員或參與制定。「待查證」不代表未參與。</p><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>組織</th><th>角色</th><th>聯發科參與證據</th><th>標準</th><th>入口</th></tr></thead><tbody id="pi-org-rows"></tbody></table></div><h3 style="margin:18px 0 8px">標準編號／版本</h3><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>標準</th><th>版本</th><th>組織</th><th>使用模組</th></tr></thead><tbody id="pi-std-rows"></tbody></table></div></section>
+    <section class="pi-section" id="pi-standards"><h2>標準組織與標準</h2><p class="pi-intro">標準編號與組織關係作為研究索引；部分版本仍需依官方規格文件逐項確認。影音標準可能由 ITU-T 與 ISO/IEC 共同制定或發布，故同一標準可關聯多個組織。</p><p class="pi-muted">查閱日期 2026-12-28。證據分為會員身分、工作組參與、公開提案、僅產品支援、待查證；目前查到會員身分與 3GPP 工作組參與兩類，尚無公開提案紀錄。產品支援某標準不代表公司是會員或參與制定。「待查證」不代表未參與。</p><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>組織</th><th>角色</th><th>聯發科參與證據</th><th>標準</th><th>入口</th></tr></thead><tbody id="pi-org-rows"></tbody></table></div><h3 style="margin:18px 0 8px">標準編號／版本</h3><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>標準</th><th>版本</th><th>組織</th><th>使用模組</th></tr></thead><tbody id="pi-std-rows"></tbody></table></div></section>
 
     <section class="pi-section" id="pi-pools"><h2>專利池與授權計畫</h2><p class="pi-intro">列入索引不代表聯發科或其產品必然是授權人或被授權人。請分開判讀專利權人／Licensor、被授權人／Licensee、授權標的與價值鏈位置；完成品費率不得直接套用到晶片或中間產品。Sisvel Cellular IoT 計畫公告於 2026/12/31 停止營運。費率與名單以各計畫最新公告及契約為準；本頁專利權人／授權人名單查核日期為 2026-12-29，若個別列另有日期，以該列註記為準。</p><div class="pi-toolbar"><label for="pool-filter">篩選專利池</label><select id="pool-filter"></select></div><div id="pool-view" class="pi-card" aria-live="polite" hidden></div><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>專利池</th><th>計畫狀態</th><th>範圍</th><th>管理方</th><th>主要專利權人</th><th>聯發科角色</th><th>備註與相關標準</th><th>入口</th></tr></thead><tbody id="pi-pool-rows"></tbody></table></div><details class="pool-compare"><summary>授權模式比較：Avanci、Access Advance、Via LA</summary><div class="pi-table-wrap"><table class="pi-table"><thead><tr><th>比較項目</th><th>Avanci</th><th>Access Advance</th><th>Via LA</th></tr></thead><tbody>
 <tr><td><b>授權領域</b></td><td>車用蜂巢 4G／5G、車用 Wi-Fi 6 等</td><td>HEVC、VVC；VDP 另涵蓋 VP9、AV1</td><td>AAC 音訊、AVC/H.264 等</td></tr>
@@ -444,7 +456,7 @@ const REG = (() => {
 })();
 </script>
 <script>
-    const competitors = ["全部顯示", "高通 Qualcomm", "華為／海思", "博通 Broadcom", "瑞昱 Realtek", "聯詠 Novatek", "晶晨 Amlogic", "AMD", "英特爾 Intel", "蘋果 Apple", "世芯-KY", "紫光展銳 UNISOC", "三星 Samsung", "ASR 翱捷", "移芯 Eigencomm", "Marvell", "創意 GUC", "MaxLinear", "NXP", "瑞芯微 Rockchip"];
+    const competitors = ["全部顯示", "高通 Qualcomm", "華為／海思", "博通 Broadcom", "瑞昱 Realtek", "聯詠 Novatek", "晶晨 Amlogic", "AMD", "英特爾 Intel", "蘋果 Apple", "世芯-KY", "紫光展銳 UNISOC", "三星 Samsung", "ASR 翱捷", "移芯 Eigencomm", "Marvell", "創意 GUC", "MaxLinear", "NXP", "瑞芯微 Rockchip", "輝達 NVIDIA", "德州儀器 TI", "瑞薩 Renesas"];
 
     const CHECKED = "2026-12-24 至 12-26；型號一覽另於 12-27 查核";
     const SRC = {
@@ -455,10 +467,12 @@ const REG = (() => {
       vcl: ["Access Advance：VCL Advance", "https://accessadvance.com/licensing-programs/vcl-advance/"],
       av1: ["Lumenci：視訊編解碼授權", "https://lumenci.com/blogs/hevc-vs-av1-vs-vvc-royalties-licensing-risk/"],
       wifi8: ["聯發科：Filogic 8000", "https://www.mediatek.com/press-room/mediatek-filogic-8000-family-pioneers-the-wi-fi-8-ecosystem-at-ces-2026"],
-      cp: ["Counterpoint 2026 Q3（Sammy Fans 轉載）", "https://www.sammyfans.com/2026/10/31/apple-samsung-outperform-mobile-chip-titans/"],
+      cp: ["Counterpoint 2026 Q3（MLQ 轉載）", "https://mlq.ai/news/huaweis-hisilicon-doubles-phone-chip-share-to-6-as-rivals-shrink/"],
       dimensity26: ["聯發科：天璣 9600 Pro 發表（2026/9）", "https://www.mediatek.com/press-room/mediatek-dimensity-9600-pro-sets-new-standard-for-flagship-smartphone-chips"],
       iotshare: ["IoT Analytics 蜂巢 IoT 市場（2026）", "https://iot-analytics.com/cellular-iot-market-update-spring-2026/"],
-      asicshare: ["Dataintelo ASIC 市場估計", "https://dataintelo.com/report/global-asic-design-service-market"],
+      asicshare: ["Counterpoint 2027 預測（Benzinga 轉載）", "https://www.benzinga.com/markets/tech/26/01/50165889/broadcom-set-to-dominate-custom-ai-chip-market-with-60-share-by-2027-counterpoint-says"],
+      wificomp: ["TSR 2026 無線連接市場摘要", "https://iotbusinessnews.com/WordPress/wp-content/uploads/2026/09/2026-TSR-Wireless-Connectivity-Market-Summary.pdf"],
+      edgecomp: ["QYResearch 邊緣 AI SoC 廠商（摘要）", "https://note.com/qy_research/n/n058565411268?hl=en"],
       iot: ["Sisvel Cellular IoT", "https://www.sisvel.com/licensing-programmes/iot/cellular-iot"],
       genio: ["聯發科 2026 新聞稿", "https://www.mediatek.com/press-room/archive/2026"]
     };
@@ -466,10 +480,10 @@ const REG = (() => {
     const data = [
       {
         id: "filogic", title: "Filogic 系列", hwTag: "Wi-Fi 6/7/8 + 部分藍牙方案", sepTag: "IEEE 802.11 / Bluetooth SIG",
-        products: "Filogic 880、860、680／660／650、380／360、130／130A；另列 Filogic 8000（Wi-Fi 8 平台家族）",
-        competitors: ["博通 Broadcom", "高通 Qualcomm", "華為／海思", "瑞昱 Realtek", "MaxLinear"],
+        products: "Filogic 880、380、130",
+        competitors: ["博通 Broadcom", "高通 Qualcomm", "華為／海思", "瑞昱 Realtek", "MaxLinear", "英特爾 Intel"],
         hwSummary: "涵蓋 WLAN 晶片及部分 Wi-Fi／Bluetooth Combo 方案，應用於路由器、寬頻閘道器與智慧終端；是否整合藍牙依型號而異。",
-        hwDetail: ["公開市場直接競爭：博通、高通、瑞昱、華為／海思、MaxLinear（路由器／AP）。", 
+        hwDetail: ["公開市場直接競爭：博通、高通、瑞昱、華為／海思、MaxLinear（路由器／AP）；英特爾主要在 PC 端 Wi-Fi 晶片競爭。", 
           "博通（Broadcom）：企業級與電信端閘道器主要供應商。",
           "高通（Qualcomm）：以 FastConnect 布局旗艦手機與 XR。",
           "瑞昱（Realtek）：以 BE7200/BE6400/BE3600 搶攻消費與中小企業網通。",
@@ -477,7 +491,7 @@ const REG = (() => {
         ],
         sepSummary: "聯發科曾列為 Sisvel Wi-Fi 6 池授權人（ip fray，2025/4），但未列於現行 Wi-Fi Multimode 授權人名單。",
         dynamics: "2026 年 Wi-Fi 授權呈現 Sisvel 多模池、Avanci 車用方案與雙邊授權並行。",
-        sources: ["sisvel", "sisvel6", "avanci", "wifi8"],
+        sources: ["wificomp", "sisvel", "sisvel6", "avanci", "wifi8"],
         applications: [
           { name: "家用／電信 Wi-Fi 路由器", desc: "作為家庭與辦公室 Gateway，處理多裝置併發與 Mesh 回傳。", models: ["880","860","830","820"] },
           { name: "智慧家電與語音裝置", desc: "部分 Combo 型號可提供藍牙快速配對與 Wi-Fi 上雲；實際功能依型號確認。", models: ["130 / 130A"] },
@@ -506,16 +520,16 @@ const REG = (() => {
       {
         id: "genio", title: "Genio 系列", hwTag: "邊緣 AI / AIoT SoC", sepTag: "ITU-T / ISO/IEC / AOMedia",
         products: "Genio Pro 5100（MT8894）、Genio 350 / 360 / 420 / 510 / 520 / 700 / 720 / 1200",
-        competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm", "瑞昱 Realtek", "NXP", "瑞芯微 Rockchip"],
+        competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm", "瑞昱 Realtek", "NXP", "瑞芯微 Rockchip", "輝達 NVIDIA", "德州儀器 TI", "瑞薩 Renesas"],
         hwSummary: "物聯網主處理器（SoC），負責跑 Linux/Android、MQTT/HTTP 協定與影像／邊緣 AI 運算。",
-        hwDetail: ["可能的競爭者：NXP、瑞芯微（本頁尚未查證）。", 
-          "AMD / 英特爾：在工業與嵌入式平台正面交鋒。",
+        hwDetail: ["邊緣 AI／工業 SoC 同類廠商：NXP、瑞芯微、德州儀器、瑞薩、輝達、高通等（依市調與平台比較資料）；各家效能級距不同，非逐型號對打。", 
+          "AMD / 英特爾：在部分高效能工業與嵌入式運算場景形成替代競爭。",
           "高通：以邊緣 AI 與無線整合切入工業、零售。",
           "瑞昱：以 Ameba Pro 系列切入低功耗視覺與家電；聯發科 Genio 偏向更高算力多模態。"
         ],
         sepSummary: "邊緣影像與顯示高度依賴視訊編解碼（HEVC / VVC / AV1）與多元專利池。",
         dynamics: "邊緣視覺從單純偵測走向多模態 VLM 與本地推論。2026/3 發表 Genio Pro 5100（MT8894）；型號與規格以官方產品頁為準。",
-        sources: ["vcl", "av1", "genio"],
+        sources: ["edgecomp", "vcl", "av1", "genio"],
         applications: [
           { name: "智慧零售與自助終端", desc: "本地辨識、互動螢幕與雲端同步。", combo: "Genio 510 / 720" },
           { name: "工業機器人與視覺檢測", desc: "多路相機輸入與即時瑕疵判斷。", combo: "Genio 1200 + 外掛網卡" },
@@ -546,7 +560,7 @@ const REG = (() => {
         products: "天璣 9600 Pro、9500／9500s、8500 等代表型號（依產品世代更新）",
         competitors: ["高通 Qualcomm", "蘋果 Apple", "華為／海思", "紫光展銳 UNISOC", "三星 Samsung"],
         hwSummary: "整合 CPU、GPU、NPU、5G 數據機與連網的核心平台，為營收與規模基本盤之一。2026 Q3 按出貨量市占 28%（Counterpoint）。",
-        hwDetail: ["公開市場直接競爭：高通、紫光展銳。", "自研晶片（以自家裝置使用為主）：蘋果、三星 Exynos、華為／海思。", "Counterpoint 2026 Q3 手機 SoC 出貨量占比（轉載數字略有出入）：聯發科 28%、高通 22%、蘋果 21%、紫光展銳 13%、三星 8%。", "訴訟紀錄（與競爭關係分開）：華為與聯發科的 SEP 爭訟已於 2025/10 和解。", "高通：主攻旗艦與高階市場，並向 PC/車用延伸。", "蘋果：A 系列採垂直整合封閉生態。", "華為：以自研晶片鞏固特定市場。"],
+        hwDetail: ["公開市場直接競爭：高通、紫光展銳。", "自研晶片（以自家裝置使用為主）：蘋果、三星 Exynos、華為／海思。", "Counterpoint 2026 Q3 全球手機 SoC 出貨量占比（2026/12 發布，非營收占比）：聯發科 28%、高通 23%、蘋果 21%、紫光展銳 12%、三星 8%、海思 6%、其他 2%。", "訴訟紀錄（與競爭關係分開）：華為與聯發科的 SEP 爭訟已於 2025/10 和解。", "高通：主攻旗艦與高階市場，並向 PC/車用延伸。", "蘋果：A 系列採垂直整合封閉生態。", "華為：以自研晶片鞏固特定市場。"],
         sepSummary: "同時疊加 5G、Wi-Fi 與視訊編解碼 SEP，非依賴單一消費池。",
         dynamics: "旗艦 NPU 算力與能效比決定品牌採用與定價權。",
         sources: ["dimensity26", "cp", "settle"],
@@ -560,7 +574,7 @@ const REG = (() => {
         products: "客製化資料中心 ASIC 專案（公開型號與客戶資訊有限）",
         competitors: ["博通 Broadcom", "世芯-KY", "Marvell", "創意 GUC"],
         hwSummary: "布局大型雲端客戶客製化 ASIC 專案，聚焦先進製程、封裝、HBM 與高速互連；客戶、量產及供應鏈角色依公開證據確認。",
-        hwDetail: ["客製 ASIC 同業：博通、Marvell、世芯-KY、創意（GUC）。市調估計博通與 Marvell 合計約占共同設計市場 95%（次級來源）。", "博通：雲端 XPU 與 AI 網通晶片主要供應商。", "世芯-KY：專注高階製程與先進封裝客製設計。"],
+        hwDetail: ["客製 ASIC 同業：博通、Marvell、世芯-KY、創意（GUC）。Counterpoint 於 2026/1 預測：2027 年前十大雲端業者 AI 伺服器運算 ASIC 的設計夥伴占比，博通約 60%、Marvell 約 8%（屬預測，非現況，也不代表整體 ASIC 設計服務市場）。", "博通：雲端 XPU 與 AI 網通晶片主要供應商。", "世芯-KY：專注高階製程與先進封裝客製設計。"],
         sepSummary: "以專有 IP、SerDes 與封裝架構保護為主，較少走傳統電信 SEP 專利池。",
         dynamics: "雲端客戶分散供應鏈，帶動客製化加速器能見度。",
         sources: ["asicshare"],
@@ -586,7 +600,13 @@ const REG = (() => {
     const gridEl = document.getElementById("cards-grid");
     const detailEl = document.getElementById("detail-panel");
 
-    const matches = item => activeCompetitor === "全部顯示" || item.competitors.includes(activeCompetitor);
+    // 競爭關係分類（本站研究判斷，依產品線分別設定）
+    const REL = {"filogic": {"博通 Broadcom": "直接競爭", "高通 Qualcomm": "直接競爭", "華為／海思": "直接競爭", "瑞昱 Realtek": "直接競爭", "MaxLinear": "直接競爭", "英特爾 Intel": "部分重疊"}, "t-series": {"高通 Qualcomm": "直接競爭", "華為／海思": "直接競爭", "紫光展銳 UNISOC": "直接競爭", "ASR 翱捷": "直接競爭", "移芯 Eigencomm": "直接競爭"}, "genio": {"高通 Qualcomm": "直接競爭", "NXP": "直接競爭", "瑞芯微 Rockchip": "直接競爭", "AMD": "部分重疊", "英特爾 Intel": "部分重疊", "德州儀器 TI": "部分重疊", "瑞薩 Renesas": "部分重疊", "輝達 NVIDIA": "部分重疊", "瑞昱 Realtek": "部分重疊"}, "pentonic": {"瑞昱 Realtek": "直接競爭", "聯詠 Novatek": "直接競爭", "晶晨 Amlogic": "直接競爭", "華為／海思": "直接競爭"}, "dimensity": {"高通 Qualcomm": "直接競爭", "紫光展銳 UNISOC": "直接競爭", "蘋果 Apple": "自研自用", "三星 Samsung": "自研自用", "華為／海思": "自研自用"}, "asic": {"博通 Broadcom": "直接競爭", "Marvell": "直接競爭", "世芯-KY": "直接競爭", "創意 GUC": "直接競爭"}};
+    const RELATIONS = ["全部關係", "直接競爭", "部分重疊", "自研自用"];
+    const relClass = { "直接競爭": "rel-direct", "部分重疊": "rel-partial", "自研自用": "rel-self" };
+    let activeRelation = "全部關係";
+    const matches = item => item.competitors.some(c =>
+      (activeCompetitor === "全部顯示" || c === activeCompetitor) && (activeRelation === "全部關係" || REL[item.id][c] === activeRelation));
 
     function renderChips() {
       chipsEl.innerHTML = competitors.map(comp => `
@@ -606,7 +626,20 @@ const REG = (() => {
       });
     }
 
+    function renderRelations() {
+      const box = document.getElementById("relation-chips");
+      box.innerHTML = RELATIONS.map(r => `<button type="button" class="rchip ${r === activeRelation ? "active" : ""}" aria-pressed="${r === activeRelation}" data-rel="${r}">${r}</button>`).join("");
+      document.getElementById("relation-empty").hidden = data.some(matches);
+      box.querySelectorAll(".rchip").forEach(btn => btn.addEventListener("click", () => {
+        activeRelation = btn.dataset.rel;
+        if (!matches(data.find(d => d.id === selectedId))) selectedId = data.find(matches)?.id ?? selectedId;
+        renderAll();
+        document.querySelector(".rchip.active")?.focus();
+      }));
+    }
+
     function renderCards() {
+      renderRelations();
       const modeClass = currentMode === "hw" ? "hw-mode" : "sep-mode";
       gridEl.innerHTML = data.map(item => `
         <article class="card ${modeClass} ${item.id === selectedId ? "selected" : ""} ${!matches(item) ? "dimmed" : ""}"
@@ -621,7 +654,7 @@ const REG = (() => {
             ${currentMode === "hw" ? item.products : item.sepPools}
           </div>
           <div class="card-tags">
-            ${item.competitors.map(c => `<span class="tag ${c === activeCompetitor ? "highlight" : ""}">${c}${item.id === "dimensity" && ["蘋果 Apple","三星 Samsung","華為／海思"].includes(c) ? "・自研自用" : ""}</span>`).join("")}
+            ${item.competitors.map(c => `<span class="tag ${relClass[REL[item.id][c]]} ${c === activeCompetitor ? "highlight" : ""}">${c}・${REL[item.id][c]}</span>`).join("")}
           </div>
         </article>
       `).join("");
@@ -959,7 +992,7 @@ const REG = (() => {
   const count = k => mods.filter(m=>m.stds.includes(k)).length;
   const q4 = (q,label) => `<button type="button" class="rel-chip" data-query="${q}">${label}</button>`;
 
-  const JOIN={"etsi": ["【會員身分】聯發科（台灣）：準會員 Associate；芬蘭、德國、瑞典、英國子公司：正式會員 Full", "https://portal.etsi.org/Portal_IntegrateAppli/QueryResult.asp?Alone=1&Param=&SortBy=COUNTRY&SortDirection=ASC"], "3gpp": ["【可核實之法人證據】MediaTek Beijing Inc. 曾以 CCSA 會員身分參與 3GPP；MediaTek Inc. 於 2021 年公開提名文件明確稱該北京法人為 3GPP Individual Member。其他地區法人與所屬 Organizational Partner 須逐一依現行會員名錄確認，本頁不概括推定。此為 2021 年文件證據，非現況名單保證。", "https://www.3gpp.org/ftp/webExtensions/elections/RAN/RAN2/Election_August_2021/R2_JOHANSSON_Chair.pdf"], "wfa": ["【會員身分】MediaTek Inc. 列於會員名單", "https://wi-fi.org/membership/member-companies"], "mipi": ["【會員身分】Contributor 會員（名錄載明 2008 年加入）", "https://www.mipi.org/membership/all-member-directory"], "jedec": ["【會員身分】MediaTek Inc. 列於會員名單", "https://www.jedec.org/about-jedec/member-list"], "oif": ["【歷史名單】曾列於 OIF 文件的會員公司名單（歷史文件，現況待查）", "https://www.oiforum.com/wp-content/uploads/OIF-HB-CDM-02.0.pdf"]};
+  const JOIN={"etsi": ["【會員身分】聯發科（台灣）：準會員 Associate；芬蘭、德國、瑞典、英國子公司：正式會員 Full", "https://portal.etsi.org/Portal_IntegrateAppli/QueryResult.asp?Alone=1&Param=&SortBy=COUNTRY&SortDirection=ASC"], "3gpp": ["【工作組參與】MediaTek Beijing Inc. 的 Johan Johansson 2017 年任 RAN2 副主席，2019 年起任主席並於 2021 年連任（<a href=\"https://www.mediatek.com/press-room/mediatek-senior-standards-specialist-johan-johansson-elected-to-lead-3gpp-ran2-working-group\" target=\"_blank\" rel=\"noopener\">聯發科公告<\/a>、<a href=\"https://www.3gpp.org/DynaReport/TSG-WG--R2--officialsHistory.htm\" target=\"_blank\" rel=\"noopener\">3GPP 任職紀錄<\/a>；歷史任職，非現況）。<br>【會員身分】聯發科台灣及歐洲法人經 ETSI，另有經 ATIS、CCSA、TTA、TSDSI 的各地法人（3GPP 名單，2026/12/28 查閱）。北京法人經 CCSA 另見 <a href=\"https://www.3gpp.org/ftp/webExtensions/elections/RAN/RAN2/Election_August_2021/R2_JOHANSSON_Chair.pdf\" target=\"_blank\" rel=\"noopener\">2021 年提名文件<\/a>。", "https://www.3gpp.org/get-involved"], "wfa": ["【會員身分】MediaTek Inc. 列於會員名單", "https://wi-fi.org/membership/member-companies"], "mipi": ["【會員身分】Contributor 會員（名錄載明 2008 年加入）", "https://www.mipi.org/membership/all-member-directory"], "jedec": ["【會員身分】MediaTek Inc. 列於會員名單", "https://www.jedec.org/about-jedec/member-list"], "oif": ["【歷史名單】曾列於 OIF 文件的會員公司名單（歷史文件，現況待查）", "https://www.oiforum.com/wp-content/uploads/OIF-HB-CDM-02.0.pdf"]};
   const LIC={"hevc": ["含 HFI；完整名單見計畫頁面", "授權人（透過子公司 HFI Innovation）"], "vvc": ["含 HFI；完整名單見計畫頁面", "授權人（透過子公司 HFI Innovation）；不代表 HFI 全部相關專利均已納入"], "vdp": ["含 HFI；完整名單見計畫頁面", "授權人（透過子公司 HFI Innovation）"], "vcl": ["本次未查證", "待查證"], "av1": ["Dolby、ETRI、Philips、NTT、Toshiba 等；完整名單見計畫頁面", "名單未見聯發科／HFI"], "avc": ["本次未查證", "待查證"], "ciot": ["含 HFI 等；名單見計畫頁面", "HFI 列名專利權人；本計畫 2026/12/31 停止營運"], "wifimm": ["Aegis 11（Sisvel 關係企業）、Huawei、KPN、Mitsubishi Electric、Orange、Panasonic、Philips、Samsung、SK Telecom、Wilus、ZTE（共 11 家）", "現行名單未列；曾為 Sisvel Wi-Fi 6 池授權人（ip fray，2025/4）"], "avwifi": ["多家；首個被授權人為 Mercedes-Benz（被授權人不等於專利權人）", "待查證"], "4gmg": ["2021 年公告含 Dolby、NTT DoCoMo、SK Telecom、HFI 等", "歷史紀錄：HFI 曾列授權人"], "vp9p": ["Dolby、ETRI、Philips、NTT、Toshiba 等；完整名單見計畫頁面", "名單未見聯發科／HFI"], "av45": ["本次未查證", "待查證"], "pos": ["本次未查證", "待查證"], "mpega": ["Dolby Laboratories、ETRI、Fraunhofer、Philips、Navigate、NEC、NHK、NTT DOCOMO、NTT、Orange、Panasonic、Sony、VoiceAge、Wilus（14 家；Via 官方名單，2026/12/29 查核）", "Via MPEG Audio 授權人；名單未見聯發科／HFI。授權僅及於合約定義的終端編碼／解碼產品，不能直接推及單獨銷售的晶片或元件"]};
   $("pi-org-rows").innerHTML = Object.values(O).map(o => {
     const ss = Object.values(S).filter(s=>s.orgs.includes(o.id));
@@ -1038,7 +1071,7 @@ const REG = (() => {
 
 <script>
 (function(){
-  const C=[["2024–2025", 2024, "聯發科／HFI 與華為：4G、5G 標準必要專利", "原告及被告", "程序裁定＋和解", "英格蘭及威爾斯高等法院（HP-2024-000028），另有中國、德國、UPC 等程序", "華為 2024/5 在中國提告 SEP 侵權；聯發科 2024/7 起在英、中、德反擊。爭點包括 SEP 侵權、FRAND 條款，以及應向晶片層級或終端裝置層級授權。", "2025/3/18 [2025] EWHC 649 (Pat)：法院駁回華為主要管轄權異議，但同時撤銷前次送達命令中的部分段落，並就其他程序申請作出處分。2025/7/4 [2025] EWHC 1689 (Pat)：駁回華為第二次停審聲請及重新開啟前判決的申請，准許聯發科修正訴狀，並不准華為就前次判決提出上訴。兩者皆為程序裁定，未認定專利有效、必要或遭侵害，也未核定 FRAND 費率。2025/10 雙方和解，媒體報導結束近 50 件案件，條件未公開。", [["2025/3/18 判決 [2025] EWHC 649 (Pat)（PDF 檔名日期非判決日）", "https://www.brickcourt.co.uk/images/uploads/articles/Mediatek_v_Huawei_HP_2024_000028_(Approved_Judgment_18.3.24)_REDACTED_.pdf"], ["2025/7/4 判決 [2025] EWHC 1689 (Pat)", "https://www.bailii.org/ew/cases/EWHC/Patents/2025/1689.html"], ["IAM：和解", "https://www.iam-media.com/article/huawei-mediatek-settle-cellular-sep-dispute"]], ["提告地點會影響戰場；多法域布局可增加談判籌碼，但也拉高成本，應事先設定和解目標。", "遭提告後可在其他法域另案反擊，並請法院裁定全球 FRAND 條款；需先準備可主張的自有專利與在地連結證據。"]], ["2023–2026", 2023, "瑞昱訴聯發科、IPValue、Future Link：專利訴訟相關反壟斷", "被告", "撤訴", "美國加州北區聯邦法院 (5:23-cv-02774)", "非專利侵權案。瑞昱主張聯發科與專利授權實體的授權協議含有「對瑞昱提告即給付獎金」條款，藉無實質依據的專利訴訟打擊競爭對手。", "2025/3/7 法院部分准許被告駁回聲請、其餘請求續審；2026/2/17 法院駁回聯發科、IPValue 與 Future Link 的簡易判決聲請（summary judgment motion），並非認定反壟斷指控成立。2026/7/15 Realtek 提交有終局效力的合意撤訴文件（Dismissal with Prejudice），法院於 7/16 登記終結案件。法院未就反壟斷指控是否成立作最終實體判決；撤訴文件不足以證明和解對價或其他商業條件。", [["法院裁定（Dkt. 217）", "https://law.justia.com/cases/federal/district-courts/california/candce/5:2023cv02774/413704/217/"], ["撤訴 docket（Dkt. 348–349）", "https://www.drdocket.com/case/realtek-semiconductor-corp-v-mediatek-inc-cand-2023"], ["Bloomberg Law：撤案", "https://news.bloomberglaw.com/ip-law/realtek-drops-suit-against-mediatek-targeting-patent-bounty-deal"]], ["反壟斷指控要有具體契約條款與行為證據才撐得過早期攻防；撐過程序門檻仍不等於勝訴。", "與專利授權實體簽約時，應避免可能被解讀為「付費讓對方告競爭者」的條款，並先做競爭法審查。"]], ["2022–進行中", 2022, "ParkerVision 訴聯發科：射頻 (RF) 專利", "被告", "進行中", "美國德州西區聯邦法院（6:22-cv-01163、6:23-cv-00375、6:23-cv-00732）；PTAB；聯邦巡迴上訴法院", "2022/11 起分三案主張共 10 件 RF 專利遭侵害；聯發科否認，並向 PTAB 挑戰部分專利有效性。依 ParkerVision 2026/11/10 申報的 Form 10-Q，第一案仍待新法官重新分案及訂定審判時程；第二案與第三案的停審及 IPR／上訴狀態依下列程序更新。", "尚無地方法院侵權判決。第一案原定 2026/3/20 陪審審理，3/16 延期，原法官 2026/8 離任後待重新分案。第二案停審；PTAB 2026/5 認定 US 7,483,686（'686）受挑戰請求項不具可專利性，ParkerVision 2026/7 上訴。第三案 2026/10 停審；PTAB 2026/3/31 認定 US 8,498,593（'593）受挑戰請求項不具可專利性，ParkerVision 2026/6 上訴。上述認定不代表其他專利失效，也不等於法院判定聯發科未侵權。", [["ParkerVision Form 10-Q（截至 2026/9/30；2026/11/10 申報）", "https://www.sec.gov/Archives/edgar/data/914139/000143774926036157/prkr20260930_10q.htm"], ["ParkerVision 專利案件清單", "https://parkervision.com/investors/patents"]], ["分批提告可維持壓力，但專利有效性受挑戰或法官異動，都可能使時程大幅延後。", "PTAB 複審是重要的防禦工具；但不利認定仍可上訴，不能當作案件已結束。"]], ["2022", 2022, "American Patents 訴聯發科：無線通訊專利（再次提告）", "被告", "結果待查", "美國德州東區聯邦法院 (4:22-cv-478)", "起訴狀主張 MIMO 時間與頻率同步等通訊網路專利遭 Wi-Fi 晶片與手機晶片侵害。", "本次未查到結案結果。", [["起訴狀", "https://insight.rpxcorp.com/litigation_documents/14792067"]], ["同一專利權人可能就新產品再次提告；主張應清楚對應到具體型號與技術。", "先前撤案不代表風險消失；撤案或和解時應確認授權與免訴承諾涵蓋哪些專利、產品與期間。"]], ["2019", 2019, "聯發科訴 AMD：記憶體控制器與晶片結構專利", "原告", "撤訴／調查終止", "美國德拉瓦聯邦法院（19-cv-368）；中國深圳中院", "聯發科在美國主張 6 件專利（記憶體控制器、積體電路結構），另在深圳提起 4 件訴訟；AMD 同時挑戰專利有效性。", "2019/9 雙方同意撤回美國案；中國的侵權與無效程序相互撤回。未作成侵權判決。", [["AMD 10-Q", "https://www.sec.gov/Archives/edgar/data/2488/000000248819000159/amd0928201910q.htm"]], ["自有非通訊專利（記憶體控制器、晶片結構）也能作為反制籌碼，並可在不同國家同步主張。", "面對反訴，可同時挑戰管轄權與專利有效性，並評估整體一次解決的方案。"]], ["2019", 2019, "GlobalFoundries 訴台積電及客戶（含聯發科）", "被告", "撤訴／調查終止", "美國德拉瓦聯邦法院等", "GlobalFoundries 主張晶圓製造技術專利遭侵害，客戶一併列為被告。", "台積電與 GlobalFoundries 2019/10 達成協議；對聯發科的訴訟於 2019/11 撤回。", [["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"], ["台積電 20-F", "https://investor.tsmc.com/static/secFillings/20F-2019.pdf"]], ["把客戶列為被告能擴大對供應商的壓力，但也可能影響潛在商業關係。", "使用代工服務的一方，應在合約中約定專利賠償、抗辯主導權與替代供貨安排。"]], ["2019", 2019, "Innovative Foundry Technologies 訴聯發科等：半導體專利", "被告", "撤訴／調查終止", "美國 ITC (337-TA-1149)；德拉瓦聯邦法院", "IFT 主張半導體製造相關專利遭侵害，聯發科、子公司與晨星列為被告。", "ITC 調查依當事人協議終止（行政法官 2019/11 作成終止初步裁定），未作成侵權實體認定。", [["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"]], ["ITC 排除令的威脅可促使各方較快協商；應先確認能符合 ITC 的立案要件。", "同案多家被告時可協調共同抗辯，並釐清晶片供應商與客戶間的賠償責任。"]], ["2018–2019", 2018, "American Patents 訴聯發科（兩案）", "被告", "撤訴／調查終止", "美國德州西區聯邦法院（6:18-cv-00339、-356）", "通訊相關專利侵權主張，同案被告包括高通、博通等晶片與裝置廠。", "2019/12 法院撤銷對聯發科的請求；撤案條件本次未查到。", [["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"]], ["一次對多家業者提告可擴大授權對象，但每一被告仍需個別舉證。", "應盡早評估有效性、非侵權與和解成本；同案被告可分擔前案技術檢索。"]], ["2018–2019", 2018, "Dynamic Data 訴聯發科：影像與視訊處理專利", "被告", "撤訴／調查終止", "美國聯邦法院", "原 Philips 研發的影像／視訊處理與壓縮專利是否遭聯發科晶片侵害。", "2019/7 法院撤銷對聯發科的請求；條件本次未查到。", [["起訴狀", "https://insight.rpxcorp.com/litigation_documents/13262844"], ["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"]], ["收購而來的專利組合可用於授權主張，但應逐一確認權利鏈、剩餘年限與產品對應。", "遇到源自大廠的專利組合，先查權利移轉與既有授權（含供應商授權或權利耗盡）是否可作抗辯。"]], ["2017–2019", 2017, "AMD 訴聯發科：繪圖處理 (GPU) 專利", "被告", "ITC 認定＋後續協議", "美國 ITC (337-TA-1044)；德拉瓦聯邦法院（1:19-cv-00070）", "電視等產品中的繪圖處理晶片是否侵害 AMD 的 GPU 架構專利。", "【ITC 調查結果】2018/8/22 認定侵害 '506 專利、未侵害 '133 專利，發布有限排除令。【後續協議】2019/10/15 依雙方協議修正命令、解除對聯發科產品的限制。【聯邦法院】2019/9/23 依雙方合意撤銷，未作侵權判決。", [["ITC 排除令", "https://www.usitc.gov/intellectual_property/exclusion_orders/337-ta-1044.pdf"], ["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"]], ["先走 ITC 取得排除令，再搭配法院訴訟，可形成很強的談判籌碼。", "ITC 時程快且可禁止進口，需及早準備迴避設計與非侵權主張；專利需逐件判斷，本案兩件結果就不同。"]]];
+  const C=[["2024–2025", 2024, "聯發科／HFI 與華為：4G、5G 標準必要專利", "原告及被告", "程序裁定＋和解", "英格蘭及威爾斯高等法院（HP-2024-000028），另有中國、德國、UPC 等程序", "華為 2024/5 在中國提告 SEP 侵權；聯發科 2024/7 起在英、中、德反擊。爭點包括 SEP 侵權、FRAND 條款，以及應向晶片層級或終端裝置層級授權。", "2025/3/18 [2025] EWHC 649 (Pat)：法院駁回華為主要管轄權異議，但同時撤銷前次送達命令中的部分段落，並就其他程序申請作出處分。2025/7/4 [2025] EWHC 1689 (Pat)：駁回華為第二次停審聲請及重新開啟前判決的申請，准許聯發科修正訴狀，並不准華為就前次判決提出上訴。兩者皆為程序裁定，未認定專利有效、必要或遭侵害，也未核定 FRAND 費率。2025/10 雙方和解，媒體報導結束近 50 件案件，條件未公開。", [["2025/3/18 判決 [2025] EWHC 649 (Pat)（PDF 檔名日期非判決日）", "https://www.brickcourt.co.uk/images/uploads/articles/Mediatek_v_Huawei_HP_2024_000028_(Approved_Judgment_18.3.24)_REDACTED_.pdf"], ["2025/7/4 判決 [2025] EWHC 1689 (Pat)", "https://www.bailii.org/ew/cases/EWHC/Patents/2025/1689.html"], ["IAM：和解", "https://www.iam-media.com/article/huawei-mediatek-settle-cellular-sep-dispute"]], ["提告地點會影響戰場；多法域布局可增加談判籌碼，但也拉高成本，應事先設定和解目標。", "遭提告後可在其他法域另案反擊，並請法院裁定全球 FRAND 條款；需先準備可主張的自有專利與在地連結證據。"]], ["2023–2026", 2023, "瑞昱訴聯發科、IPValue、Future Link：專利訴訟相關反壟斷", "被告", "撤訴", "美國加州北區聯邦法院 (5:23-cv-02774)", "非專利侵權案。瑞昱主張聯發科與專利授權實體的授權協議含有「對瑞昱提告即給付獎金」條款，藉無實質依據的專利訴訟打擊競爭對手。", "2025/3/7 法院部分准許被告駁回聲請、其餘請求續審；2026/2/17 法院駁回聯發科、IPValue 與 Future Link 的簡易判決聲請（summary judgment motion），並非認定反壟斷指控成立。2026/7/15 Realtek 提交有終局效力的合意撤訴文件（Dismissal with Prejudice），法院於 7/16 登記終結案件。法院未就反壟斷指控是否成立作最終實體判決；撤訴文件不足以證明和解對價或其他商業條件。", [["法院裁定（Dkt. 217）", "https://law.justia.com/cases/federal/district-courts/california/candce/5:2023cv02774/413704/217/"], ["CourtListener 案卷", "https://www.courtlistener.com/docket/67478940/realtek-semiconductor-corp-v-mediatek-inc/"], ["Bloomberg Law：撤案", "https://news.bloomberglaw.com/ip-law/realtek-drops-suit-against-mediatek-targeting-patent-bounty-deal"]], ["反壟斷指控要有具體契約條款與行為證據才撐得過早期攻防；撐過程序門檻仍不等於勝訴。", "與專利授權實體簽約時，應避免可能被解讀為「付費讓對方告競爭者」的條款，並先做競爭法審查。"]], ["2022–進行中", 2022, "ParkerVision 訴聯發科：射頻 (RF) 專利", "被告", "進行中", "美國德州西區聯邦法院（6:22-cv-01163、6:23-cv-00375、6:23-cv-00732）；PTAB；聯邦巡迴上訴法院", "2022/11 起分三案主張共 10 件 RF 專利遭侵害；聯發科否認，並向 PTAB 挑戰部分專利有效性。依 ParkerVision 2026/11/10 申報的 Form 10-Q，第一案仍待新法官重新分案及訂定審判時程；第二案與第三案的停審及 IPR／上訴狀態依下列程序更新。", "尚無地方法院侵權判決。第一案原定 2026/3/20 陪審審理，3/16 延期，原法官 2026/8 離任後待重新分案。第二案停審；PTAB 2026/5 認定 US 7,483,686（'686）受挑戰請求項不具可專利性，ParkerVision 2026/7 上訴。第三案 2026/10 停審；PTAB 2026/3/31 認定 US 8,498,593（'593）受挑戰請求項不具可專利性，ParkerVision 2026/6 上訴。上述認定不代表其他專利失效，也不等於法院判定聯發科未侵權。", [["ParkerVision Form 10-Q（截至 2026/9/30；2026/11/10 申報）", "https://www.sec.gov/Archives/edgar/data/914139/000143774926036157/prkr20260930_10q.htm"], ["ParkerVision 專利案件清單", "https://parkervision.com/investors/patents"]], ["分批提告可維持壓力，但專利有效性受挑戰或法官異動，都可能使時程大幅延後。", "PTAB 複審是重要的防禦工具；但不利認定仍可上訴，不能當作案件已結束。"]], ["2022", 2022, "American Patents 訴聯發科：無線通訊專利（再次提告）", "被告", "結果待查", "美國德州東區聯邦法院 (4:22-cv-478)", "起訴狀主張 MIMO 時間與頻率同步等通訊網路專利遭 Wi-Fi 晶片與手機晶片侵害。", "本次未查到結案結果。", [["起訴狀", "https://insight.rpxcorp.com/litigation_documents/14792067"]], ["同一專利權人可能就新產品再次提告；主張應清楚對應到具體型號與技術。", "先前撤案不代表風險消失；撤案或和解時應確認授權與免訴承諾涵蓋哪些專利、產品與期間。"]], ["2019", 2019, "聯發科訴 AMD：記憶體控制器與晶片結構專利", "原告", "撤訴／調查終止", "美國德拉瓦聯邦法院（19-cv-368）；中國深圳中院", "聯發科在美國主張 6 件專利（記憶體控制器、積體電路結構），另在深圳提起 4 件訴訟；AMD 同時挑戰專利有效性。", "2019/9 雙方同意撤回美國案；中國的侵權與無效程序相互撤回。未作成侵權判決。", [["AMD 10-Q", "https://www.sec.gov/Archives/edgar/data/2488/000000248819000159/amd0928201910q.htm"]], ["自有非通訊專利（記憶體控制器、晶片結構）也能作為反制籌碼，並可在不同國家同步主張。", "面對反訴，可同時挑戰管轄權與專利有效性，並評估整體一次解決的方案。"]], ["2019", 2019, "GlobalFoundries 訴台積電及客戶（含聯發科）", "被告", "撤訴／調查終止", "美國德拉瓦聯邦法院等", "GlobalFoundries 主張晶圓製造技術專利遭侵害，客戶一併列為被告。", "台積電與 GlobalFoundries 2019/10 達成協議；對聯發科的訴訟於 2019/11 撤回。", [["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"], ["台積電 20-F", "https://investor.tsmc.com/static/secFillings/20F-2019.pdf"]], ["把客戶列為被告能擴大對供應商的壓力，但也可能影響潛在商業關係。", "使用代工服務的一方，應在合約中約定專利賠償、抗辯主導權與替代供貨安排。"]], ["2019", 2019, "Innovative Foundry Technologies 訴聯發科等：半導體專利", "被告", "撤訴／調查終止", "美國 ITC (337-TA-1149)；德拉瓦聯邦法院", "IFT 主張半導體製造相關專利遭侵害，聯發科、子公司與晨星列為被告。", "ITC 調查依當事人協議終止（行政法官 2019/11 作成終止初步裁定），未作成侵權實體認定。", [["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"]], ["ITC 排除令的威脅可促使各方較快協商；應先確認能符合 ITC 的立案要件。", "同案多家被告時可協調共同抗辯，並釐清晶片供應商與客戶間的賠償責任。"]], ["2018–2019", 2018, "American Patents 訴聯發科（兩案）", "被告", "撤訴／調查終止", "美國德州西區聯邦法院（6:18-cv-00339、-356）", "通訊相關專利侵權主張，同案被告包括高通、博通等晶片與裝置廠。", "2019/12 法院撤銷對聯發科的請求；撤案條件本次未查到。", [["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"]], ["一次對多家業者提告可擴大授權對象，但每一被告仍需個別舉證。", "應盡早評估有效性、非侵權與和解成本；同案被告可分擔前案技術檢索。"]], ["2018–2019", 2018, "Dynamic Data 訴聯發科：影像與視訊處理專利", "被告", "撤訴／調查終止", "美國聯邦法院", "原 Philips 研發的影像／視訊處理與壓縮專利是否遭聯發科晶片侵害。", "2019/7 法院撤銷對聯發科的請求；條件本次未查到。", [["起訴狀", "https://insight.rpxcorp.com/litigation_documents/13262844"], ["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"]], ["收購而來的專利組合可用於授權主張，但應逐一確認權利鏈、剩餘年限與產品對應。", "遇到源自大廠的專利組合，先查權利移轉與既有授權（含供應商授權或權利耗盡）是否可作抗辯。"]], ["2017–2019", 2017, "AMD 訴聯發科：繪圖處理 (GPU) 專利", "被告", "ITC 認定＋後續協議", "美國 ITC (337-TA-1044)；德拉瓦聯邦法院（1:19-cv-00070）", "電視等產品中的繪圖處理晶片是否侵害 AMD 的 GPU 架構專利。", "【ITC 調查結果】2018/8/22 認定侵害 '506 專利、未侵害 '133 專利，發布有限排除令。【後續協議】2019/10/15 依雙方協議修正命令、解除對聯發科產品的限制。【聯邦法院】2019/9/23 依雙方合意撤銷，未作侵權判決。", [["ITC 排除令", "https://www.usitc.gov/intellectual_property/exclusion_orders/337-ta-1044.pdf"], ["聯發科 2019 財報", "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Financial%20Reports/2019/Q4-Consolidated-Report.pdf"]], ["先走 ITC 取得排除令，再搭配法院訴訟，可形成很強的談判籌碼。", "ITC 時程快且可禁止進口，需及早準備迴避設計與非侵權主張；專利需逐件判斷，本案兩件結果就不同。"]]];
   const st=document.getElementById("lit-status"), ro=document.getElementById("lit-role");
   const opts=(el,label,i)=>el.innerHTML=`<option value="">${label}</option>`+[...new Set(C.map(c=>c[i]))].map(v=>`<option>${v}</option>`).join("");
   opts(st,"全部結果",4); opts(ro,"全部角色",3);
