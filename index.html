@@ -480,13 +480,13 @@ const REG = (() => {
     const data = [
       {
         id: "filogic", title: "Filogic 系列", hwTag: "Wi-Fi 6/7/8 + 部分藍牙方案", sepTag: "IEEE 802.11 / Bluetooth SIG",
-        products: "Filogic 880、380、130",
+        products: "Filogic 880、380、130、8000 系列（Wi-Fi 8）",
         competitors: ["博通 Broadcom", "高通 Qualcomm", "華為／海思", "瑞昱 Realtek", "MaxLinear", "英特爾 Intel"],
         hwSummary: "涵蓋 WLAN 晶片及部分 Wi-Fi／Bluetooth Combo 方案，應用於路由器、寬頻閘道器與智慧終端；是否整合藍牙依型號而異。",
         hwDetail: ["公開市場直接競爭：博通、高通、瑞昱、華為／海思、MaxLinear（路由器／AP）；英特爾主要在 PC 端 Wi-Fi 晶片競爭。", 
           "博通（Broadcom）：企業級與電信端閘道器主要供應商。",
-          "高通（Qualcomm）：以 FastConnect 布局旗艦手機與 XR。",
-          "瑞昱（Realtek）：以 BE7200/BE6400/BE3600 搶攻消費與中小企業網通。",
+          "高通（Qualcomm）：以 FastConnect 競爭手機、PC 等終端 Wi-Fi，以 Dragonwing NPro 系列競爭企業 AP、路由器與寬頻閘道器。",
+          "瑞昱（Realtek）：以 BE7200、BE3600 等 Wi-Fi 7 路由器方案（方案名稱，非單一晶片型號）搶攻消費與中小企業網通。",
           "聯發科：鎖定 Android 裝置、電信寬頻與高階路由器（各型號連線功能依規格確認）。"
         ],
         sepSummary: "聯發科曾列為 Sisvel Wi-Fi 6 池授權人（ip fray，2025/4），但未列於現行 Wi-Fi Multimode 授權人名單。",
@@ -500,10 +500,10 @@ const REG = (() => {
       },
       {
         id: "t-series", title: "T 系列（5G）／蜂巢 IoT", hwTag: "5G / 4G / 廣域低功耗", sepTag: "3GPP / ETSI",
-        products: "T750 / T830（5G CPE 平台）、MT2625（NB-IoT SoC）",
+        products: "T930 / T830 / T750（5G CPE 平台）、MT2625（NB-IoT SoC）",
         competitors: ["高通 Qualcomm", "華為／海思", "紫光展銳 UNISOC", "ASR 翱捷", "移芯 Eigencomm"],
         hwSummary: "涵蓋 5G CPE 整合式平台與低功耗蜂巢 IoT SoC；T830 與 MT2625 的產品定位、RAT 與功耗設計不同。",
-        hwDetail: ["公開市場競爭：高通、紫光展銳、ASR（翱捷）、移芯（Eigencomm）、華為／海思；各家著重的蜂巢技術世代不同。", "IoT Analytics 2025 年蜂巢 IoT 晶片營收占比：高通 73%、紫光展銳 10%、ASR 6%、海思 5%、聯發科 3%（不含 5G CPE 單獨市占）。", "訴訟紀錄（與競爭關係分開）：華為與聯發科的 SEP 爭訟已於 2025/10 和解。", 
+        hwDetail: ["依子市場分開看：5G CPE／FWA（T930、T830、T750）主要比較高通、紫光展銳、華為／海思，ASR 僅在部分 5G 工業 IoT 應用重疊；低功耗蜂巢 IoT（MT2625，NB-IoT）主要比較高通、紫光展銳、ASR、移芯、海思。實際競爭仍依型號與通訊技術而定。", "公開市場競爭：高通、紫光展銳、ASR（翱捷）、移芯（Eigencomm）、華為／海思；各家著重的蜂巢技術世代不同。", "IoT Analytics 2025 年蜂巢 IoT 晶片營收占比：高通 73%、紫光展銳 10%、ASR 6%、海思 5%、聯發科 3%（不含 5G CPE 單獨市占）。", "訴訟紀錄（與競爭關係分開）：華為與聯發科的 SEP 爭訟已於 2025/10 和解。", 
           "高通：全球 5G 基頻數據機主要供應商。",
           "華為：電信基礎設施與基地台垂直整合深厚。",
           "聯發科：推進 5G RedCap、Pre-6G 與 NTN 衛星通訊。"
@@ -522,7 +522,7 @@ const REG = (() => {
         products: "Genio Pro 5100（MT8894）、Genio 350 / 360 / 420 / 510 / 520 / 700 / 720 / 1200",
         competitors: ["AMD", "英特爾 Intel", "高通 Qualcomm", "瑞昱 Realtek", "NXP", "瑞芯微 Rockchip", "輝達 NVIDIA", "德州儀器 TI", "瑞薩 Renesas"],
         hwSummary: "物聯網主處理器（SoC），負責跑 Linux/Android、MQTT/HTTP 協定與影像／邊緣 AI 運算。",
-        hwDetail: ["邊緣 AI／工業 SoC 同類廠商：NXP、瑞芯微、德州儀器、瑞薩、輝達、高通等（依市調與平台比較資料）；各家效能級距不同，非逐型號對打。", 
+        hwDetail: ["比較時須依算力、功耗、作業系統與應用場景分級；例如輝達 Jetson 偏高算力邊緣 AI，瑞昱 Ameba 偏低功耗視覺與 IoT，不適合與所有 Genio 型號直接比較。", "邊緣 AI／工業 SoC 同類廠商：NXP、瑞芯微、德州儀器、瑞薩、輝達、高通等（依市調與平台比較資料）；各家效能級距不同，非逐型號對打。", 
           "AMD / 英特爾：在部分高效能工業與嵌入式運算場景形成替代競爭。",
           "高通：以邊緣 AI 與無線整合切入工業、零售。",
           "瑞昱：以 Ameba Pro 系列切入低功耗視覺與家電；聯發科 Genio 偏向更高算力多模態。"
@@ -557,10 +557,10 @@ const REG = (() => {
       },
       {
         id: "dimensity", title: "天璣 Dimensity 系列", hwTag: "智慧型手機 SoC", sepTag: "3GPP / ITU-T / ISO/IEC / AOMedia / IEEE / Bluetooth SIG",
-        products: "天璣 9600 Pro、9500／9500s、8500 等代表型號（依產品世代更新）",
+        products: "天璣 9600 Pro、9600M、9500／9500s、8500 等代表型號（依產品世代更新）",
         competitors: ["高通 Qualcomm", "蘋果 Apple", "華為／海思", "紫光展銳 UNISOC", "三星 Samsung"],
         hwSummary: "整合 CPU、GPU、NPU、5G 數據機與連網的核心平台，為營收與規模基本盤之一。2026 Q3 按出貨量市占 28%（Counterpoint）。",
-        hwDetail: ["公開市場直接競爭：高通、紫光展銳。", "自研晶片（以自家裝置使用為主）：蘋果、三星 Exynos、華為／海思。", "Counterpoint 2026 Q3 全球手機 SoC 出貨量占比（2026/12 發布，非營收占比）：聯發科 28%、高通 23%、蘋果 21%、紫光展銳 12%、三星 8%、海思 6%、其他 2%。", "訴訟紀錄（與競爭關係分開）：華為與聯發科的 SEP 爭訟已於 2025/10 和解。", "高通：主攻旗艦與高階市場，並向 PC/車用延伸。", "蘋果：A 系列採垂直整合封閉生態。", "華為：以自研晶片鞏固特定市場。"],
+        hwDetail: ["手機 SoC 市占為全球出貨量統計，包含主要供自家手機使用的蘋果、三星、海思，不等於第三方晶片供應商可競爭市場的占比。", "公開市場直接競爭：高通、紫光展銳。", "自研晶片（以自家裝置使用為主）：蘋果、三星 Exynos、華為／海思。", "Counterpoint 2026 Q3 全球手機 SoC 出貨量占比（2026/12 發布，非營收占比）：聯發科 28%、高通 23%、蘋果 21%、紫光展銳 12%、三星 8%、海思 6%、其他 2%。", "訴訟紀錄（與競爭關係分開）：華為與聯發科的 SEP 爭訟已於 2025/10 和解。", "高通：主攻旗艦與高階市場，並向 PC/車用延伸。", "蘋果：A 系列採垂直整合封閉生態。", "華為：以自研晶片鞏固特定市場。"],
         sepSummary: "同時疊加 5G、Wi-Fi 與視訊編解碼 SEP，非依賴單一消費池。",
         dynamics: "旗艦 NPU 算力與能效比決定品牌採用與定價權。",
         sources: ["dimensity26", "cp", "settle"],
@@ -574,7 +574,7 @@ const REG = (() => {
         products: "客製化資料中心 ASIC 專案（公開型號與客戶資訊有限）",
         competitors: ["博通 Broadcom", "世芯-KY", "Marvell", "創意 GUC"],
         hwSummary: "布局大型雲端客戶客製化 ASIC 專案，聚焦先進製程、封裝、HBM 與高速互連；客戶、量產及供應鏈角色依公開證據確認。",
-        hwDetail: ["客製 ASIC 同業：博通、Marvell、世芯-KY、創意（GUC）。Counterpoint 於 2026/1 預測：2027 年前十大雲端業者 AI 伺服器運算 ASIC 的設計夥伴占比，博通約 60%、Marvell 約 8%（屬預測，非現況，也不代表整體 ASIC 設計服務市場）。", "博通：雲端 XPU 與 AI 網通晶片主要供應商。", "世芯-KY：專注高階製程與先進封裝客製設計。"],
+        hwDetail: ["商業模式不同：博通、Marvell 偏向客製晶片平台與設計供應；世芯-KY、創意偏向 ASIC 設計服務與量產支援。可能爭取同一客戶專案，但 IP 歸屬與營收模式不同。", "客製 ASIC 同業：博通、Marvell、世芯-KY、創意（GUC）。Counterpoint 於 2026/1 預測：2027 年前十大雲端業者 AI 伺服器運算 ASIC 的設計夥伴占比，博通約 60%、Marvell 約 8%（屬預測，非現況，也不代表整體 ASIC 設計服務市場）。", "博通：雲端 XPU 與 AI 網通晶片主要供應商。", "世芯-KY：專注高階製程與先進封裝客製設計。"],
         sepSummary: "以專有 IP、SerDes 與封裝架構保護為主，較少走傳統電信 SEP 專利池。",
         dynamics: "雲端客戶分散供應鏈，帶動客製化加速器能見度。",
         sources: ["asicshare"],
@@ -710,6 +710,7 @@ const REG = (() => {
     ],
     "t-series": [
       { group: "5G CPE／寬頻平台", feature: "整合式平台，支援能力依終端設計及區域版本核對", use: "5G FWA、CPE、行動熱點", list: [
+        { name: "T930", fullName: "MediaTek T930", wifi: "5G-Advanced Sub-6／3GPP Rel-18／4nm", intro: "下行最高 10Gbps；整合 M90 數據機、四核 Cortex-A55、網路加速引擎、射頻收發器、GNSS 與電源管理，可搭配 Wi-Fi 7／8 元件。定位旗艦 FWA 與行動熱點。", url: "https://www.mediatek.com/products/5g-broadband/mediatek-t930", official: true },
         { name: "T830", fullName: "MediaTek T830", wifi: "5G Sub-6／3GPP Rel-16", intro: "整合 5G 數據機、四核 Cortex-A55、射頻收發器與 GNSS，可搭配 Filogic Wi-Fi。適合固網無線接取 (FWA) 路由器與行動熱點。", url: "https://www.mediatek.com/products/5g-broadband/mediatek-t830", official: true },
         { name: "T750", fullName: "MediaTek T750", wifi: "5G Sub-6／下行最高 4.7Gbps", intro: "7nm；MT6890 SoC 整合 5G NR FR1 數據機與四核 2GHz Cortex-A55，搭配收發器、GNSS 與電源管理晶片。適合較早一代的 FWA／行動熱點。", url: "https://www.mediatek.com/products/5g-broadband/mediatek-t750", official: true }
       ]},
@@ -748,6 +749,7 @@ const REG = (() => {
     dimensity: [
       { group: "旗艦／高階手機平台", feature: "5G SoC；型號功能不可互相代填", use: "旗艦與高階智慧型手機", list: [
         { name: "9600 Pro", fullName: "天璣 9600 Pro", wifi: "2nm／3GPP Rel-17／Wi-Fi 7", intro: "八核全大核 (Arm C2)、雙 NPU、LPDDR6 與 UFS 5.0、藍牙 6.2；支援 VVC 硬體解碼。", url: "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9600-pro", official: true },
+        { name: "9600M", fullName: "天璣 9600M", wifi: "3nm／3GPP Rel-17／Wi-Fi 7", intro: "八核 (1×C1-Ultra＋3×C1-Premium＋4×C1-Pro)、NPU 990、Mali-G1 Ultra、LPDDR5X、藍牙 6.0；解碼 HEVC、AVC、VP9、AV1，未列 VVC。製程依 GSMArena 報導。", url: "https://www.mediatek.com/products/smartphones/dimensity-9600m", official: true },
         { name: "9500", fullName: "天璣 9500", wifi: "3nm／3GPP Rel-17／Wi-Fi 7", intro: "八核全大核 (Arm C1)、NPU 990、Mali-G1 Ultra、LPDDR5X、藍牙 6.0；解碼 HEVC、AVC、VP9、AV1，未列 VVC。", url: "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500", official: true },
         { name: "9500s", fullName: "天璣 9500s", wifi: "3nm／3GPP Rel-17／Wi-Fi 7", intro: "Cortex-X925＋X4＋A720 全大核、藍牙 5.4、8K60 解碼；未列 VVC。定位次旗艦。", url: "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500s", official: true },
         { name: "8500", fullName: "天璣 8500", wifi: "4nm／Wi-Fi 6E", intro: "八核 Cortex-A725、Mali-G720、NPU 880、LPDDR5X、藍牙 5.4。定位高階，強調效能與功耗平衡。", url: "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8500", official: true }
